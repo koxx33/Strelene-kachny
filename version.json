@@ -1,10 +1,10 @@
 {
- "version": "0.14.1",
+ "version": "0.14.2",
  "notes": [
-  "Zásah: kachna se otočí břichem nahoru a rozletí se peříčka v její barvě",
-  "Každá barva kachny má svůj hlas – hluboký, vysoký, chraplavý i rychlý",
-  "Rána do úkrytu: hvizd kulky, žbluňk do vody a nápis VEDLE!",
-  "Zásah do helmy: kovové PING! a helma odletí",
-  "Jejda, vedle! a Ostrostřelec mají před ranou hvizd kulky"
+  "Bouřka: záblesk, blesk a déšť nad rybníkem, zaměřovače spadnou do vody",
+  "Vítr: přes rybník se prožene vítr a zaměřovače odplachtí doleva, ten z prvního pole uletí",
+  "Mlha se pomalu přivalí a při zvednutí se rozplyne",
+  "Potápěčka: bubliny a BLUB!, zaměřovač spadne do vody; Vajíčko se vylíhne u balíčku; Lovecký pes proběhne přes rybník",
+  "Úvodní hláška už neprozrazuje, čí kachna je na čele – jen kdo začíná"
  ]
 }

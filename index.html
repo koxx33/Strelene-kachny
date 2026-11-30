@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Střelené kachny v0.14.1</title>
-<meta name="version" content="0.14.1">
+<title>Střelené kachny v0.14.2</title>
+<meta name="version" content="0.14.2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -707,6 +707,18 @@ html.noanim .col.fog .card::after{animation:none}
 .feather{position:fixed;width:clamp(12px,3.6vw,22px);z-index:70;pointer-events:none;left:0;top:0}.feather svg{display:block;width:100%;height:auto}
 .feather.helmfly{width:clamp(22px,6vw,36px)}
 .poptxt{position:fixed;z-index:72;pointer-events:none;font:clamp(16px,4.6vw,26px) Bangers,Impact,sans-serif;letter-spacing:1px;color:#ffe14d;-webkit-text-stroke:1.6px #111;paint-order:stroke;text-shadow:2px 2px 0 #111;white-space:nowrap}
+.wxov{position:fixed;z-index:65;pointer-events:none}
+.wxov.flash{background:#fff}
+.wxov.rain{background:repeating-linear-gradient(105deg,transparent 0 9px,rgba(96,165,250,.55) 9px 11px,transparent 11px 22px);background-size:40px 40px;animation:rainFall .35s linear infinite;border-radius:12px}
+@keyframes rainFall{to{background-position:-10px 40px}}
+.wxov.wind{overflow:hidden;border-radius:12px}.wxov.wind i{position:absolute;left:-40%;height:3px;width:35%;border-radius:3px;background:#fff;box-shadow:0 0 0 1.5px #111;animation:windGo 1s ease-in forwards}
+.wxov.wind i:nth-child(1){top:22%;animation-delay:0s}.wxov.wind i:nth-child(2){top:40%;animation-delay:.12s;width:25%}.wxov.wind i:nth-child(3){top:58%;animation-delay:.05s}.wxov.wind i:nth-child(4){top:72%;animation-delay:.2s;width:20%}.wxov.wind i:nth-child(5){top:85%;animation-delay:.3s}
+@keyframes windGo{to{left:110%}}
+.wxov.bubble{border-radius:50%;background:#e0f2fe;border:1.5px solid #111}
+.wxov.fogov{border-radius:8px;background:radial-gradient(ellipse 60% 35% at 30% 30%,rgba(255,255,255,.85),transparent 70%),radial-gradient(ellipse 70% 40% at 70% 65%,rgba(255,255,255,.8),transparent 70%),rgba(235,240,245,.62)}
+.wxov svg{display:block;width:100%;height:100%;overflow:visible}
+.col.fog .fogin::after{animation:fogIn 1.1s ease-out,fogDrift 6s ease-in-out 1.1s infinite alternate}
+@keyframes fogIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
 .otip{position:fixed;z-index:80;transform:translateX(-50%);background:var(--cream);color:#111;border:2px solid #111;border-radius:10px;box-shadow:2px 2px 0 #111;padding:1px 9px;font:700 clamp(11px,2.8vw,14px)/1.35 system-ui,sans-serif;white-space:nowrap;pointer-events:none;animation:otIn .16s ease-out}
 .otip::after{content:'';position:absolute;left:50%;bottom:-7px;width:9px;height:9px;background:var(--cream);border-right:2px solid #111;border-bottom:2px solid #111;transform:translateX(-50%) rotate(45deg)}
 .otip.out{opacity:0;transition:opacity .25s}
@@ -719,7 +731,7 @@ html.noanim .col.fog .card::after{animation:none}
 <body>
 <div class="wrap">
  <header>
-  <h1 class="gtitle">Střelené kachny<span class="ver">v0.14.1</span></h1>
+  <h1 class="gtitle">Střelené kachny<span class="ver">v0.14.2</span></h1>
   <div style="display:flex;gap:6px">
    <div class="sndwrap"><button class="btn sm" id="bSound" title="Nastavení (podrž = ztlumit zvuk)">⚙️</button></div>
    <button class="btn sm" id="bFull" title="Celá obrazovka"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg></button>
@@ -744,7 +756,7 @@ html.noanim .col.fog .card::after{animation:none}
 
 <div class="overlay menu" id="start">
  <div class="mwrap">
-  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.14.1</span></div></div>
+  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.14.2</span></div></div>
   <div id="updWrap"></div>
   <div id="contWrap"></div>
   <button class="btn big ok" id="bStart">🦆 Nová hra – do rybníka!</button>
@@ -756,7 +768,7 @@ html.noanim .col.fog .card::after{animation:none}
    <button class="mtile" id="bOrient" type="button"></button>
    <button class="mtile dk" id="bQuit" type="button"><span class="ti">🚪</span><span class="tl">Konec</span></button>
   </div>
-  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.14.1 · novinky</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
+  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.14.2 · novinky</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
  </div>
 </div>
 
@@ -795,7 +807,7 @@ html.noanim .col.fog .card::after{animation:none}
 <div class="overlay hide" id="updov">
  <div class="panel" style="text-align:center">
   <h2>⬇️ Aktualizace</h2>
-  <p>Nainstalovaná verze: <b id="updCur">0.14.1</b></p>
+  <p>Nainstalovaná verze: <b id="updCur">0.14.2</b></p>
   <label class="tog" style="margin:8px 0"><input type="checkbox" id="cUpd"> Kontrolovat nové verze</label>
   <p id="updMsg" style="min-height:22px;font-weight:600"></p>
   <h3 class="histh">📜 Historie verzí</h3>
@@ -830,7 +842,7 @@ html.noanim .col.fog .card::after{animation:none}
   <div class="cardlist" id="cardlist"></div>
   <h3>Konec hry</h3>
   <p>Hra končí, jakmile zbudou kachny jen jedinému hráči – ten vítězí.</p>
-  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Přesný počet jednotlivých druhů akčních karet pravidla neuvádějí, rozložení 52 karet je proto odhad. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.14.1</p>
+  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Přesný počet jednotlivých druhů akčních karet pravidla neuvádějí, rozložení 52 karet je proto odhad. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.14.2</p>
   <div class="rfoot" id="rFoot"><button class="btn" id="rPrev">◀ Zpět</button><div class="dots" id="rDots"></div><button class="btn pri" id="rNext">Dál ▶</button></div>
   <div class="actions center"><button class="btn pri" id="bCloseRules">Zavřít</button></div>
  </div>
@@ -849,7 +861,7 @@ html.noanim .col.fog .card::after{animation:none}
 </div>
 
 <script>
-const VERSION='0.14.1';
+const VERSION='0.14.2';
 const COLS=[{h:'#facc15',n:'Žlutá'},{h:'#3b82f6',n:'Modrá'},{h:'#22c55e',n:'Zelená'},{h:'#ec4899',n:'Růžová'},{h:'#f97316',n:'Oranžová'},{h:'#a855f7',n:'Fialová'}];
 const BOTS=['Franta','Lojza','Božka','Venca','Jarmila'];
 const CARDS={
@@ -1176,7 +1188,7 @@ function ambStop(){
 function ambLoop(k,fn,min,max){const id=setTimeout(()=>{AMB.timers=AMB.timers.filter(x=>x!==id);if(!AMB.nodes)return;
  if(chOn(k))try{fn()}catch(e){}ambLoop(k,fn,min,max)},rr(min,max));AMB.timers.push(id)}
 function panTo(c,x,k){if(!c.createStereoPanner)return BUS[k];const p=c.createStereoPanner();p.pan.value=x;p.connect(BUS[k]);return p}
-function ambDuck(){ // v0.14.1: občas kvákne kachna přímo na rybníce (otevře zobák)
+function ambDuck(){ // v0.14.2: občas kvákne kachna přímo na rybníce (otevře zobák)
  if(S&&!S.over&&Math.random()<.55){const ix=pondDucks();if(ix.length){duckSay(ix[Math.random()*ix.length|0],Math.random()<.25?'KVÁK KVÁK!':'KVÁK!','ducks');return}}
  const c=AC,d=panTo(c,rr(-.8,.8),'ducks'),n=Math.random()<.4?rr(2,4)|0:1,pitch=rr(.8,1.2),vol=rr(.12,.25);
  for(let i=0;i<n;i++)quackAt(i*rr(.32,.45),pitch*rr(.95,1.05),vol,d)}
@@ -1373,6 +1385,37 @@ function helmetFly(col){const c=col.querySelector('.card');if(!c)return;const r=
 function popText(col,txt){const c=col.querySelector('.card');if(!c)return;const r=c.getBoundingClientRect(),t=document.createElement('div');t.className='poptxt';t.textContent=txt;
  t.style.left=(r.left+r.width/2)+'px';t.style.top=(r.top-r.height*.08)+'px';document.body.appendChild(t);
  t.animate([{transform:'translate(-50%,-50%) scale(.3) rotate(-12deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15) rotate(-6deg)',opacity:1,offset:.25},{transform:'translate(-50%,-90%) scale(1) rotate(-6deg)',opacity:1,offset:.75},{transform:'translate(-50%,-120%) scale(.9) rotate(-6deg)',opacity:0}],{duration:1100,easing:'ease-out',fill:'forwards'}).finished.then(()=>t.remove())}
+/* --- animace počasí a triků z rozšíření --- */
+function overlay(r,html,cls){const d=document.createElement('div');d.className='wxov '+(cls||'');d.innerHTML=html||'';
+ Object.assign(d.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(d);return d}
+function aimFall(col){const x=col&&col.querySelector('.aimcell');if(!x)return;const r=x.getBoundingClientRect(),c=col.querySelector('.card').getBoundingClientRect();
+ const d=overlay(r,skySVG(0,true),'nofill');d.animate([{transform:'none',opacity:1},{transform:`translateY(${c.top+c.height*.75-r.top}px) rotate(160deg) scale(.6)`,opacity:1,offset:.8},{transform:`translateY(${c.top+c.height*.85-r.top}px) rotate(180deg) scale(.4)`,opacity:0}],{duration:900,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'}).finished.then(()=>d.remove());
+ splashAt(col,700)}
+function fogLift(){if(!FX.anim||!$('board'))return;[...$('board').querySelectorAll('.col.fog')].forEach(col=>{const r=col.getBoundingClientRect();
+ const d=overlay(r,'','fogov');d.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX(30px) scale(1.1)'}],{duration:1400,easing:'ease-out',fill:'forwards'}).finished.then(()=>d.remove())})}
+function wxAnim(fx,cols,pa){const bd=$('board');if(!bd)return;const br=bd.getBoundingClientRect();
+ if(fx.wx==='fog'){cols.forEach((c,i)=>{if(i<3)return;['.card','.aimcell'].forEach(q=>{const e=c.querySelector(q);if(e)e.classList.add('fogin')})});sfx('swish')}
+ if(fx.wx==='storm'){const fl=overlay(br,'','flash');fl.animate([{opacity:0},{opacity:.95,offset:.08},{opacity:.1,offset:.2},{opacity:.8,offset:.28},{opacity:0}],{duration:650,fill:'forwards'}).finished.then(()=>fl.remove());
+  const bolt=overlay({left:br.left+br.width*.42,top:br.top,width:br.width*.16,height:br.height*.7},`<svg viewBox="0 0 30 80" preserveAspectRatio="none" width="100%" height="100%"><path d="M18 0 L6 34 L15 34 L4 80 L26 26 L16 26 L24 0Z" fill="#fde047" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>`,'nofill');
+  bolt.animate([{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.5},{opacity:0}],{duration:600,fill:'forwards'}).finished.then(()=>bolt.remove());
+  const rain=overlay(br,'','rain');rain.animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.75},{opacity:0}],{duration:1600,fill:'forwards'}).finished.then(()=>rain.remove());
+  if(bd.animate)bd.animate([{transform:'none'},{transform:'translate(-4px,2px)'},{transform:'translate(4px,-2px)'},{transform:'none'}],{duration:300});
+  (fx.drop||[]).forEach((i,k)=>setTimeout(()=>aimFall(cols[i]),150+k*90))}
+ if(fx.wx==='wind'){const w=overlay(br,'<i></i><i></i><i></i><i></i><i></i>','wind');setTimeout(()=>w.remove(),1300);
+  const step=cols[1]&&cols[0]?cols[1].getBoundingClientRect().left-cols[0].getBoundingClientRect().left:60;
+  cols.forEach((c,i)=>{if(S.aim[i]){const x=c.querySelector('.aimcell .xh');if(x)x.animate([{transform:`translateX(${step}px)`},{transform:'translateX(-6px)',offset:.8},{transform:'none'}],{duration:700,easing:'ease-out'})}});
+  if(fx.drop&&fx.drop.length&&cols[0]){const x=cols[0].querySelector('.aimcell'),r=x.getBoundingClientRect(),d=overlay(r,skySVG(0,true),'nofill');
+   d.animate([{transform:'none',opacity:1},{transform:`translate(${-r.width*1.4}px,${-r.height*.6}px) rotate(-260deg) scale(.5)`,opacity:0}],{duration:800,easing:'ease-out',fill:'forwards'}).finished.then(()=>d.remove())}}
+ if(fx.wx==='dive'&&cols[fx.at]){const c=cols[fx.at],r=c.querySelector('.card').getBoundingClientRect();aimFall(c);
+  for(let k=0;k<8;k++){const b=overlay({left:r.left+r.width*(.25+Math.random()*.5),top:r.top+r.height*.8,width:6+Math.random()*7,height:0},'','bubble');
+   b.style.height=b.style.width;b.animate([{transform:'none',opacity:0},{opacity:1,offset:.15},{transform:`translate(${(Math.random()-.5)*14}px,${-r.height*(.35+Math.random()*.3)}px)`,opacity:0}],{duration:900+Math.random()*500,delay:k*90,easing:'ease-out',fill:'both'}).finished.then(()=>b.remove())}
+  popText(c,'BLUB!')}
+ if(fx.wx==='egg'){const p=document.querySelector('#piles .pile');const r=(p||bd).getBoundingClientRect();
+  const e=overlay({left:r.left+r.width/2-22,top:r.top-30,width:44,height:44},`<svg viewBox="0 0 40 40"><path d="M8 34 Q6 12 20 8 Q34 12 32 34Z" fill="#fef3c7" stroke="#111" stroke-width="2"/><path d="M8 24 l5-4 4 4 5-5 4 5 4-4 2 2" fill="none" stroke="#111" stroke-width="1.8"/><circle cx="20" cy="9" r="6" fill="#facc15" stroke="#111" stroke-width="1.8"/><path d="M14 9 l-5 1 5 2z" fill="#fb923c" stroke="#111" stroke-width="1.2"/><circle cx="19" cy="7.5" r="1.2" fill="#111"/></svg>`,'nofill');
+  e.animate([{transform:'scale(.2) rotate(-20deg)',opacity:0},{transform:'scale(1.2) rotate(8deg)',opacity:1,offset:.3},{transform:'scale(1) rotate(-6deg)',offset:.5},{transform:'scale(1) rotate(4deg)',offset:.7},{transform:'translateY(-20px) scale(.8)',opacity:0}],{duration:1600,fill:'forwards'}).finished.then(()=>e.remove())}
+ if(fx.wx==='dog'){const dg=overlay({left:br.left-60,top:br.top+br.height*.55,width:56,height:44},`<svg viewBox="0 0 56 44"><g stroke="#111" stroke-width="2" stroke-linejoin="round"><path d="M6 38 Q4 20 20 18 L38 18 Q46 18 46 30 L46 38" fill="#b45309"/><ellipse cx="42" cy="14" rx="11" ry="9" fill="#d97706"/><path d="M33 8 Q27 9 29 22 Q35 20 36 12Z" fill="#78350f"/><ellipse cx="52" cy="17" rx="4.5" ry="3.5" fill="#fcd34d"/><circle cx="55" cy="16" r="1.8" fill="#111"/><circle cx="43" cy="11" r="1.8" fill="#111" stroke="none"/><path d="M6 24 q-6-6 -2-12" fill="none"/></g></svg>`,'nofill');
+  dg.animate([{transform:'none'},{transform:`translateX(${br.width*.5}px) translateY(-6px)`,offset:.5},{transform:`translateX(${br.width+80}px)`}],{duration:1500,easing:'linear',fill:'forwards'}).finished.then(()=>dg.remove());
+  setTimeout(()=>{const c=cols[2]||cols[0];if(c)popText(c,'HAF! HAF!')},500)}}
 function pondAnimate(before){
  S.row.forEach(x=>{if(x.sid>SID)SID=x.sid});
  const aimNow=S.aim.slice(),hadPrev=lastPos;lastPos=true;const pa=prevAim;prevAim=aimNow;
@@ -1396,6 +1439,7 @@ function pondAnimate(before){
    g.animate([{transform:'none',opacity:1},{transform:`translate(${n.left-o.r.left}px,${n.top-o.r.top}px) scale(.5)`,opacity:0}],{duration:550,easing:'ease-in',fill:'forwards'}).finished.then(()=>g.remove())}
   else g.animate([{transform:'none',opacity:1},{transform:'translateX(-110%)',opacity:0}],{duration:450,easing:'ease-in',fill:'forwards'}).finished.then(()=>g.remove())});
  (fx.helm||[]).forEach(i=>{if(cols[i])helmetFly(cols[i])});
+ if(fx.wx)try{wxAnim(fx,cols,pa)}catch(e){}
  (fx.cov||[]).forEach(i=>{if(cols[i]){splashAt(cols[i],250);popText(cols[i],'VEDLE!')}});
  cols.forEach((el,i)=>{if(aimNow[i]&&!(pa&&pa[i])){const x=el.querySelector('.aimcell .xh');if(x)x.animate([{transform:'scale(2.4) rotate(-90deg)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.3,1.4,.5,1)'})}})}
 
@@ -1486,7 +1530,7 @@ function newGame(){prevAimSids=null;drawFrom=0;lastPos=null;prevAim=null;clearTi
  for(let i=0;i<6;i++)S.row.push({k:S.deck.shift(),h:null,cv:null});
  S.hands.forEach(h=>{for(let i=0;i<3;i++)h.push(S.adeck.pop())});
  const first=S.row.find(s=>s.k.t==='d');S.turn=first?first.k.c:0;
- S.log.unshift(`Hra začíná. Kachna na čele patří hráči ${pn(S.turn)}, ten začíná.`);
+ S.log.unshift(S.players[S.turn].human?'Hra začíná – začínáš ty.':`Hra začíná – začíná ${pn(S.turn)}.`);
  clearTimeout(botTimer);resetUI();lastDetail='';$('start').classList.add('hide');$('over').classList.add('hide');$('quit').classList.add('hide');beginTurn();
 }
 function aliveCount(st,q){let a=0;st.row.forEach(s=>{if(s.k.t==='d'&&s.k.c===q)a++;if(s.h===q)a++});st.deck.forEach(k=>{if(k.t==='d'&&k.c===q)a++});return a}
@@ -1551,13 +1595,13 @@ function apply(st,p,t,sel,perm){
   case'escape':st.row[a].cv=p;break;
   case'brok':{const s=st.row[a];if(s.cv!=null)st.msgs.push('Broky prolétly úkrytem!');s.cv=null;kill(a,true);A[a]=false;break}
   case'sniper':kill(b);A[a]=false;break;
-  case'mlha':st.wx={t:'fog',p};st.msgs.push('Nad poli 4–6 se válí mlha.');break;
-  case'bourka':for(let i=0;i<6;i++)A[i]=false;st.msgs.push('Všechny zaměřovače spadly do vody.');break;
-  case'vitr':{const f=A[0];for(let i=0;i<5;i++)A[i]=A[i+1];A[5]=false;if(f)st.msgs.push('Zaměřovač z prvního pole uletěl.');break}
-  case'dive':A[a]=false;st.msgs.push('Kachna se potopila, zaměřovač spadl do vody.');break;
+  case'mlha':st.fx.wx='fog';st.wx={t:'fog',p};st.msgs.push('Nad poli 4–6 se válí mlha.');break;
+  case'bourka':st.fx.wx='storm';st.fx.drop=A.map((x,i)=>x?i:-1).filter(i=>i>=0);for(let i=0;i<6;i++)A[i]=false;st.msgs.push('Všechny zaměřovače spadly do vody.');break;
+  case'vitr':{st.fx.wx='wind';st.fx.drop=A[0]?[0]:[];const f=A[0];for(let i=0;i<5;i++)A[i]=A[i+1];A[5]=false;if(f)st.msgs.push('Zaměřovač z prvního pole uletěl.');break}
+  case'dive':st.fx.wx='dive';st.fx.drop=[a];st.fx.at=a;A[a]=false;st.msgs.push('Kachna se potopila, zaměřovač spadl do vody.');break;
   case'helma':st.row[a].ar=true;break;
-  case'vejce':st.dead[p]--;st.deck.splice(Math.random()*(st.deck.length+1)|0,0,{t:'d',c:p});st.msgs.push('🐣 Vylíhla se nová kachna a přidala se do balíčku.');break;
-  case'pes':{for(let i=st.row.length-1;i>=0;i--){const s=st.row[i];s.cv=null;if(s.h!=null){st.row.splice(i+1,0,{k:{t:'d',c:s.h},h:null,cv:null});st.msgs.push(`🐕 Pes vyhnal ${cn(s.h).toLowerCase()} kachnu.`);s.h=null}}
+  case'vejce':st.fx.wx='egg';st.dead[p]--;st.deck.splice(Math.random()*(st.deck.length+1)|0,0,{t:'d',c:p});st.msgs.push('🐣 Vylíhla se nová kachna a přidala se do balíčku.');break;
+  case'pes':{st.fx.wx='dog';for(let i=st.row.length-1;i>=0;i--){const s=st.row[i];s.cv=null;if(s.h!=null){st.row.splice(i+1,0,{k:{t:'d',c:s.h},h:null,cv:null});st.msgs.push(`🐕 Pes vyhnal ${cn(s.h).toLowerCase()} kachnu.`);s.h=null}}
    while(st.row.length>6){const s=st.row.pop();st.deck.unshift(s.k)}break}
  }
 }
@@ -1592,7 +1636,7 @@ function botPlay(){
 function beginTurn(){
  if(S.over)return;const p=S.turn;
  S.row.forEach(s=>{if(s.cv===p)s.cv=null});
- if(S.wx&&S.wx.p===p){S.wx=null;S.log.unshift('🌤️ Mlha se zvedla.')}
+ if(S.wx&&S.wx.p===p){fogLift();S.wx=null;S.log.unshift('🌤️ Mlha se zvedla.')}
  render();
  if(!S.players[p].human)botTimer=setTimeout(botPlay,(FX.anim?700:1150)*spd());
 }
@@ -1999,6 +2043,7 @@ function reliefCheck(){if(!S)return;const now=new Set();S.row.forEach((s,i)=>{if
 
 /* ===================== historie verzí ===================== */
 const CHANGELOG=[
+ ['0.14.2',['Bouřka: záblesk, blesk a déšť nad rybníkem, zaměřovače spadnou do vody','Vítr: přes rybník se prožene vítr a zaměřovače odplachtí doleva, ten z prvního pole uletí','Mlha se pomalu přivalí a při zvednutí se rozplyne','Potápěčka: bubliny a BLUB!, zaměřovač spadne do vody; Vajíčko se vylíhne u balíčku; Lovecký pes proběhne přes rybník','Úvodní hláška už neprozrazuje, čí kachna je na čele – jen kdo začíná']],
  ['0.14.1',['Zásah: kachna se otočí břichem nahoru a rozletí se peříčka v její barvě','Každá barva kachny má svůj hlas – hluboký, vysoký, chraplavý i rychlý','Rána do úkrytu: hvizd kulky, žbluňk do vody a nápis VEDLE!','Zásah do helmy: kovové PING! a helma odletí','Jejda, vedle! a Ostrostřelec mají před ranou hvizd kulky']],
  ['0.14.0',['Počty karet podle originálu: Zamířit 10, Divokej Bill 1, Kachní pochod 6, Leháro 3, Chvátám 3, Rošambo 2, Kachní únik 3 (celkem 52)','Tři rozšíření, každé zvlášť zapínatelné v nastavení hry ✏️','⛈️ Počasí: Mlha (zahalí pole 4–6), Bouřka (smete zaměřovače), Vítr (posune zaměřovače doleva)','🛡️ Kachní triky: Potápěčka (shodí zaměřovač z tvé kachny), Kachní helma (vydrží jeden zásah), Vajíčko (vrátí jednu střelenou kachnu)','🎯 Lovecká výbava: Brokovnice (prostřelí úkryt i helmu), Ostrostřelec (trefa 2 pole od zaměřovače), Lovecký pes (vyžene schované kachny)','Nové kresby pro všech 9 karet rozšíření, mlha nad rybníkem a helma na kachnách','Pravidla v menu ukazují i karty rozšíření']],
  ['0.13.4',['Nové kresby akčních karet: Turbokachna s helmou, brýlemi a šálou','Leháro: kachna se slunečními brýlemi na nafukovacím kruhu','Divokej Bill: kachna s kovbojským kloboukem, šátkem a šerifskou hvězdou','Kachní tanec: disko koule se světly a dvě tančící kachny','Pestřejší barvy kachen na akčních kartách']],
