@@ -1,10 +1,9 @@
 {
- "version": "0.14.2",
+ "version": "0.15.0",
  "notes": [
-  "Bouřka: záblesk, blesk a déšť nad rybníkem, zaměřovače spadnou do vody",
-  "Vítr: přes rybník se prožene vítr a zaměřovače odplachtí doleva, ten z prvního pole uletí",
-  "Mlha se pomalu přivalí a při zvednutí se rozplyne",
-  "Potápěčka: bubliny a BLUB!, zaměřovač spadne do vody; Vajíčko se vylíhne u balíčku; Lovecký pes proběhne přes rybník",
-  "Úvodní hláška už neprozrazuje, čí kachna je na čele – jen kdo začíná"
+  "🎓 Výuková hra: krok za krokem tě naučí zamířit, vystřelit a orientovat se na rybníce (v menu i v Nastavení → Hra)",
+  "💡 Rada: poradí nejlepší tah, zvýrazní kartu i cíl a řekne proč",
+  "↩ Zpět: vrátí tvůj poslední tah i tahy soupeřů po něm",
+  "Radu i vracení tahů jde vypnout v Nastavení → Hra"
  ]
 }
