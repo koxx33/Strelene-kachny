@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Střelené kachny v0.15.0</title>
-<meta name="version" content="0.15.0">
+<title>Střelené kachny v0.16.0</title>
+<meta name="version" content="0.16.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -720,6 +720,23 @@ html.noanim .col.fog .card::after{animation:none}
 .col.fog .fogin::after{animation:fogIn 1.1s ease-out,fogDrift 6s ease-in-out 1.1s infinite alternate}
 @keyframes fogIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
 @media (max-width:440px){.mtiles .mtile .tl{font-size:10px;letter-spacing:-.2px}}
+.stp{max-width:560px;max-height:94dvh;display:flex;flex-direction:column;padding:12px 14px}.stbody{overflow:auto;flex:1 1 auto;min-height:0}
+.stgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}
+@media (min-width:520px){.stgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stgrid div{background:#fff;border:2.5px solid #111;border-radius:10px;box-shadow:2px 2px 0 #111;padding:4px 8px;text-align:center}
+.stgrid b{display:block;font:26px Bangers,Impact,sans-serif;letter-spacing:1px}.stgrid i{font:600 12px system-ui,sans-serif;font-style:normal;color:#334155}
+.stdif,.stfav{display:flex;flex-wrap:wrap;gap:6px 14px;font:600 14px system-ui,sans-serif;margin:2px 2px 6px}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
+@media (min-width:520px){.bgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.bdg{background:#f1f5f9;border:2px solid #94a3b8;border-radius:10px;padding:4px 3px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px}
+.bdg b{font-size:24px;line-height:1.1;filter:grayscale(1);opacity:.55}.bdg i{font:15px Bangers,Impact,sans-serif;letter-spacing:.4px;font-style:normal;color:#64748b}
+.bdg small{font:500 10.5px/1.25 system-ui,sans-serif;color:#64748b}
+.bdg.on{background:#fff7cc;border:2.5px solid #111;box-shadow:2px 2px 0 #111}.bdg.on b{filter:none;opacity:1}.bdg.on i{color:#111}.bdg.on small{color:#334155}
+#overStats .ostl{font:600 14px system-ui,sans-serif;margin:6px 0}
+#overStats .onew{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}#overStats .bdg{min-width:92px;animation:otIn .4s ease-out}
+.btoast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:95;display:flex;gap:10px;align-items:center;background:#fff7cc;border:3px solid #111;border-radius:14px;box-shadow:4px 4px 0 #111;padding:6px 16px 6px 10px;font:600 13px system-ui,sans-serif;animation:otIn .25s ease-out}
+.btoast b{font-size:30px}.btoast strong{font:20px Bangers,Impact,sans-serif;letter-spacing:.5px}.btoast.out{opacity:0;transition:opacity .4s}
+@media (max-width:440px){.mtiles{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.mtiles .mtile .tl{font-size:11px!important}}
 .cb.hinted{outline:4px dashed #facc15;outline-offset:3px;animation:hintPulse 1s ease-in-out infinite}
 .col.hinted .card{outline:4px dashed #facc15;outline-offset:2px;animation:hintPulse 1s ease-in-out infinite}
 @keyframes hintPulse{50%{outline-color:#f97316}}
@@ -742,7 +759,7 @@ html.noanim .col.fog .card::after{animation:none}
 <body>
 <div class="wrap">
  <header>
-  <h1 class="gtitle">Střelené kachny<span class="ver">v0.15.0</span></h1>
+  <h1 class="gtitle">Střelené kachny<span class="ver">v0.16.0</span></h1>
   <div style="display:flex;gap:6px">
    <div class="sndwrap"><button class="btn sm" id="bSound" title="Nastavení (podrž = ztlumit zvuk)">⚙️</button></div>
    <button class="btn sm" id="bFull" title="Celá obrazovka"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg></button>
@@ -767,20 +784,21 @@ html.noanim .col.fog .card::after{animation:none}
 
 <div class="overlay menu" id="start">
  <div class="mwrap">
-  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.15.0</span></div></div>
+  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.16.0</span></div></div>
   <div id="updWrap"></div>
   <div id="contWrap"></div>
   <button class="btn big ok" id="bStart">🦆 Nová hra – do rybníka!</button>
   <button class="mcfg" id="bCfg" type="button"></button>
   <div class="mtiles">
    <button class="mtile" id="bTut" type="button"><span class="ti">🎓</span><span class="tl">Výuka</span></button>
+   <button class="mtile" id="bStats" type="button"><span class="ti">🏅</span><span class="tl">Úspěchy</span></button>
    <button class="mtile" id="bRules2" type="button"><span class="ti">📖</span><span class="tl">Pravidla</span></button>
    <button class="mtile" id="bSnd2" type="button"><span class="ti" id="snd2Ic">⚙️</span><span class="tl">Nastavení</span></button>
    <button class="mtile" id="togFS" type="button"><span class="ti fsic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg></span><span class="tl" id="fsLbl">Na celou</span></button>
    <button class="mtile" id="bOrient" type="button"></button>
    <button class="mtile dk" id="bQuit" type="button"><span class="ti">🚪</span><span class="tl">Konec</span></button>
   </div>
-  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.15.0 · novinky</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
+  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.16.0 · novinky</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
  </div>
 </div>
 
@@ -819,7 +837,7 @@ html.noanim .col.fog .card::after{animation:none}
 <div class="overlay hide" id="updov">
  <div class="panel" style="text-align:center">
   <h2>⬇️ Aktualizace</h2>
-  <p>Nainstalovaná verze: <b id="updCur">0.15.0</b></p>
+  <p>Nainstalovaná verze: <b id="updCur">0.16.0</b></p>
   <label class="tog" style="margin:8px 0"><input type="checkbox" id="cUpd"> Kontrolovat nové verze</label>
   <p id="updMsg" style="min-height:22px;font-weight:600"></p>
   <h3 class="histh">📜 Historie verzí</h3>
@@ -854,17 +872,23 @@ html.noanim .col.fog .card::after{animation:none}
   <div class="cardlist" id="cardlist"></div>
   <h3>Konec hry</h3>
   <p>Hra končí, jakmile zbudou kachny jen jedinému hráči – ten vítězí.</p>
-  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Přesný počet jednotlivých druhů akčních karet pravidla neuvádějí, rozložení 52 karet je proto odhad. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.15.0</p>
+  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Přesný počet jednotlivých druhů akčních karet pravidla neuvádějí, rozložení 52 karet je proto odhad. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.16.0</p>
   <div class="rfoot" id="rFoot"><button class="btn" id="rPrev">◀ Zpět</button><div class="dots" id="rDots"></div><button class="btn pri" id="rNext">Dál ▶</button></div>
   <div class="actions center"><button class="btn pri" id="bCloseRules">Zavřít</button></div>
  </div>
 </div>
 
+<div class="overlay hide" id="statov">
+ <div class="panel stp"><div class="seth"><h2>🏅 Úspěchy</h2><button class="btn sm" id="bStX" title="Zavřít">✕</button></div>
+  <div class="stbody" id="stBody"></div>
+  <div class="actions center"><button class="btn" id="bStReset" type="button">🗑 Vynulovat</button><button class="btn pri" id="bStClose" type="button">Zavřít</button></div></div>
+</div>
 <div class="overlay hide" id="over">
  <div class="panel" style="text-align:center">
   <div class="big" id="overIcon">🏆</div>
   <h2 id="overTitle"></h2>
   <p id="overText"></p>
+  <div id="overStats"></div>
   <div class="actions" style="justify-content:center">
    <button class="btn pri" id="bAgain">Hrát znovu</button>
    <button class="btn" id="bSetup">Nastavení</button>
@@ -873,7 +897,7 @@ html.noanim .col.fog .card::after{animation:none}
 </div>
 
 <script>
-const VERSION='0.15.0';
+const VERSION='0.16.0';
 const COLS=[{h:'#facc15',n:'Žlutá'},{h:'#3b82f6',n:'Modrá'},{h:'#22c55e',n:'Zelená'},{h:'#ec4899',n:'Růžová'},{h:'#f97316',n:'Oranžová'},{h:'#a855f7',n:'Fialová'}];
 const BOTS=['Franta','Lojza','Božka','Venca','Jarmila'];
 const CARDS={
@@ -1200,7 +1224,7 @@ function ambStop(){
 function ambLoop(k,fn,min,max){const id=setTimeout(()=>{AMB.timers=AMB.timers.filter(x=>x!==id);if(!AMB.nodes)return;
  if(chOn(k))try{fn()}catch(e){}ambLoop(k,fn,min,max)},rr(min,max));AMB.timers.push(id)}
 function panTo(c,x,k){if(!c.createStereoPanner)return BUS[k];const p=c.createStereoPanner();p.pan.value=x;p.connect(BUS[k]);return p}
-function ambDuck(){ // v0.15.0: občas kvákne kachna přímo na rybníce (otevře zobák)
+function ambDuck(){ // v0.16.0: občas kvákne kachna přímo na rybníce (otevře zobák)
  if(S&&!S.over&&Math.random()<.55){const ix=pondDucks();if(ix.length){duckSay(ix[Math.random()*ix.length|0],Math.random()<.25?'KVÁK KVÁK!':'KVÁK!','ducks');return}}
  const c=AC,d=panTo(c,rr(-.8,.8),'ducks'),n=Math.random()<.4?rr(2,4)|0:1,pitch=rr(.8,1.2),vol=rr(.12,.25);
  for(let i=0;i<n;i++)quackAt(i*rr(.32,.45),pitch*rr(.95,1.05),vol,d)}
@@ -1538,7 +1562,7 @@ function bindExtraPanel(){const sp=$('soundPanel');
  $('fxPond').onchange=e=>{FX.pond=e.target.checked;saveFX();applyFX()}}
 
 /* ---------- herní logika ---------- */
-function newGame(){UNDO=null;HINT=null;prevAimSids=null;drawFrom=0;lastPos=null;prevAim=null;clearTimeout(oppTimer);oppHide();setTimeout(()=>musPlay(gameTrack(true)),50);
+function newGame(){UNDO=null;setTimeout(()=>{if(S&&!S.st){S.st={hits:0,maxKill:0,hints:0,undos:0,turns:0,cards:{}};S.elim=[];S.diff=cfg.diff||'normal'}},0);HINT=null;prevAimSids=null;drawFrom=0;lastPos=null;prevAim=null;clearTimeout(oppTimer);oppHide();setTimeout(()=>musPlay(gameTrack(true)),50);
  const n=cfg.opp+1,players=[{name:cfg.name.trim()||'Ty',c:cfg.color,human:true}];
  const others=COLS.map((_,i)=>i).filter(i=>i!==cfg.color);
  for(let i=0;i<cfg.opp;i++)players.push({name:BOTS[i],c:others[i],human:false,pers:BOT_PERS[i]});
@@ -1662,7 +1686,7 @@ function beginTurn(){
 let UNDO=null,HINT=null;
 function snapUndo(p){if(p===0&&S.players[0].human&&cfg.undo!==false)UNDO=JSON.stringify({...S,fx:null})}
 function doUndo(){if(!UNDO)return;clearTimeout(botTimer);clearTimeout(oppTimer);botGo=null;oppHide();clearTimeout(fxTimer);
- S=JSON.parse(UNDO);UNDO=null;HINT=null;S.fx=null;resetUI();lastPos=null;prevAim=null;drawFrom=null;S.turn=0;
+ const hs=S.st?S.st.hints:0,us=S.st?S.st.undos:0;S=JSON.parse(UNDO);UNDO=null;if(S.st){S.st.hints=hs;S.st.undos=us+1}HINT=null;S.fx=null;resetUI();lastPos=null;prevAim=null;drawFrom=null;S.turn=0;
  S.log.unshift('↩ Tah vrácen.');sfx('swish');render();saveGame()}
 function hintWhy(b){const t=b.t,st=clone();apply(st,0,t,b.sel,b.perm);const sel=(b.sel||[]).map(i=>i+1);
  const enemy=S.players.reduce((a,_,q)=>q?a+(st.dead[q]-S.dead[q]):a,0);
@@ -1674,7 +1698,7 @@ function hintWhy(b){const t=b.t,st=clone();apply(st,0,t,b.sel,b.perm);const sel=
  if(['back','fwd','turbo','march','dance','rosambo'].includes(t))return 'dostaneš svou kachnu z nebezpečí';
  if(['bourka','vitr','pes'].includes(t))return 'zamícháš soupeřům plány';
  return sel.length?`vyber pole ${sel.join(' a ')}`:'';}
-function giveHint(){if(!S||!myTurn()||S.over)return;sfx('click');
+function giveHint(){if(!S||!myTurn()||S.over)return;sfx('click');if(S.st)S.st.hints++;
  const b=aiChoose(0,'hard',null);
  if(!b){const hi=0;HINT={hi,t:S.hands[0][hi],sel:[]};flashStatus('💡 Nic nejde zahrát – ťukni na kartu a odhoď ji.');return}
  HINT={hi:b.hi,t:b.t,sel:b.sel||[],perm:b.perm};
@@ -1683,7 +1707,9 @@ function play(p,hi,sel,perm){
  snapUndo(p);if(p===0)HINT=null;
  flyPrep(p,hi);
  const t=S.hands[p].splice(hi,1)[0];S.discard.push(t);
+ const d0=S.dead.slice();
  apply(S,p,t,sel,perm);
+ if(p===0&&S.st){const k=S.dead.reduce((a,v,q)=>q?a+v-d0[q]:a,0);S.st.hits+=k;S.st.maxKill=Math.max(S.st.maxKill,k);S.st.turns++;S.st.cards[t]=(S.st.cards[t]||0)+1}
  cardSound(t,S.msgs.filter(m=>m.startsWith('💥')).length,S.msgs.some(m=>m.startsWith('Rána do úkrytu')||m.startsWith('🪖')));
  S.log.unshift(`${pn(p)}: ${CARDS[t].i} ${CARDS[t].n}${S.msgs.length?' – '+S.msgs.join(' '):''}`);
  finishTurn(p);
@@ -1700,10 +1726,11 @@ function finishTurn(p){
  const keep=p!==0?ui.detail:null;resetUI();ui.detail=keep;
  while(S.hands[p].length<3){const c=drawAction();if(!c)break;S.hands[p].push(c)}
  const alive=S.players.map((_,q)=>q).filter(q=>aliveCount(S,q)>0);
+ if(S.elim)S.players.forEach((_,q)=>{if(!alive.includes(q)&&!S.elim.includes(q))S.elim.push(q)});
  if(alive.length<=1){S.over=true;lsDel(SKEY);render();showOver(alive[0]);return}
  S.turn=(p+1)%S.players.length;saveGame();beginTurn();
 }
-function showOver(w){musStop();MUS.want=null;
+function showOver(w){musStop();MUS.want=null;try{overStats(recordGame(w))}catch(e){$('overStats').innerHTML=''}
  const me=w===0;setTimeout(()=>sfx(me?'win':'lose'),700);$('overIcon').textContent=w==null?'🪦':me?'🏆':'🦆';
  $('overTitle').textContent=w==null?'Nepřežila žádná kachna!':me?'Vyhrál(a) jsi!':`Vítězí ${pn(w)}`;
  $('overText').textContent=w==null?'Rybník je prázdný.':`Na rybníce zbyla jen ${cn(w).toLowerCase()} kachna${me?' – tvoje!':'.'}`;
@@ -2089,6 +2116,7 @@ function reliefCheck(){if(!S)return;const now=new Set();S.row.forEach((s,i)=>{if
 
 /* ===================== historie verzí ===================== */
 const CHANGELOG=[
+ ['0.16.0',['🏅 Úspěchy: statistiky her – výhry, série, zásahy, ztráty, výsledky podle obtížnosti a nejoblíbenější karty','15 odznaků k získání, např. První lov, Dvě jednou ranou, Nedotknutelný, Mistr rybníka, Velký lov nebo Absolvent výuky','Po hře se ukáže umístění, počet tvých zásahů a nově získané odznaky','Na úzkém telefonu jsou dlaždice v menu ve dvou řadách, aby se vešly popisky']],
  ['0.15.0',['🎓 Výuková hra: krok za krokem tě naučí zamířit, vystřelit a orientovat se na rybníce (v menu i v Nastavení → Hra)','💡 Rada: poradí nejlepší tah, zvýrazní kartu i cíl a řekne proč','↩ Zpět: vrátí tvůj poslední tah i tahy soupeřů po něm','Radu i vracení tahů jde vypnout v Nastavení → Hra']],
  ['0.14.2',['Bouřka: záblesk, blesk a déšť nad rybníkem, zaměřovače spadnou do vody','Vítr: přes rybník se prožene vítr a zaměřovače odplachtí doleva, ten z prvního pole uletí','Mlha se pomalu přivalí a při zvednutí se rozplyne','Potápěčka: bubliny a BLUB!, zaměřovač spadne do vody; Vajíčko se vylíhne u balíčku; Lovecký pes proběhne přes rybník','Úvodní hláška už neprozrazuje, čí kachna je na čele – jen kdo začíná']],
  ['0.14.1',['Zásah: kachna se otočí břichem nahoru a rozletí se peříčka v její barvě','Každá barva kachny má svůj hlas – hluboký, vysoký, chraplavý i rychlý','Rána do úkrytu: hvizd kulky, žbluňk do vody a nápis VEDLE!','Zásah do helmy: kovové PING! a helma odletí','Jejda, vedle! a Ostrostřelec mají před ranou hvizd kulky']],
@@ -2121,7 +2149,7 @@ renderHistory();
 
 /* ===================== automatický test (otevři hru s ?test=200) ===================== */
 function runSelfTest(n){
- const t0=performance.now(),errs=[],anim=FX.anim,mOn=SET.master.on,r0=render,s0=saveGame,keepSave=lsGet(SKEY),keepCfg=JSON.stringify(cfg),diffs=['easy','normal','hard'];FX.anim=false;SET.master.on=false;render=()=>{};saveGame=()=>{};let ok=0,turns=0;
+ TESTING=true;const t0=performance.now(),errs=[],anim=FX.anim,mOn=SET.master.on,r0=render,s0=saveGame,keepSave=lsGet(SKEY),keepCfg=JSON.stringify(cfg),diffs=['easy','normal','hard'];FX.anim=false;SET.master.on=false;render=()=>{};saveGame=()=>{};let ok=0,turns=0;
  for(let g=0;g<n;g++){
   try{cfg.opp=1+g%5;cfg.diff=diffs[g%3];cfg.exp=g%2?{wx:1,trick:1,hunt:1}:(g%4===2?{hunt:1}:{});newGame();clearTimeout(botTimer);clearTimeout(oppTimer);S.players.forEach(p=>p.human=false);
    let k=0;
@@ -2132,7 +2160,7 @@ function runSelfTest(n){
    if(!S.over)throw Error('hra neskončila');ok++;
   }catch(e){errs.push('hra '+(g+1)+': '+e.message)}
  }
- render=r0;saveGame=s0;clearTimeout(botTimer);clearTimeout(oppTimer);oppHide();stopGame();if(keepSave)lsSet(SKEY,keepSave);else lsDel(SKEY);cfg=JSON.parse(keepCfg);FX.anim=anim;SET.master.on=mOn;showMenu();cfgChip();
+ TESTING=false;render=r0;saveGame=s0;clearTimeout(botTimer);clearTimeout(oppTimer);oppHide();stopGame();if(keepSave)lsSet(SKEY,keepSave);else lsDel(SKEY);cfg=JSON.parse(keepCfg);FX.anim=anim;SET.master.on=mOn;showMenu();cfgChip();
  const sec=((performance.now()-t0)/1000).toFixed(1);
  const box=document.createElement('div');box.id='selftest';
  box.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:999;background:#fff;border:3px solid #111;border-radius:12px;box-shadow:4px 4px 0 #111;padding:10px 14px;font:600 15px Fredoka,sans-serif;max-width:92vw';
@@ -2188,6 +2216,58 @@ function aiChoose(p,diff,pers){
 /* ťuknutí přeskočí čekání na tah soupeře */
 document.addEventListener('pointerdown',e=>{if(botGo&&e.target.closest&&e.target.closest('.oppbig,#board,.pond,.hand,#hand'))botGo()},true);
 {const _os=oppShow;oppShow=function(p,t){_os(p,t);const w=document.querySelector('.oppbig');if(w&&FX.anim){const h=document.createElement('div');h.className='skiphint';h.textContent='ťukni = přeskočit';w.appendChild(h)}}}
+/* ---------- statistiky a odznaky ---------- */
+let TESTING=false;const STKEY='kachnyStats';
+const BADGES=[
+ ['first','🦆','První lov','Vyhraj svou první hru.'],
+ ['hunt3','🎯','Lovec','Zastřel 3 kachny v jedné hře.'],
+ ['double','💥','Dvě jednou ranou','Zastřel 2 kachny jedním tahem.'],
+ ['untouched','🛡️','Nedotknutelný','Vyhraj bez ztráty jediné kachny.'],
+ ['close','😅','O chlup','Vyhraj s poslední kachnou.'],
+ ['streak3','🔥','Série','Vyhraj 3 hry v řadě.'],
+ ['hard','🏆','Mistr rybníka','Vyhraj na těžkou obtížnost.'],
+ ['all5','👑','Proti všem','Vyhraj proti 5 soupeřům.'],
+ ['storm','⛈️','Přežil bouřku','Vyhraj se zapnutým Počasím.'],
+ ['allexp','🎪','Velký lov','Vyhraj se všemi třemi rozšířeními.'],
+ ['nohelp','🧠','Samouk','Vyhraj (aspoň střední) bez 💡 rady a ↩ vracení.'],
+ ['tut','🎓','Absolvent','Dokonči výukovou hru.'],
+ ['collect','🃏','Sběratel','Zahraj všech 16 základních karet.'],
+ ['games10','🏠','Stálý host','Odehraj 10 her.'],
+ ['hundred','💯','Stovka','Zastřel celkem 100 kachen.']];
+function stLoad(){let o=null;try{o=JSON.parse(lsGet(STKEY)||'null')}catch(e){}return Object.assign({games:0,wins:0,streak:0,best:0,hits:0,lost:0,places:{},diff:{},cards:{},maxKill:0,badges:{}},o||{})}
+function stSave(o){lsSet(STKEY,JSON.stringify(o))}
+function unlockOne(id){if(TESTING)return;const o=stLoad();if(o.badges[id])return;o.badges[id]=Date.now();stSave(o);badgeToast(id)}
+function badgeToast(id){const b=BADGES.find(x=>x[0]===id);if(!b)return;const t=document.createElement('div');t.className='btoast';t.innerHTML=`<b>${b[1]}</b><span>Nový odznak<br><strong>${b[2]}</strong></span>`;document.body.appendChild(t);sfx('win');setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),400)},2600)}
+function recordGame(w){
+ if(TESTING||!S||S.tut||!S.st)return null;const o=stLoad(),g=S.st,win=w===0,n=S.players.length;
+ let place=1;if(!win){const ix=(S.elim||[]).indexOf(0);place=ix<0?1:n-ix}
+ o.games++;if(win){o.wins++;o.streak++;o.best=Math.max(o.best,o.streak)}else o.streak=0;
+ o.places[place]=(o.places[place]||0)+1;const d=S.diff||'normal';o.diff[d]=o.diff[d]||{g:0,w:0};o.diff[d].g++;if(win)o.diff[d].w++;
+ o.hits+=g.hits;o.lost+=S.dead[0];o.maxKill=Math.max(o.maxKill,g.maxKill);Object.entries(g.cards).forEach(([t,c])=>o.cards[t]=(o.cards[t]||0)+c);
+ const ex=S.exp||{},base=Object.keys(CARDS).filter(k=>!CARDS[k].x),test={
+  first:win,hunt3:g.hits>=3,double:g.maxKill>=2,untouched:win&&S.dead[0]===0,close:win&&aliveCount(S,0)===1,streak3:o.streak>=3,
+  hard:win&&d==='hard',all5:win&&n>=6,storm:win&&ex.wx,allexp:win&&ex.wx&&ex.trick&&ex.hunt,nohelp:win&&d!=='easy'&&!g.hints&&!g.undos,
+  collect:base.every(k=>o.cards[k]),games10:o.games>=10,hundred:o.hits>=100};
+ const fresh=[];Object.entries(test).forEach(([id,ok])=>{if(ok&&!o.badges[id]){o.badges[id]=Date.now();fresh.push(id)}});
+ stSave(o);return{o,fresh,place,n,win,g}}
+function overStats(r){const el=$('overStats');if(!r){el.innerHTML='';return}
+ el.innerHTML=`<div class="ostl">${r.win?`🔥 Série výher: <b>${r.o.streak}</b>`:`Umístění: <b>${r.place}. z ${r.n}</b>`} · 🎯 Tvoje zásahy: <b>${r.g.hits}</b></div>`+
+ (r.fresh.length?`<div class="ostl">🏅 ${r.fresh.length>1?'Nové odznaky':'Nový odznak'}!</div><div class="onew">${r.fresh.map(id=>{const b=BADGES.find(x=>x[0]===id);return `<span class="bdg on"><b>${b[1]}</b><i>${b[2]}</i></span>`}).join('')}</div>`:'')}
+function openStats(){ac();sfx('click');const o=stLoad(),pct=o.games?Math.round(o.wins/o.games*100):0;
+ const fav=Object.entries(o.cards).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ const nb=Object.keys(o.badges).length;
+ $('stBody').innerHTML=`<div class="stgrid">
+  <div><b>${o.games}</b><i>odehraných her</i></div><div><b>${o.wins}</b><i>výher (${pct} %)</i></div>
+  <div><b>${o.streak}</b><i>série teď · nejlepší ${o.best}</i></div><div><b>${o.hits}</b><i>zastřelených kachen</i></div>
+  <div><b>${o.lost}</b><i>tvých ztracených kachen</i></div><div><b>${o.maxKill}</b><i>nejvíc kachen jednou ranou</i></div></div>
+  ${o.games?`<div class="sp-sec">🎚️ Podle obtížnosti</div><div class="stdif">${Object.entries(DIFFS).map(([k,v])=>{const x=o.diff[k]||{g:0,w:0};return `<span>${v.n}: <b>${x.w}/${x.g}</b></span>`}).join('')}</div>`:''}
+  ${fav.length?`<div class="sp-sec">🃏 Nejoblíbenější karty</div><div class="stfav">${fav.map(([t,c])=>`<span>${CARDS[t]?CARDS[t].i+' '+CARDS[t].n:t} <b>${c}×</b></span>`).join('')}</div>`:''}
+  <div class="sp-sec">🏅 Odznaky ${nb}/${BADGES.length}</div>
+  <div class="bgrid">${BADGES.map(([id,ic,n,d])=>{const t=o.badges[id];return `<div class="bdg ${t?'on':''}" title="${d}"><b>${t?ic:'🔒'}</b><i>${n}</i><small>${d}${t?'<br>✔ '+new Date(t).toLocaleDateString('cs-CZ'):''}</small></div>`}).join('')}</div>`;
+ $('bStReset').textContent='🗑 Vynulovat';$('bStReset').dataset.c='';$('statov').classList.remove('hide')}
+function closeStats(){$('statov').classList.add('hide')}
+$('bStats').onclick=openStats;$('bStX').onclick=closeStats;$('bStClose').onclick=closeStats;
+$('bStReset').onclick=()=>{const b=$('bStReset');if(b.dataset.c){lsDel(STKEY);sfx('swish');openStats();return}b.dataset.c='1';b.textContent='Opravdu smazat?';sfx('error');setTimeout(()=>{b.dataset.c='';b.textContent='🗑 Vynulovat'},3000)};
 /* ---------- výuková hra ---------- */
 let TUT=null;
 function placeK(j,pred,lock){const R=S.row;if(pred(R[j].k))return;
@@ -2233,7 +2313,7 @@ function coachTick(){
   c.innerHTML=`<span class="cdk">${duckSVG('#facc15')}</span><div>${st.t()}</div><div class="cbt"><button class="cskip" type="button">Ukončit výuku</button>${st.next?`<button class="btn ok" type="button" data-n>${st.last?'Hrát!':'Dál ▸'}</button>`:''}</div>`;
   document.body.appendChild(c);
   c.querySelector('.cskip').onclick=()=>{sfx('click');coachEnd()};
-  const n=c.querySelector('[data-n]');if(n)n.onclick=()=>{sfx('click');if(st.last){coachEnd();return}TUT.step++;coachTick()}}
+  const n=c.querySelector('[data-n]');if(n)n.onclick=()=>{sfx('click');if(st.last){coachEnd();unlockOne('tut');return}TUT.step++;coachTick()}}
  const r=el?el.getBoundingClientRect():null,H=innerHeight,ch=c.offsetHeight;
  let top;if(!r)top=H*.42-ch/2;else if(r.top+r.height/2<H*.5)top=Math.min(H-ch-8,r.bottom+14);else top=Math.max(8,r.top-ch-14);
  if(r&&r.height>H*.5)top=H-ch-8;

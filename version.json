@@ -1,9 +1,9 @@
 {
- "version": "0.15.0",
+ "version": "0.16.0",
  "notes": [
-  "🎓 Výuková hra: krok za krokem tě naučí zamířit, vystřelit a orientovat se na rybníce (v menu i v Nastavení → Hra)",
-  "💡 Rada: poradí nejlepší tah, zvýrazní kartu i cíl a řekne proč",
-  "↩ Zpět: vrátí tvůj poslední tah i tahy soupeřů po něm",
-  "Radu i vracení tahů jde vypnout v Nastavení → Hra"
+  "🏅 Úspěchy: statistiky her – výhry, série, zásahy, ztráty, výsledky podle obtížnosti a nejoblíbenější karty",
+  "15 odznaků k získání, např. První lov, Dvě jednou ranou, Nedotknutelný, Mistr rybníka, Velký lov nebo Absolvent výuky",
+  "Po hře se ukáže umístění, počet tvých zásahů a nově získané odznaky",
+  "Na úzkém telefonu jsou dlaždice v menu ve dvou řadách, aby se vešly popisky"
  ]
 }
