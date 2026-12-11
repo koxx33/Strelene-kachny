@@ -1,9 +1,10 @@
 {
- "version": "0.16.0",
+ "version": "0.17.0",
  "notes": [
-  "🏅 Úspěchy: statistiky her – výhry, série, zásahy, ztráty, výsledky podle obtížnosti a nejoblíbenější karty",
-  "15 odznaků k získání, např. První lov, Dvě jednou ranou, Nedotknutelný, Mistr rybníka, Velký lov nebo Absolvent výuky",
-  "Po hře se ukáže umístění, počet tvých zásahů a nově získané odznaky",
-  "Na úzkém telefonu jsou dlaždice v menu ve dvou řadách, aby se vešly popisky"
+  "Kreslené portréty soupeřů – podle povahy mají kovbojský klobouk, korunu, helmu, párty čepičku nebo sluneční brýle",
+  "Soupeři mluví: při tahu prohodí hlášku a po zásahu se radují nebo naříkají",
+  "Velký nápis TVŮJ TAH! když jsi na řadě",
+  "Vítězná obrazovka se stupni vítězů a konfetami",
+  "Vlastní kreslené ikony místo emoji v horní liště a v menu"
  ]
 }

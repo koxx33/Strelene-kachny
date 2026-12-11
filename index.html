@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Střelené kachny v0.16.0</title>
-<meta name="version" content="0.16.0">
+<title>Střelené kachny v0.17.0</title>
+<meta name="version" content="0.17.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -720,6 +720,22 @@ html.noanim .col.fog .card::after{animation:none}
 .col.fog .fogin::after{animation:fogIn 1.1s ease-out,fogDrift 6s ease-in-out 1.1s infinite alternate}
 @keyframes fogIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
 @media (max-width:440px){.mtiles .mtile .tl{font-size:10px;letter-spacing:-.2px}}
+.ic{width:22px;height:22px;display:block}.mtile .ti .ic{width:clamp(22px,6vw,30px);height:auto;margin:0 auto}
+.btn.sm .ic{margin:auto}
+.ptr{overflow:hidden!important}.dot .ptr{width:100%;height:100%;display:block}
+.opptag{display:flex!important;align-items:center;gap:8px}.opptag .tptr{width:40px;height:38px;flex:0 0 auto;display:block}.opptag .tptr svg{width:100%;height:100%;overflow:visible}
+.opptag em{display:block;font:italic 600 13px system-ui,sans-serif;color:#334155;margin-top:1px}
+.csay{z-index:75;font-size:clamp(12px,3.2vw,14px)}
+.tbanner{position:fixed;left:50%;top:44%;z-index:85;pointer-events:none}
+.tbanner span{display:block;font:clamp(36px,11vw,64px) Bangers,Impact,sans-serif;letter-spacing:2px;color:#ffe14d;-webkit-text-stroke:2.5px #111;paint-order:stroke;text-shadow:4px 4px 0 #111;white-space:nowrap}
+.confetto{position:fixed;top:0;z-index:96;pointer-events:none;border:1.5px solid #111;border-radius:2px}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:4px 0 6px}
+.pod{display:flex;flex-direction:column;align-items:center;width:30%;max-width:110px}.pod b{font:16px Bangers,Impact,sans-serif;letter-spacing:.5px;margin:1px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pface{width:54px;height:52px}.p1 .pface{width:70px;height:66px}.pface svg{width:100%;height:100%;overflow:visible}
+.pstep{width:100%;border:3px solid #111;border-bottom:0;border-radius:8px 8px 0 0;font:28px Bangers,Impact,sans-serif;color:#111;display:flex;align-items:center;justify-content:center;box-shadow:3px 0 0 #111}
+.p1 .pstep{height:54px;background:#facc15}.p2 .pstep{height:38px;background:#e2e8f0}.p3 .pstep{height:28px;background:#fdba74}
+.prest{font:600 13px system-ui,sans-serif;color:#334155;margin-bottom:4px}
+#over .big{font-size:40px!important;line-height:1}
 .stp{max-width:560px;max-height:94dvh;display:flex;flex-direction:column;padding:12px 14px}.stbody{overflow:auto;flex:1 1 auto;min-height:0}
 .stgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}
 @media (min-width:520px){.stgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -759,13 +775,13 @@ html.noanim .col.fog .card::after{animation:none}
 <body>
 <div class="wrap">
  <header>
-  <h1 class="gtitle">Střelené kachny<span class="ver">v0.16.0</span></h1>
+  <h1 class="gtitle">Střelené kachny<span class="ver">v0.17.0</span></h1>
   <div style="display:flex;gap:6px">
-   <div class="sndwrap"><button class="btn sm" id="bSound" title="Nastavení (podrž = ztlumit zvuk)">⚙️</button></div>
+   <div class="sndwrap"><button class="btn sm" id="bSound" title="Nastavení (podrž = ztlumit zvuk)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7" fill="#cbd5e1"/><path d="M12 1.8v3.4M12 18.8v3.4M1.8 12h3.4M18.8 12h3.4M4.8 4.8l2.4 2.4M16.8 16.8l2.4 2.4M4.8 19.2l2.4-2.4M16.8 7.2l2.4-2.4" stroke-width="3"/><circle cx="12" cy="12" r="2.8" fill="#fff"/></svg></button></div>
    <button class="btn sm" id="bFull" title="Celá obrazovka"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg></button>
-   <button class="btn sm" id="bLog" title="Záznam hry">📜</button>
-   <button class="btn sm" id="bRules" title="Pravidla">📖</button>
-   <button class="btn sm" id="bHome" title="Domů – uloží hru">🏠</button>
+   <button class="btn sm" id="bLog" title="Záznam hry"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z" fill="#fef3c7"/><path d="M6 3a2 2 0 0 0-2 2v2h2M9 8h7M9 12h7M9 16h5"/></svg></button>
+   <button class="btn sm" id="bRules" title="Pravidla"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5c3.2-1.6 6.3-1.4 9.5 1 3.2-2.4 6.3-2.6 9.5-1v13.5c-3.2-1.6-6.3-1.4-9.5 1-3.2-2.4-6.3-2.6-9.5-1z" fill="#fde68a"/><path d="M12 6.5v13.5"/></svg></button>
+   <button class="btn sm" id="bHome" title="Domů – uloží hru"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5V21h5v-6h4v6h5V10.5" fill="#fef3c7"/><path d="M2.5 11.5 12 3l9.5 8.5" stroke-width="2.8"/><path d="M10 15h4v6h-4z" fill="#f97316"/></svg></button>
   </div>
  </header>
  <div class="players" id="players"></div>
@@ -784,21 +800,21 @@ html.noanim .col.fog .card::after{animation:none}
 
 <div class="overlay menu" id="start">
  <div class="mwrap">
-  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.16.0</span></div></div>
+  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.17.0</span></div></div>
   <div id="updWrap"></div>
   <div id="contWrap"></div>
   <button class="btn big ok" id="bStart">🦆 Nová hra – do rybníka!</button>
   <button class="mcfg" id="bCfg" type="button"></button>
   <div class="mtiles">
-   <button class="mtile" id="bTut" type="button"><span class="ti">🎓</span><span class="tl">Výuka</span></button>
-   <button class="mtile" id="bStats" type="button"><span class="ti">🏅</span><span class="tl">Úspěchy</span></button>
-   <button class="mtile" id="bRules2" type="button"><span class="ti">📖</span><span class="tl">Pravidla</span></button>
-   <button class="mtile" id="bSnd2" type="button"><span class="ti" id="snd2Ic">⚙️</span><span class="tl">Nastavení</span></button>
+   <button class="mtile" id="bTut" type="button"><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11v5c3.5 2.8 8.5 2.8 12 0v-5" fill="#475569"/><path d="M1.5 9 12 4l10.5 5L12 14z" fill="#334155"/><path d="M21.5 9.5v6"/><circle cx="21.5" cy="16.5" r="1.3" fill="#facc15"/></svg></span><span class="tl">Výuka</span></button>
+   <button class="mtile" id="bStats" type="button"><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2l4 8M17 2l-4 8" stroke="#2563eb" stroke-width="3.2"/><path d="M7 2l4 8M17 2l-4 8" stroke="#111" stroke-width="1"/><circle cx="12" cy="15.5" r="6" fill="#facc15"/><path d="M12 12.3l1 2.1 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z" fill="#fff" stroke-width="1.2"/></svg></span><span class="tl">Úspěchy</span></button>
+   <button class="mtile" id="bRules2" type="button"><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5c3.2-1.6 6.3-1.4 9.5 1 3.2-2.4 6.3-2.6 9.5-1v13.5c-3.2-1.6-6.3-1.4-9.5 1-3.2-2.4-6.3-2.6-9.5-1z" fill="#fde68a"/><path d="M12 6.5v13.5"/></svg></span><span class="tl">Pravidla</span></button>
+   <button class="mtile" id="bSnd2" type="button"><span class="ti" id="snd2Ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7" fill="#cbd5e1"/><path d="M12 1.8v3.4M12 18.8v3.4M1.8 12h3.4M18.8 12h3.4M4.8 4.8l2.4 2.4M16.8 16.8l2.4 2.4M4.8 19.2l2.4-2.4M16.8 7.2l2.4-2.4" stroke-width="3"/><circle cx="12" cy="12" r="2.8" fill="#fff"/></svg></span><span class="tl">Nastavení</span></button>
    <button class="mtile" id="togFS" type="button"><span class="ti fsic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg></span><span class="tl" id="fsLbl">Na celou</span></button>
    <button class="mtile" id="bOrient" type="button"></button>
-   <button class="mtile dk" id="bQuit" type="button"><span class="ti">🚪</span><span class="tl">Konec</span></button>
+   <button class="mtile dk" id="bQuit" type="button"><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5h11V21" fill="#b45309"/><path d="M2.5 21h19"/><circle cx="13" cy="12.5" r="1.1" fill="#facc15"/><path d="M16 7l4-1v14l-4 1" fill="#78350f"/></svg></span><span class="tl">Konec</span></button>
   </div>
-  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.16.0 · novinky</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
+  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.17.0 · novinky</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
  </div>
 </div>
 
@@ -837,7 +853,7 @@ html.noanim .col.fog .card::after{animation:none}
 <div class="overlay hide" id="updov">
  <div class="panel" style="text-align:center">
   <h2>⬇️ Aktualizace</h2>
-  <p>Nainstalovaná verze: <b id="updCur">0.16.0</b></p>
+  <p>Nainstalovaná verze: <b id="updCur">0.17.0</b></p>
   <label class="tog" style="margin:8px 0"><input type="checkbox" id="cUpd"> Kontrolovat nové verze</label>
   <p id="updMsg" style="min-height:22px;font-weight:600"></p>
   <h3 class="histh">📜 Historie verzí</h3>
@@ -872,7 +888,7 @@ html.noanim .col.fog .card::after{animation:none}
   <div class="cardlist" id="cardlist"></div>
   <h3>Konec hry</h3>
   <p>Hra končí, jakmile zbudou kachny jen jedinému hráči – ten vítězí.</p>
-  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Přesný počet jednotlivých druhů akčních karet pravidla neuvádějí, rozložení 52 karet je proto odhad. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.16.0</p>
+  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Přesný počet jednotlivých druhů akčních karet pravidla neuvádějí, rozložení 52 karet je proto odhad. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.17.0</p>
   <div class="rfoot" id="rFoot"><button class="btn" id="rPrev">◀ Zpět</button><div class="dots" id="rDots"></div><button class="btn pri" id="rNext">Dál ▶</button></div>
   <div class="actions center"><button class="btn pri" id="bCloseRules">Zavřít</button></div>
  </div>
@@ -886,6 +902,7 @@ html.noanim .col.fog .card::after{animation:none}
 <div class="overlay hide" id="over">
  <div class="panel" style="text-align:center">
   <div class="big" id="overIcon">🏆</div>
+  <div id="overPod"></div>
   <h2 id="overTitle"></h2>
   <p id="overText"></p>
   <div id="overStats"></div>
@@ -897,7 +914,7 @@ html.noanim .col.fog .card::after{animation:none}
 </div>
 
 <script>
-const VERSION='0.16.0';
+const VERSION='0.17.0';
 const COLS=[{h:'#facc15',n:'Žlutá'},{h:'#3b82f6',n:'Modrá'},{h:'#22c55e',n:'Zelená'},{h:'#ec4899',n:'Růžová'},{h:'#f97316',n:'Oranžová'},{h:'#a855f7',n:'Fialová'}];
 const BOTS=['Franta','Lojza','Božka','Venca','Jarmila'];
 const CARDS={
@@ -991,6 +1008,8 @@ const ACC={
  star:`<path d="M38 33 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5-2.4 -4.5 2.4 .9-5 -3.6-3.5 5-.7z" fill="#fde047" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>`,
  sweat:`<path d="M34 3 q-4 6 0 8 q4-2 0-8z" fill="#7dd3fc" stroke="#111" stroke-width="1.4"/>`,
  army:`<g stroke="#111" stroke-width="2.2" stroke-linejoin="round"><path d="M6 15 Q6 1 21 1 Q36 2 35 16 Z" fill="#65a30d"/><path d="M3 16 H38" stroke-width="3.4"/><path d="M14 6 q3 -2 6 -1M24 8 q3 -1 5 1" stroke="#3f6212" stroke-width="1.6" fill="none"/></g>`,
+ crown:`<g stroke="#111" stroke-width="2" stroke-linejoin="round"><path d="M8 7 L9 -5 L14.5 1 L20 -7 L25.5 1 L31 -5 L32 7 Z" fill="#facc15"/><circle cx="20" cy="2" r="1.8" fill="#ef4444" stroke-width="1.2"/><circle cx="13" cy="4" r="1.3" fill="#3b82f6" stroke-width="1"/><circle cx="27" cy="4" r="1.3" fill="#22c55e" stroke-width="1"/></g>`,
+ party:`<g stroke="#111" stroke-width="2" stroke-linejoin="round" transform="rotate(14 22 0)"><path d="M13 7 L22 -14 L31 7 Z" fill="#a855f7"/><path d="M16 0 L28 0M18.5 -6 L25.5 -6" stroke="#facc15" stroke-width="2.6"/><circle cx="22" cy="-14" r="2.8" fill="#facc15"/></g>`,
  bow:`<g stroke="#111" stroke-width="1.6" stroke-linejoin="round" transform="rotate(20 27 6)"><path d="M27 6 L19 1 L19 11Z M27 6 L35 1 L35 11Z" fill="#facc15"/><circle cx="27" cy="6" r="2.6" fill="#facc15"/></g>`
 };
 function DA(x,y,sc,col,acc,flip,rot){const inner=duckGC(col)+(acc||[]).map(a=>ACC[a]).join('');
@@ -1224,7 +1243,7 @@ function ambStop(){
 function ambLoop(k,fn,min,max){const id=setTimeout(()=>{AMB.timers=AMB.timers.filter(x=>x!==id);if(!AMB.nodes)return;
  if(chOn(k))try{fn()}catch(e){}ambLoop(k,fn,min,max)},rr(min,max));AMB.timers.push(id)}
 function panTo(c,x,k){if(!c.createStereoPanner)return BUS[k];const p=c.createStereoPanner();p.pan.value=x;p.connect(BUS[k]);return p}
-function ambDuck(){ // v0.16.0: občas kvákne kachna přímo na rybníce (otevře zobák)
+function ambDuck(){ // v0.17.0: občas kvákne kachna přímo na rybníce (otevře zobák)
  if(S&&!S.over&&Math.random()<.55){const ix=pondDucks();if(ix.length){duckSay(ix[Math.random()*ix.length|0],Math.random()<.25?'KVÁK KVÁK!':'KVÁK!','ducks');return}}
  const c=AC,d=panTo(c,rr(-.8,.8),'ducks'),n=Math.random()<.4?rr(2,4)|0:1,pitch=rr(.8,1.2),vol=rr(.12,.25);
  for(let i=0;i<n;i++)quackAt(i*rr(.32,.45),pitch*rr(.95,1.05),vol,d)}
@@ -1510,7 +1529,8 @@ function flyGo(){const f=FLY;FLY=null;if(!f)return;const t=document.querySelecto
 
 /* --- tah soupeře: karta uprostřed obrazovky --- */
 function oppShow(p,t){oppHide();if(SHOOT.includes(t))setTimeout(()=>sfx('pump'),250);const w=document.createElement('div');w.className='oppbig';w.innerHTML=cardFace(t);document.body.appendChild(w);fitCards();artAnimate(w);
- const tag=document.createElement('div');tag.className='dstate opptag';tag.textContent=pn(p)+' hraje';document.body.appendChild(tag);
+ const tag=document.createElement('div');tag.className='dstate opptag';const qk=SHOOT.includes(t)?'shot':['aim','dthreat','right','left'].includes(t)?'aim':'other',qq=Math.random()<.6?quip(p,qk):'';
+ tag.innerHTML=`<span class="tptr">${portrait(p)}</span><span>${pn(p)} hraje${qq?`<em>„${qq}“</em>`:''}</span>`;document.body.appendChild(tag);
  const r=w.getBoundingClientRect();tag.style.top=Math.max(4,r.top-tag.offsetHeight-8)+'px';sfx('swish');
  w.animate([{transform:'translate(-50%,-50%) scale(.2) rotate(-25deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.08) rotate(3deg)',opacity:1,offset:.7},{transform:'translate(-50%,-50%)'}],{duration:420,easing:'ease-out'})}
 function oppHide(){document.querySelectorAll('.oppbig,.opptag').forEach(x=>x.remove())}
@@ -1681,6 +1701,7 @@ function beginTurn(){
  S.row.forEach(s=>{if(s.cv===p)s.cv=null});
  if(S.wx&&S.wx.p===p){fogLift();S.wx=null;S.log.unshift('🌤️ Mlha se zvedla.')}
  render();
+ if(S.players[p].human&&S.players.length>1&&!(S.tut&&TUT))setTimeout(turnBanner,FX.anim?350:0);
  if(!S.players[p].human)botTimer=setTimeout(botPlay,(FX.anim?700:1150)*spd());
 }
 let UNDO=null,HINT=null;
@@ -1709,6 +1730,8 @@ function play(p,hi,sel,perm){
  const t=S.hands[p].splice(hi,1)[0];S.discard.push(t);
  const d0=S.dead.slice();
  apply(S,p,t,sel,perm);
+ {const vic=S.players.map((_,q)=>q).filter(q=>S.dead[q]>d0[q]);if(vic.some(q=>q!==p)&&p!==0)chipSay(p,quip(p,'hit'),700);
+  vic.filter(q=>q!==0&&q!==p).slice(0,1).forEach(q=>chipSay(q,quip(q,'ouch'),p!==0?1500:800))}
  if(p===0&&S.st){const k=S.dead.reduce((a,v,q)=>q?a+v-d0[q]:a,0);S.st.hits+=k;S.st.maxKill=Math.max(S.st.maxKill,k);S.st.turns++;S.st.cards[t]=(S.st.cards[t]||0)+1}
  cardSound(t,S.msgs.filter(m=>m.startsWith('💥')).length,S.msgs.some(m=>m.startsWith('Rána do úkrytu')||m.startsWith('🪖')));
  S.log.unshift(`${pn(p)}: ${CARDS[t].i} ${CARDS[t].n}${S.msgs.length?' – '+S.msgs.join(' '):''}`);
@@ -1734,7 +1757,8 @@ function showOver(w){musStop();MUS.want=null;try{overStats(recordGame(w))}catch(
  const me=w===0;setTimeout(()=>sfx(me?'win':'lose'),700);$('overIcon').textContent=w==null?'🪦':me?'🏆':'🦆';
  $('overTitle').textContent=w==null?'Nepřežila žádná kachna!':me?'Vyhrál(a) jsi!':`Vítězí ${pn(w)}`;
  $('overText').textContent=w==null?'Rybník je prázdný.':`Na rybníce zbyla jen ${cn(w).toLowerCase()} kachna${me?' – tvoje!':'.'}`;
- setTimeout(()=>$('over').classList.remove('hide'),900);
+ $('overPod').innerHTML=podiumHTML(w);
+ setTimeout(()=>{$('over').classList.remove('hide');if(me)confetti()},900);
 }
 
 /* ---------- ovládání člověka ---------- */
@@ -1805,7 +1829,7 @@ function flashStatus(m){flashMsg=m;render();setTimeout(()=>{flashMsg=null;if(S)r
 function render(){
  if(!S)return;
  $('players').innerHTML=S.players.map((pl,q)=>{const a=aliveCount(S,q);
-  return `<div class="chip ${q===S.turn&&!S.over?'turn':''} ${a===0?'out':''}"><span class="dot">${duckSVG(COLS[pl.c].h)}</span><span><b>${pl.name}</b>${persOf(pl)?`<i class="pico" title="${PERS[persOf(pl)].n}">${PERS[persOf(pl)].i}</i>`:''}<span class="lives" title="${a} ${a===1?'kachna':a>1&&a<5?'kachny':'kachen'} ve hře">${lifeDucks(COLS[pl.c].h,a)}</span></span></div>`}).join('');
+  return `<div class="chip ${q===S.turn&&!S.over?'turn':''} ${a===0?'out':''}"><span class="dot">${portrait(q)}</span><span><b>${pl.name}</b>${persOf(pl)?`<i class="pico" title="${PERS[persOf(pl)].n}">${PERS[persOf(pl)].i}</i>`:''}<span class="lives" title="${a} ${a===1?'kachna':a>1&&a<5?'kachny':'kachen'} ve hře">${lifeDucks(COLS[pl.c].h,a)}</span></span></div>`}).join('');
  $('piles').innerHTML=`<div class="pile">${backSVG('duck')}<span>kachny ${S.deck.length}</span></div><div class="pile">${backSVG('act')}<span>akce ${S.adeck.length}</span></div>`+
   (S.discard.length?`<div class="pile" id="pileLast" title="Náhled poslední karty">${miniCard(S.discard[S.discard.length-1])}<span>naposledy</span></div>`:'');
  const before=pondSnap();S.row.forEach(x=>{if(!x.sid)x.sid=++SID});
@@ -2116,6 +2140,7 @@ function reliefCheck(){if(!S)return;const now=new Set();S.row.forEach((s,i)=>{if
 
 /* ===================== historie verzí ===================== */
 const CHANGELOG=[
+ ['0.17.0',['Kreslené portréty soupeřů – podle povahy mají kovbojský klobouk, korunu, helmu, párty čepičku nebo sluneční brýle','Soupeři mluví: při tahu prohodí hlášku a po zásahu se radují nebo naříkají','Velký nápis TVŮJ TAH! když jsi na řadě','Vítězná obrazovka se stupni vítězů a konfetami','Vlastní kreslené ikony místo emoji v horní liště a v menu']],
  ['0.16.0',['🏅 Úspěchy: statistiky her – výhry, série, zásahy, ztráty, výsledky podle obtížnosti a nejoblíbenější karty','15 odznaků k získání, např. První lov, Dvě jednou ranou, Nedotknutelný, Mistr rybníka, Velký lov nebo Absolvent výuky','Po hře se ukáže umístění, počet tvých zásahů a nově získané odznaky','Na úzkém telefonu jsou dlaždice v menu ve dvou řadách, aby se vešly popisky']],
  ['0.15.0',['🎓 Výuková hra: krok za krokem tě naučí zamířit, vystřelit a orientovat se na rybníce (v menu i v Nastavení → Hra)','💡 Rada: poradí nejlepší tah, zvýrazní kartu i cíl a řekne proč','↩ Zpět: vrátí tvůj poslední tah i tahy soupeřů po něm','Radu i vracení tahů jde vypnout v Nastavení → Hra']],
  ['0.14.2',['Bouřka: záblesk, blesk a déšť nad rybníkem, zaměřovače spadnou do vody','Vítr: přes rybník se prožene vítr a zaměřovače odplachtí doleva, ten z prvního pole uletí','Mlha se pomalu přivalí a při zvednutí se rozplyne','Potápěčka: bubliny a BLUB!, zaměřovač spadne do vody; Vajíčko se vylíhne u balíčku; Lovecký pes proběhne přes rybník','Úvodní hláška už neprozrazuje, čí kachna je na čele – jen kdo začíná']],
@@ -2216,6 +2241,33 @@ function aiChoose(p,diff,pers){
 /* ťuknutí přeskočí čekání na tah soupeře */
 document.addEventListener('pointerdown',e=>{if(botGo&&e.target.closest&&e.target.closest('.oppbig,#board,.pond,.hand,#hand'))botGo()},true);
 {const _os=oppShow;oppShow=function(p,t){_os(p,t);const w=document.querySelector('.oppbig');if(w&&FX.anim){const h=document.createElement('div');h.className='skiphint';h.textContent='ťukni = přeskočit';w.appendChild(h)}}}
+/* ---------- portréty, hlášky, banner, vítězná obrazovka ---------- */
+const PACC={strelec:['cowboy'],lovec:['crown'],opatrna:['army'],sprymar:['party'],klidna:['shades']};
+function portrait(q){const pl=S&&S.players[q];if(!pl)return'';const ps=persOf(pl);
+ return `<svg class="ptr" viewBox="-7 -18 50 50">${duckGC(COLS[pl.c].h)}${(PACC[ps]||[]).map(a=>ACC[a]).join('')}</svg>`}
+const QUIPS={
+ strelec:{shot:['Mám tě na mušce!','Bum a hotovo.','Tahle je moje!'],aim:['Zamířeno…','Nehýbej se!'],other:['Hmm…','Jen počkej.'],hit:['Trefa! 😎','Další do sbírky!'],ouch:['Au! To si vrátím!','Hej, to bolí!']},
+ lovec:{shot:['Na vůdce!','Kdo vede, padá.'],aim:['Ty jsi moc velká ryba…','Zaměřuju šampiona.'],other:['Mám plán.','Trpělivost…'],hit:['Koruna padá! 👑','Tak, srovnáno.'],ouch:['Drzost!','Na krále se nestřílí!']},
+ opatrna:{shot:['Promiň, musím…','Nerada, ale…'],aim:['Jen pro jistotu.'],other:['Hlavně opatrně.','Schovat, schovat!'],hit:['Jejda, trefila jsem!'],ouch:['Moje kachnička! 😢','Ale ne…']},
+ sprymar:{shot:['Prásk, cha cha!','Překvápko!'],aim:['Ťuk ťuk!','Kdo je tam?'],other:['Zamícháme to! 🎲','Hopla!','Tadá!'],hit:['Bum! Cha cha!','To byla rána, co?'],ouch:['Haha… to nebylo vtipný.','Au, cha… au.']},
+ klidna:{shot:['V klidu…','Bez emocí.'],aim:['Pomalu a jistě.'],other:['Žádný stres.','Ommm… 🧘'],hit:['Tak.','Hotovo.'],ouch:['To se stává.','Klid, jen klid.']}};
+const pick=a=>a[Math.random()*a.length|0];
+function quip(q,kind){const pl=S&&S.players[q];const Q=pl&&QUIPS[persOf(pl)];return Q&&Q[kind]?pick(Q[kind]):''}
+function chipSay(q,txt,delay=0){if(!txt)return;setTimeout(()=>{const ch=$('players')&&$('players').children[q];if(!ch)return;const r=ch.getBoundingClientRect();
+ const b=document.createElement('div');b.className='otip csay';b.textContent=txt;b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.bottom+8)+'px';document.body.appendChild(b);
+ setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),260)},1900)},delay)}
+function turnBanner(){if(!FX.anim||!S||S.over)return;document.querySelectorAll('.tbanner').forEach(x=>x.remove());const b=document.createElement('div');b.className='tbanner';b.innerHTML='<span>TVŮJ TAH!</span>';document.body.appendChild(b);
+ b.animate([{transform:'translate(-50%,-50%) scale(.3) rotate(-14deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.12) rotate(-5deg)',opacity:1,offset:.22},{transform:'translate(-50%,-50%) scale(1) rotate(-5deg)',opacity:1,offset:.75},{transform:'translate(-50%,-80%) scale(.9) rotate(-5deg)',opacity:0}],{duration:1150,easing:'ease-out',fill:'forwards'}).finished.then(()=>b.remove());
+ try{tone(660,.09,'triangle',.08,0);tone(880,.12,'triangle',.08,.09)}catch(e){}}
+function confetti(n=80){if(!FX.anim)return;const C=['#facc15','#3b82f6','#22c55e','#ec4899','#f97316','#a855f7','#fff'];
+ for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetto';d.style.background=C[i%C.length];d.style.left=(Math.random()*100)+'vw';d.style.width=(6+Math.random()*6)+'px';d.style.height=(9+Math.random()*8)+'px';document.body.appendChild(d);
+  const dx=(Math.random()-.5)*140,r=(Math.random()*900-450)|0;
+  d.animate([{transform:'translate(0,-12vh) rotate(0)'},{transform:`translate(${dx}px,112vh) rotate(${r}deg)`}],{duration:2200+Math.random()*1800,delay:Math.random()*700,easing:'cubic-bezier(.3,.5,.6,1)',fill:'both'}).finished.then(()=>d.remove())}}
+function podiumHTML(w){if(!S)return'';const order=[];if(w!=null)order.push(w);(S.elim||[]).slice().reverse().forEach(q=>{if(!order.includes(q))order.push(q)});
+ S.players.forEach((_,q)=>{if(!order.includes(q))order.push(q)});
+ const top=order.slice(0,3),h=[0,1,2].map(i=>top[i]);const step=(q,pl,cls)=>q==null?'':`<div class="pod ${cls}"><div class="pface">${portrait(q)}</div><b>${S.players[q].name}</b><div class="pstep">${pl}</div></div>`;
+ const rest=order.slice(3).map((q,i)=>`${i+4}. ${S.players[q].name}`).join(' · ');
+ return `<div class="podium">${step(h[1],2,'p2')}${step(h[0],1,'p1')}${step(h[2],3,'p3')}</div>${rest?`<div class="prest">${rest}</div>`:''}`}
 /* ---------- statistiky a odznaky ---------- */
 let TESTING=false;const STKEY='kachnyStats';
 const BADGES=[
