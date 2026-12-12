@@ -1,10 +1,6 @@
 {
- "version": "0.17.0",
+ "version": "0.17.1",
  "notes": [
-  "Kreslené portréty soupeřů – podle povahy mají kovbojský klobouk, korunu, helmu, párty čepičku nebo sluneční brýle",
-  "Soupeři mluví: při tahu prohodí hlášku a po zásahu se radují nebo naříkají",
-  "Velký nápis TVŮJ TAH! když jsi na řadě",
-  "Vítězná obrazovka se stupni vítězů a konfetami",
-  "Vlastní kreslené ikony místo emoji v horní liště a v menu"
+  "Oprava: kachny u jmen hráčů už nejsou „utopené“ – vidět je celá kachna i s doplňkem"
  ]
 }

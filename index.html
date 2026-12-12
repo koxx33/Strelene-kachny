@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Střelené kachny v0.17.0</title>
-<meta name="version" content="0.17.0">
+<title>Střelené kachny v0.17.1</title>
+<meta name="version" content="0.17.1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -722,7 +722,8 @@ html.noanim .col.fog .card::after{animation:none}
 @media (max-width:440px){.mtiles .mtile .tl{font-size:10px;letter-spacing:-.2px}}
 .ic{width:22px;height:22px;display:block}.mtile .ti .ic{width:clamp(22px,6vw,30px);height:auto;margin:0 auto}
 .btn.sm .ic{margin:auto}
-.ptr{overflow:hidden!important}.dot .ptr{width:100%;height:100%;display:block}
+.ptr{overflow:visible}.dot .ptr{width:100%;height:100%;display:block}
+.dot{width:34px;height:30px}
 .opptag{display:flex!important;align-items:center;gap:8px}.opptag .tptr{width:40px;height:38px;flex:0 0 auto;display:block}.opptag .tptr svg{width:100%;height:100%;overflow:visible}
 .opptag em{display:block;font:italic 600 13px system-ui,sans-serif;color:#334155;margin-top:1px}
 .csay{z-index:75;font-size:clamp(12px,3.2vw,14px)}
@@ -775,7 +776,7 @@ html.noanim .col.fog .card::after{animation:none}
 <body>
 <div class="wrap">
  <header>
-  <h1 class="gtitle">Střelené kachny<span class="ver">v0.17.0</span></h1>
+  <h1 class="gtitle">Střelené kachny<span class="ver">v0.17.1</span></h1>
   <div style="display:flex;gap:6px">
    <div class="sndwrap"><button class="btn sm" id="bSound" title="Nastavení (podrž = ztlumit zvuk)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7" fill="#cbd5e1"/><path d="M12 1.8v3.4M12 18.8v3.4M1.8 12h3.4M18.8 12h3.4M4.8 4.8l2.4 2.4M16.8 16.8l2.4 2.4M4.8 19.2l2.4-2.4M16.8 7.2l2.4-2.4" stroke-width="3"/><circle cx="12" cy="12" r="2.8" fill="#fff"/></svg></button></div>
    <button class="btn sm" id="bFull" title="Celá obrazovka"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg></button>
@@ -800,7 +801,7 @@ html.noanim .col.fog .card::after{animation:none}
 
 <div class="overlay menu" id="start">
  <div class="mwrap">
-  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.17.0</span></div></div>
+  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.17.1</span></div></div>
   <div id="updWrap"></div>
   <div id="contWrap"></div>
   <button class="btn big ok" id="bStart">🦆 Nová hra – do rybníka!</button>
@@ -814,7 +815,7 @@ html.noanim .col.fog .card::after{animation:none}
    <button class="mtile" id="bOrient" type="button"></button>
    <button class="mtile dk" id="bQuit" type="button"><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5h11V21" fill="#b45309"/><path d="M2.5 21h19"/><circle cx="13" cy="12.5" r="1.1" fill="#facc15"/><path d="M16 7l4-1v14l-4 1" fill="#78350f"/></svg></span><span class="tl">Konec</span></button>
   </div>
-  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.17.0 · novinky</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
+  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.17.1 · novinky</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
  </div>
 </div>
 
@@ -853,7 +854,7 @@ html.noanim .col.fog .card::after{animation:none}
 <div class="overlay hide" id="updov">
  <div class="panel" style="text-align:center">
   <h2>⬇️ Aktualizace</h2>
-  <p>Nainstalovaná verze: <b id="updCur">0.17.0</b></p>
+  <p>Nainstalovaná verze: <b id="updCur">0.17.1</b></p>
   <label class="tog" style="margin:8px 0"><input type="checkbox" id="cUpd"> Kontrolovat nové verze</label>
   <p id="updMsg" style="min-height:22px;font-weight:600"></p>
   <h3 class="histh">📜 Historie verzí</h3>
@@ -888,7 +889,7 @@ html.noanim .col.fog .card::after{animation:none}
   <div class="cardlist" id="cardlist"></div>
   <h3>Konec hry</h3>
   <p>Hra končí, jakmile zbudou kachny jen jedinému hráči – ten vítězí.</p>
-  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Přesný počet jednotlivých druhů akčních karet pravidla neuvádějí, rozložení 52 karet je proto odhad. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.17.0</p>
+  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Přesný počet jednotlivých druhů akčních karet pravidla neuvádějí, rozložení 52 karet je proto odhad. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.17.1</p>
   <div class="rfoot" id="rFoot"><button class="btn" id="rPrev">◀ Zpět</button><div class="dots" id="rDots"></div><button class="btn pri" id="rNext">Dál ▶</button></div>
   <div class="actions center"><button class="btn pri" id="bCloseRules">Zavřít</button></div>
  </div>
@@ -914,7 +915,7 @@ html.noanim .col.fog .card::after{animation:none}
 </div>
 
 <script>
-const VERSION='0.17.0';
+const VERSION='0.17.1';
 const COLS=[{h:'#facc15',n:'Žlutá'},{h:'#3b82f6',n:'Modrá'},{h:'#22c55e',n:'Zelená'},{h:'#ec4899',n:'Růžová'},{h:'#f97316',n:'Oranžová'},{h:'#a855f7',n:'Fialová'}];
 const BOTS=['Franta','Lojza','Božka','Venca','Jarmila'];
 const CARDS={
@@ -1243,7 +1244,7 @@ function ambStop(){
 function ambLoop(k,fn,min,max){const id=setTimeout(()=>{AMB.timers=AMB.timers.filter(x=>x!==id);if(!AMB.nodes)return;
  if(chOn(k))try{fn()}catch(e){}ambLoop(k,fn,min,max)},rr(min,max));AMB.timers.push(id)}
 function panTo(c,x,k){if(!c.createStereoPanner)return BUS[k];const p=c.createStereoPanner();p.pan.value=x;p.connect(BUS[k]);return p}
-function ambDuck(){ // v0.17.0: občas kvákne kachna přímo na rybníce (otevře zobák)
+function ambDuck(){ // v0.17.1: občas kvákne kachna přímo na rybníce (otevře zobák)
  if(S&&!S.over&&Math.random()<.55){const ix=pondDucks();if(ix.length){duckSay(ix[Math.random()*ix.length|0],Math.random()<.25?'KVÁK KVÁK!':'KVÁK!','ducks');return}}
  const c=AC,d=panTo(c,rr(-.8,.8),'ducks'),n=Math.random()<.4?rr(2,4)|0:1,pitch=rr(.8,1.2),vol=rr(.12,.25);
  for(let i=0;i<n;i++)quackAt(i*rr(.32,.45),pitch*rr(.95,1.05),vol,d)}
@@ -2140,6 +2141,7 @@ function reliefCheck(){if(!S)return;const now=new Set();S.row.forEach((s,i)=>{if
 
 /* ===================== historie verzí ===================== */
 const CHANGELOG=[
+ ['0.17.1',['Oprava: kachny u jmen hráčů už nejsou „utopené“ – vidět je celá kachna i s doplňkem']],
  ['0.17.0',['Kreslené portréty soupeřů – podle povahy mají kovbojský klobouk, korunu, helmu, párty čepičku nebo sluneční brýle','Soupeři mluví: při tahu prohodí hlášku a po zásahu se radují nebo naříkají','Velký nápis TVŮJ TAH! když jsi na řadě','Vítězná obrazovka se stupni vítězů a konfetami','Vlastní kreslené ikony místo emoji v horní liště a v menu']],
  ['0.16.0',['🏅 Úspěchy: statistiky her – výhry, série, zásahy, ztráty, výsledky podle obtížnosti a nejoblíbenější karty','15 odznaků k získání, např. První lov, Dvě jednou ranou, Nedotknutelný, Mistr rybníka, Velký lov nebo Absolvent výuky','Po hře se ukáže umístění, počet tvých zásahů a nově získané odznaky','Na úzkém telefonu jsou dlaždice v menu ve dvou řadách, aby se vešly popisky']],
  ['0.15.0',['🎓 Výuková hra: krok za krokem tě naučí zamířit, vystřelit a orientovat se na rybníce (v menu i v Nastavení → Hra)','💡 Rada: poradí nejlepší tah, zvýrazní kartu i cíl a řekne proč','↩ Zpět: vrátí tvůj poslední tah i tahy soupeřů po něm','Radu i vracení tahů jde vypnout v Nastavení → Hra']],
@@ -2244,7 +2246,7 @@ document.addEventListener('pointerdown',e=>{if(botGo&&e.target.closest&&e.target
 /* ---------- portréty, hlášky, banner, vítězná obrazovka ---------- */
 const PACC={strelec:['cowboy'],lovec:['crown'],opatrna:['army'],sprymar:['party'],klidna:['shades']};
 function portrait(q){const pl=S&&S.players[q];if(!pl)return'';const ps=persOf(pl);
- return `<svg class="ptr" viewBox="-7 -18 50 50">${duckGC(COLS[pl.c].h)}${(PACC[ps]||[]).map(a=>ACC[a]).join('')}</svg>`}
+ return `<svg class="ptr" viewBox="-5 -19 74 74">${duckGC(COLS[pl.c].h)}${(PACC[ps]||[]).map(a=>ACC[a]).join('')}</svg>`}
 const QUIPS={
  strelec:{shot:['Mám tě na mušce!','Bum a hotovo.','Tahle je moje!'],aim:['Zamířeno…','Nehýbej se!'],other:['Hmm…','Jen počkej.'],hit:['Trefa! 😎','Další do sbírky!'],ouch:['Au! To si vrátím!','Hej, to bolí!']},
  lovec:{shot:['Na vůdce!','Kdo vede, padá.'],aim:['Ty jsi moc velká ryba…','Zaměřuju šampiona.'],other:['Mám plán.','Trpělivost…'],hit:['Koruna padá! 👑','Tak, srovnáno.'],ouch:['Drzost!','Na krále se nestřílí!']},
