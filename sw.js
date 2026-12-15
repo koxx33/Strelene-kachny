@@ -6,7 +6,8 @@ const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./ic
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);
   for(const f of FILES){if(!(await c.match(f))){try{const r=await fetch(f,{cache:'no-store'});if(r.ok)await c.put(f,r)}catch(x){}}}
   await self.skipWaiting()})())});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+// Maže jen staré mezipaměti Střelených kachen – ostatní hry na stejné adrese (koxx33.github.io) nechává být.
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k.startsWith('kachny')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
   const u=new URL(e.request.url);
