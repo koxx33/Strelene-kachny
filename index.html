@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Střelené kachny v0.17.1</title>
-<meta name="version" content="0.17.1">
+<title>Střelené kachny v0.18.0</title>
+<meta name="version" content="0.18.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -555,6 +555,41 @@ body.ks-game #kscene{filter:saturate(.75) brightness(.97)}
 @keyframes ksXh{0%,55%{transform:translate(320px,600px);opacity:0}62%{opacity:.9}75%{transform:translate(170px,640px);opacity:.9}82%{transform:translate(185px,630px) scale(.85);opacity:.9}90%,100%{transform:translate(185px,630px);opacity:0}}
 .ks-reed{animation:ksReed 5s ease-in-out infinite alternate;transform-origin:200px 800px}
 @keyframes ksReed{to{transform:skewX(-2deg)}}
+/* prostředí: denní doba, počasí, paralaxa (v0.18.0) */
+.lay-far,.lay-mid,.lay-near{transition:transform .35s ease-out}
+.lay-far{transform:translate(calc(var(--px,0)*4px),calc(var(--py,0)*3px))}
+.lay-mid{transform:translate(calc(var(--px,0)*10px),calc(var(--py,0)*5px))}
+.lay-near{transform:translate(calc(var(--px,0)*24px),calc(var(--py,0)*10px))}
+.ks-tint,.ks-gray{fill:transparent;pointer-events:none;transition:fill 1.2s,opacity 1.2s}
+.tod-dusk .ks-tint{fill:#ff6a2b;opacity:.3;mix-blend-mode:multiply}
+.tod-night .ks-tint{fill:#13265c;opacity:.66;mix-blend-mode:multiply}
+.wx-rain .ks-gray,.wx-fog .ks-gray{fill:#7b8794;opacity:.28;mix-blend-mode:multiply}
+.ks-sun{transition:transform 1.2s}.tod-dusk .ks-sun{transform:translateY(90px)}.tod-dusk .ks-sun circle{fill:#ff9f43}.tod-dusk .ks-rays{opacity:.35}
+.tod-night .ks-sun,.tod-night .ks-bird,.tod-night .ks-dfly{display:none}
+.ks-bat,.ks-night,.ks-rip,.ks-leaves .lf{display:none}
+.tod-night .ks-bat{display:inline;animation:ksBird 19s linear infinite}
+.tod-night .ks-night,.tod-dusk .ks-night{display:inline}.tod-dusk .ks-night .lay-far{display:none}
+.ks-night .st{fill:#fff;animation:ksTw 3s ease-in-out infinite}
+@keyframes ksTw{50%{opacity:.25}}
+.ks-ff circle{fill:#fde047;filter:drop-shadow(0 0 4px #fde047) drop-shadow(0 0 9px #facc15);animation:ksFf 3.2s ease-in-out infinite}
+@keyframes ksFf{0%,100%{opacity:0;transform:none}40%{opacity:1}60%{opacity:.9;transform:translate(var(--fx),-14px)}}
+.ks-dfly{animation:ksDf 21s linear infinite}
+@keyframes ksDf{0%{transform:translate(-40px,560px)}20%{transform:translate(80px,520px)}24%{transform:translate(90px,524px)}45%{transform:translate(220px,600px)}50%{transform:translate(225px,598px)}75%{transform:translate(330px,540px)}100%{transform:translate(460px,580px)}}
+.wx-rain .ks-rip{display:inline}.ks-rip ellipse{transform-box:fill-box;transform-origin:center;animation:ksRip 2.6s ease-out infinite;opacity:0}
+@keyframes ksRip{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+#kscene .kwx-rain{position:absolute;inset:0;opacity:0;transition:opacity 1s;background:repeating-linear-gradient(104deg,transparent 0 16px,rgba(230,244,255,.6) 16px 17.5px,transparent 17.5px 34px);background-size:68px 68px;animation:ksRain .42s linear infinite}
+.wx-rain #kscene .kwx-rain{opacity:.75}
+@keyframes ksRain{to{background-position:-20px 68px}}
+#kscene .kwx-fog{position:absolute;inset:0;opacity:0;transition:opacity 1.5s}
+.wx-fog #kscene .kwx-fog{opacity:1}
+.kwx-fog i{position:absolute;left:-30%;width:160%;height:26%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(240,246,250,.85),rgba(240,246,250,0) 70%);animation:ksFog 18s ease-in-out infinite alternate}
+.kwx-fog i:nth-child(1){top:46%}.kwx-fog i:nth-child(2){top:62%;animation-duration:24s;animation-delay:-8s}.kwx-fog i:nth-child(3){top:78%;animation-duration:21s;animation-delay:-14s}
+@keyframes ksFog{to{transform:translateX(16%)}}
+.wx-wind .ks-reed{animation:ksReedW 1.3s ease-in-out infinite alternate}
+@keyframes ksReedW{from{transform:skewX(-1deg)}to{transform:skewX(-7deg)}}
+.wx-wind .ks-leaves .lf{display:inline;animation:ksLeaf 6.6s linear infinite}
+@keyframes ksLeaf{0%{transform:translate(-30px,var(--ly)) rotate(0)}50%{transform:translate(200px,calc(var(--ly) + 40px)) rotate(400deg)}100%{transform:translate(460px,calc(var(--ly) - 10px)) rotate(820deg)}}
+html.noanim #kscene *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){#kscene *{animation:none!important}}
 /* splash */
 body.ksplashing .overlay.menu{opacity:0}
@@ -776,7 +811,7 @@ html.noanim .col.fog .card::after{animation:none}
 <body>
 <div class="wrap">
  <header>
-  <h1 class="gtitle">Střelené kachny<span class="ver">v0.17.1</span></h1>
+  <h1 class="gtitle">Střelené kachny<span class="ver">v0.18.0</span></h1>
   <div style="display:flex;gap:6px">
    <div class="sndwrap"><button class="btn sm" id="bSound" title="Nastavení (podrž = ztlumit zvuk)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7" fill="#cbd5e1"/><path d="M12 1.8v3.4M12 18.8v3.4M1.8 12h3.4M18.8 12h3.4M4.8 4.8l2.4 2.4M16.8 16.8l2.4 2.4M4.8 19.2l2.4-2.4M16.8 7.2l2.4-2.4" stroke-width="3"/><circle cx="12" cy="12" r="2.8" fill="#fff"/></svg></button></div>
    <button class="btn sm" id="bFull" title="Celá obrazovka"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg></button>
@@ -801,7 +836,7 @@ html.noanim .col.fog .card::after{animation:none}
 
 <div class="overlay menu" id="start">
  <div class="mwrap">
-  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.17.1</span></div></div>
+  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.18.0</span></div></div>
   <div id="updWrap"></div>
   <div id="contWrap"></div>
   <button class="btn big ok" id="bStart">🦆 Nová hra – do rybníka!</button>
@@ -815,7 +850,7 @@ html.noanim .col.fog .card::after{animation:none}
    <button class="mtile" id="bOrient" type="button"></button>
    <button class="mtile dk" id="bQuit" type="button"><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5h11V21" fill="#b45309"/><path d="M2.5 21h19"/><circle cx="13" cy="12.5" r="1.1" fill="#facc15"/><path d="M16 7l4-1v14l-4 1" fill="#78350f"/></svg></span><span class="tl">Konec</span></button>
   </div>
-  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.17.1 · novinky</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
+  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.18.0 · novinky</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
  </div>
 </div>
 
@@ -854,7 +889,7 @@ html.noanim .col.fog .card::after{animation:none}
 <div class="overlay hide" id="updov">
  <div class="panel" style="text-align:center">
   <h2>⬇️ Aktualizace</h2>
-  <p>Nainstalovaná verze: <b id="updCur">0.17.1</b></p>
+  <p>Nainstalovaná verze: <b id="updCur">0.18.0</b></p>
   <label class="tog" style="margin:8px 0"><input type="checkbox" id="cUpd"> Kontrolovat nové verze</label>
   <p id="updMsg" style="min-height:22px;font-weight:600"></p>
   <h3 class="histh">📜 Historie verzí</h3>
@@ -889,7 +924,7 @@ html.noanim .col.fog .card::after{animation:none}
   <div class="cardlist" id="cardlist"></div>
   <h3>Konec hry</h3>
   <p>Hra končí, jakmile zbudou kachny jen jedinému hráči – ten vítězí.</p>
-  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Přesný počet jednotlivých druhů akčních karet pravidla neuvádějí, rozložení 52 karet je proto odhad. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.17.1</p>
+  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Přesný počet jednotlivých druhů akčních karet pravidla neuvádějí, rozložení 52 karet je proto odhad. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.18.0</p>
   <div class="rfoot" id="rFoot"><button class="btn" id="rPrev">◀ Zpět</button><div class="dots" id="rDots"></div><button class="btn pri" id="rNext">Dál ▶</button></div>
   <div class="actions center"><button class="btn pri" id="bCloseRules">Zavřít</button></div>
  </div>
@@ -915,7 +950,7 @@ html.noanim .col.fog .card::after{animation:none}
 </div>
 
 <script>
-const VERSION='0.17.1';
+const VERSION='0.18.0';
 const COLS=[{h:'#facc15',n:'Žlutá'},{h:'#3b82f6',n:'Modrá'},{h:'#22c55e',n:'Zelená'},{h:'#ec4899',n:'Růžová'},{h:'#f97316',n:'Oranžová'},{h:'#a855f7',n:'Fialová'}];
 const BOTS=['Franta','Lojza','Božka','Venca','Jarmila'];
 const CARDS={
@@ -1235,16 +1270,17 @@ function ambStart(){
  w.connect(wf).connect(wg).connect(BUS.water);w.start();stops.push(w);
  AMB.nodes={fade,stops};
  ambLoop('water',ambLap,600,1900);ambLoop('water',ambBubble,2500,7000);ambLoop('ducks',ambDuck,3000,9000);ambLoop('bathe',ambBathe,6000,15000);ambLoop('splash',ambSplash,4000,11000);ambLoop('birds',ambBird,2000,7000);
- ambLoop('buzz',ambBuzz,7000,16000);ambLoop('crickets',ambCricket,5000,12000);
+ ambLoop('buzz',ambBuzz,7000,16000);ambLoop('crickets',ambCricket,5000,12000);ambLoop('water',ambRain,2000,2300);
 }
 function ambStop(){
  const n=AMB.nodes;if(!n)return;AMB.nodes=null;AMB.timers.forEach(clearTimeout);AMB.timers=[];
  const t=AC.currentTime;n.fade.gain.cancelScheduledValues(t);n.fade.gain.setValueAtTime(n.fade.gain.value,t);n.fade.gain.linearRampToValueAtTime(0,t+.6);
  setTimeout(()=>{n.stops.forEach(x=>{try{x.stop()}catch(e){}});n.fade.disconnect()},800)}
+function todOk(k){const t=ENV.tod;if(k==='birds')return t==='day'||Math.random()<(t==='dusk'?.5:.08);if(k==='crickets')return t!=='day'||Math.random()<.25;if(k==='buzz')return t!=='night';return true}
 function ambLoop(k,fn,min,max){const id=setTimeout(()=>{AMB.timers=AMB.timers.filter(x=>x!==id);if(!AMB.nodes)return;
- if(chOn(k))try{fn()}catch(e){}ambLoop(k,fn,min,max)},rr(min,max));AMB.timers.push(id)}
+ if(chOn(k)&&todOk(k))try{fn()}catch(e){}ambLoop(k,fn,min,max)},rr(min,max));AMB.timers.push(id)}
 function panTo(c,x,k){if(!c.createStereoPanner)return BUS[k];const p=c.createStereoPanner();p.pan.value=x;p.connect(BUS[k]);return p}
-function ambDuck(){ // v0.17.1: občas kvákne kachna přímo na rybníce (otevře zobák)
+function ambDuck(){ // v0.18.0: občas kvákne kachna přímo na rybníce (otevře zobák)
  if(S&&!S.over&&Math.random()<.55){const ix=pondDucks();if(ix.length){duckSay(ix[Math.random()*ix.length|0],Math.random()<.25?'KVÁK KVÁK!':'KVÁK!','ducks');return}}
  const c=AC,d=panTo(c,rr(-.8,.8),'ducks'),n=Math.random()<.4?rr(2,4)|0:1,pitch=rr(.8,1.2),vol=rr(.12,.25);
  for(let i=0;i<n;i++)quackAt(i*rr(.32,.45),pitch*rr(.95,1.05),vol,d)}
@@ -1328,7 +1364,11 @@ function buildOtherTabs(){
  <div class="g-row"><span>Vibrace při zásahu</span><label class="sw2"><input type="checkbox" id="fxVib" ${FX.vib!==false?'checked':''}><span></span></label></div>
  <div class="sp-sec">📱 Obrazovka</div>
  <div class="g-row" id="gFSrow"><span>Celá obrazovka</span><label class="sw2"><input type="checkbox" id="gFS"><span></span></label></div>
- <div class="g-row"><span>Otočení obrazovky</span><button class="btn sm" id="gOr" type="button"></button></div>`;
+ <div class="g-row"><span>Otočení obrazovky</span><button class="btn sm" id="gOr" type="button"></button></div>
+ <div class="sp-sec">🌅 Prostředí</div>
+ <div class="g-row"><span>Denní doba</span><select id="gTod">${Object.entries(TODS).map(([k,v])=>`<option value="${k}" ${FX.tod===k?'selected':''}>${v}</option>`).join('')}</select></div>
+ <div class="g-row"><span>Počasí na pozadí</span><select id="gWx">${Object.entries(BGWX).map(([k,v])=>`<option value="${k}" ${FX.bgwx===k?'selected':''}>${v}</option>`).join('')}</select></div>
+ <div class="g-row"><span>Paralaxa (pozadí se hýbe s telefonem)</span><label class="sw2"><input type="checkbox" id="gPar" ${FX.par!==false?'checked':''}><span></span></label></div>`;
  $('tab-h').innerHTML=`<div class="sp-sec">🐢 Rychlost soupeřů</div><div class="row" id="spdRow2"></div>
  <div class="sp-sec">🧭 Pomocník</div>
  <div class="g-row"><span>Tlačítko 💡 Rada</span><label class="sw2"><input type="checkbox" id="gHelp" ${cfg.help!==false?'checked':''}><span></span></label></div>
@@ -1340,6 +1380,9 @@ function buildOtherTabs(){
  <div class="g-row"><span>Verze</span><b id="abVer"></b></div>
  <div class="actions center"><button class="btn" id="bAbUpd" type="button">📜 Novinky a aktualizace</button></div>
  <p class="g-note">Počítačová verze karetní hry Střelené kachny (Albi), původně Sitting Ducks Gallery od Keitha Meyerse. Grafika, hudba a zvuky jsou vytvořené pro tuto hru.</p>`;
+ $('gTod').onchange=e=>{FX.tod=e.target.value;saveFX();envApply()};
+ $('gWx').onchange=e=>{FX.bgwx=e.target.value;saveFX();envPick();envApply()};
+ $('gPar').onchange=e=>{FX.par=e.target.checked;saveFX();parReset()};
  $('fxVib').onchange=e=>{FX.vib=e.target.checked;saveFX();if(FX.vib&&navigator.vibrate)try{navigator.vibrate(80)}catch(_){}};
  $('gFS').onchange=()=>{try{$('togFS').onclick()}catch(e){}setTimeout(refreshTabs,400)};
  $('gOr').onclick=()=>{sfx('click');try{$('bOrient').onclick()}catch(e){}refreshTabs()};
@@ -1403,7 +1446,10 @@ window.addEventListener('pagehide',()=>saveGame());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
 
 /* ===================== animace a hudba ===================== */
-const FXKEY='kachny_fx_v1';const FX={anim:true,pond:false,track:'mix'};
+const FXKEY='kachny_fx_v1';const FX={anim:true,pond:false,track:'mix',tod:'auto',bgwx:'random',par:true};
+const TODS={auto:'Podle hodin',day:'Den',dusk:'Soumrak',night:'Noc'};
+const BGWX={random:'Náhodné',clear:'Jasno',rain:'Déšť',wind:'Vítr',fog:'Mlha'};
+const ENV={tod:'day',wx:'clear'};
 try{Object.assign(FX,JSON.parse(lsGet(FXKEY)||'{}'))}catch(e){}
 function saveFX(){lsSet(FXKEY,JSON.stringify(FX))}
 function applyFX(){const h=document.documentElement;h.classList.toggle('noanim',!FX.anim);h.classList.toggle('pondanim',!!FX.pond)}
@@ -1583,7 +1629,7 @@ function bindExtraPanel(){const sp=$('soundPanel');
  $('fxPond').onchange=e=>{FX.pond=e.target.checked;saveFX();applyFX()}}
 
 /* ---------- herní logika ---------- */
-function newGame(){UNDO=null;setTimeout(()=>{if(S&&!S.st){S.st={hits:0,maxKill:0,hints:0,undos:0,turns:0,cards:{}};S.elim=[];S.diff=cfg.diff||'normal'}},0);HINT=null;prevAimSids=null;drawFrom=0;lastPos=null;prevAim=null;clearTimeout(oppTimer);oppHide();setTimeout(()=>musPlay(gameTrack(true)),50);
+function newGame(){UNDO=null;if((FX.bgwx||'random')==='random'){envPick();envApply()}setTimeout(()=>{if(S&&!S.st){S.st={hits:0,maxKill:0,hints:0,undos:0,turns:0,cards:{}};S.elim=[];S.diff=cfg.diff||'normal'}},0);HINT=null;prevAimSids=null;drawFrom=0;lastPos=null;prevAim=null;clearTimeout(oppTimer);oppHide();setTimeout(()=>musPlay(gameTrack(true)),50);
  const n=cfg.opp+1,players=[{name:cfg.name.trim()||'Ty',c:cfg.color,human:true}];
  const others=COLS.map((_,i)=>i).filter(i=>i!==cfg.color);
  for(let i=0;i<cfg.opp;i++)players.push({name:BOTS[i],c:others[i],human:false,pers:BOT_PERS[i]});
@@ -2062,22 +2108,41 @@ function pondScene(wide){const dk=(c,x,y,sc,cls,dl)=>`<g class="pd ${cls}" style
  const defs=`<defs><linearGradient id="kSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ab8f5"/><stop offset=".5" stop-color="#bfe6ff"/><stop offset=".62" stop-color="#e9f7ff"/></linearGradient>
 <linearGradient id="kWat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb3c9"/><stop offset="1" stop-color="#1f6f8b"/></linearGradient>
 <pattern id="kDot" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#000" opacity=".12"/></pattern></defs>`;
- const inner=`<g class="ks-sun"><g class="ks-rays" fill="#fff6b0" opacity=".55">${Array.from({length:12},(_,i)=>`<path d="M330 120 L${330+190*Math.cos(i*Math.PI/6-.12)} ${120+190*Math.sin(i*Math.PI/6-.12)} L${330+190*Math.cos(i*Math.PI/6+.12)} ${120+190*Math.sin(i*Math.PI/6+.12)}Z"/>`).join('')}</g>
+ const inner=`<g class="lay-far"><g class="ks-sun"><g class="ks-rays" fill="#fff6b0" opacity=".55">${Array.from({length:12},(_,i)=>`<path d="M330 120 L${330+190*Math.cos(i*Math.PI/6-.12)} ${120+190*Math.sin(i*Math.PI/6-.12)} L${330+190*Math.cos(i*Math.PI/6+.12)} ${120+190*Math.sin(i*Math.PI/6+.12)}Z"/>`).join('')}</g>
 <circle cx="330" cy="120" r="46" fill="#ffd93b" stroke="#111" stroke-width="4"/></g>
 <g class="ks-cl c1">${cloudP(40,170,1)}</g><g class="ks-cl c2">${cloudP(220,250,.75)}</g><g class="ks-cl c3">${cloudP(-60,330,.6)}</g>
 <g class="ks-bird"><path d="M0 0 q7-7 14 0 q7-7 14 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></g>
-<path d="M0 470 Q70 420 140 455 T280 445 T400 450 V520 H0Z" fill="#6cc070" stroke="#111" stroke-width="3"/>
+<g class="ks-bat"><path d="M0 0 q4-6 9-3 q2-5 5 0 q3-5 5 0 q5-3 9 3 q-6-1-9 3 q-2-3-5 0 q-3-3-5 0 q-3-4-9-3z" fill="#1e1b2e" stroke="#111" stroke-width="1.5"/></g></g>
+<g class="lay-mid"><path d="M0 470 Q70 420 140 455 T280 445 T400 450 V520 H0Z" fill="#6cc070" stroke="#111" stroke-width="3"/>
 <g fill="#2f8f4e" stroke="#111" stroke-width="3">${[20,55,95,300,338,372].map((x,i)=>`<path d="M${x} 470 q-16-6-14-26 q-10-18 4-32 q2-20 20-22 q18 2 20 22 q14 14 4 32 q2 20-14 26z"/><rect x="${x+8}" y="468" width="8" height="14" fill="#7a4a22"/>`).join('')}</g>
 <path d="M0 500 Q200 478 400 500 V520 H0Z" fill="#9adb7c" stroke="#111" stroke-width="3"/>
-<rect x="-1" y="512" width="402" height="300" fill="url(#kWat)"/><path d="M-1 512H401" stroke="#111" stroke-width="3"/>
+</g><rect x="-1" y="512" width="402" height="300" fill="url(#kWat)"/><path d="M-1 512H401" stroke="#111" stroke-width="3"/>
 <g class="ks-wave" fill="none" stroke="#bff0ff" stroke-width="3" stroke-linecap="round" opacity=".7">${[560,610,665,720,770].map((y,i)=>`<path d="M${-40+(i%2)*30} ${y} q15-8 30 0 q15 8 30 0 M${130+(i%3)*20} ${y+12} q15-8 30 0 q15 8 30 0 M${290-(i%2)*25} ${y+4} q15-8 30 0"/>`).join('')}</g>
 ${dk('#facc15',0,520,.9,'p1',0)}${dk('#3b82f6',0,600,1.1,'p2',-9)}${dk('#ec4899',0,690,1.3,'p3',-17)}${dk('#22c55e',0,560,.8,'p4',-25)}
+<g class="ks-rip" fill="none" stroke="#e0f2fe" stroke-width="2">${Array.from({length:14},(_,i)=>`<ellipse cx="${(i*67+23)%390}" cy="${540+((i*53)%240)}" rx="14" ry="4" style="animation-delay:${(i*.37)%2.6}s"/>`).join('')}</g>
+<g class="ks-dfly"><g stroke="#111" stroke-width="1.4"><path d="M0 0 h22" stroke="#0891b2" stroke-width="4" stroke-linecap="round"/><ellipse cx="8" cy="-6" rx="7" ry="3" fill="#e0f2fe" opacity=".85"/><ellipse cx="8" cy="6" rx="7" ry="3" fill="#e0f2fe" opacity=".85"/><circle cx="-1" cy="0" r="3" fill="#0e7490"/></g></g>
 <g class="ks-xh"><circle r="20" fill="none" stroke="#e11d48" stroke-width="4"/><circle r="5" fill="#e11d48"/><path d="M0-30V-12M0 12V30M-30 0H-12M12 0H30" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/></g>
-<g fill="#3f8f3a" stroke="#111" stroke-width="3" class="ks-reed">${[8,26,44,350,368,386].map((x,i)=>`<path d="M${x} 800 q${i%2?6:-6}-90 ${i%2?-4:4}-${150+i%3*30} q6 70 6 ${150+i%3*30}z"/><rect x="${x-3+(i%2?-4:4)}" y="${800-150-i%3*30-2}" width="9" height="34" rx="4" fill="#7a4a22"/>`).join('')}</g>
+<g class="ks-leaves">${[0,1,2,3,4,5].map(i=>`<path class="lf" style="animation-delay:${-i*1.1}s;--ly:${300+i*70}px" d="M0 0 q8-8 16 0 q-8 8-16 0z" fill="${['#84cc16','#eab308','#65a30d'][i%3]}" stroke="#111" stroke-width="1.5"/>`).join('')}</g>
+<g class="lay-near"><g fill="#3f8f3a" stroke="#111" stroke-width="3" class="ks-reed">${[8,26,44,350,368,386].map((x,i)=>`<path d="M${x} 800 q${i%2?6:-6}-90 ${i%2?-4:4}-${150+i%3*30} q6 70 6 ${150+i%3*30}z"/><rect x="${x-3+(i%2?-4:4)}" y="${800-150-i%3*30-2}" width="9" height="34" rx="4" fill="#7a4a22"/>`).join('')}</g></g>
 `;
- const W=wide?800:400;return `<svg viewBox="${wide?'0 250 800 560':'0 0 400 800'}" preserveAspectRatio="${wide?'xMidYMid':'xMidYMax'} slice" xmlns="http://www.w3.org/2000/svg">${defs}<rect width="${W}" height="800" fill="url(#kSky)"/>${inner}${wide?`<g transform="translate(400,0)">${inner.replace('class="ks-sun"','class="ks-sun" style="display:none"')}</g>`:''}<rect width="${W}" height="800" fill="url(#kDot)"/></svg>`;}
+ const W=wide?800:400;return `<svg viewBox="${wide?'0 250 800 560':'0 0 400 800'}" preserveAspectRatio="${wide?'xMidYMid':'xMidYMax'} slice" xmlns="http://www.w3.org/2000/svg">${defs}<rect width="${W}" height="800" fill="url(#kSky)"/>${inner}${wide?`<g transform="translate(400,0)">${inner.replace('class="ks-sun"','class="ks-sun" style="display:none"')}</g>`:''}<rect width="${W}" height="800" fill="url(#kDot)"/>
+<rect class="ks-gray" width="${W}" height="800"/><rect class="ks-tint" width="${W}" height="800"/>
+<g class="ks-night"><g class="lay-far">${Array.from({length:wide?70:42},(_,i)=>`<circle class="st" cx="${(i*97+31)%W}" cy="${(wide?260:20)+((i*61)%(wide?220:400))}" r="${1.2+(i%3)*.7}" style="animation-delay:${(i*.29)%3}s"/>`).join('')}
+<g transform="translate(${wide?640:300},${wide?330:110})"><circle r="34" fill="#fef9c3" stroke="#111" stroke-width="4"/><circle cx="-10" cy="-6" r="7" fill="#fde68a"/><circle cx="9" cy="10" r="5" fill="#fde68a"/><circle cx="12" cy="-12" r="3.5" fill="#fde68a"/></g></g>
+<g class="ks-ff">${Array.from({length:wide?24:16},(_,i)=>`<circle cx="${(i*53+15)%W}" cy="${460+((i*47)%320)}" r="3.2" style="animation-delay:${(i*.41)%3.2}s;--fx:${(i%2?1:-1)*(10+i%4*6)}px"/>`).join('')}</g></g></svg>`;}
 function cloudP(x,y,s){return `<path transform="translate(${x},${y}) scale(${s})" d="M0 40 q0-22 24-22 q8-22 34-18 q20-16 42 4 q26-4 28 22 q20 2 18 14z" fill="#fff" stroke="#111" stroke-width="3.5"/>`}
-function sceneInit(){if(document.getElementById('kscene'))return;const d=document.createElement('div');d.id='kscene';const mq=matchMedia('(orientation:landscape)');const put=()=>{d.innerHTML=pondScene(mq.matches)};put();try{mq.addEventListener('change',put)}catch(e){mq.addListener&&mq.addListener(put)}document.body.insertBefore(d,document.body.firstChild)}
+function sceneInit(){if(document.getElementById('kscene'))return;const d=document.createElement('div');d.id='kscene';const mq=matchMedia('(orientation:landscape)');const put=()=>{d.innerHTML=pondScene(mq.matches)+'<div class="kwx-rain"></div><div class="kwx-fog"><i></i><i></i><i></i></div>'};put();try{mq.addEventListener('change',put)}catch(e){mq.addListener&&mq.addListener(put)}document.body.insertBefore(d,document.body.firstChild)}
+/* ---------- prostředí: denní doba, počasí, paralaxa ---------- */
+function todNow(){if(FX.tod&&FX.tod!=='auto')return FX.tod;const h=new Date().getHours();return h>=7&&h<17?'day':(h>=17&&h<20)||(h>=5&&h<7)?'dusk':'night'}
+function envPick(){const w=FX.bgwx||'random';if(w!=='random'){ENV.wx=w;return}const r=Math.random();ENV.wx=r<.55?'clear':r<.72?'rain':r<.87?'wind':'fog'}
+function envApply(){ENV.tod=todNow();const b=document.body.classList;['tod-day','tod-dusk','tod-night','wx-clear','wx-rain','wx-wind','wx-fog'].forEach(c=>b.remove(c));b.add('tod-'+ENV.tod,'wx-'+ENV.wx)}
+function parReset(){const k=$('kscene');if(k){k.style.setProperty('--px',0);k.style.setProperty('--py',0)}}
+{let tx=0,ty=0,raf=0;const set=(x,y)=>{if(FX.par===false||!FX.anim)return;tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));if(!raf)raf=requestAnimationFrame(()=>{raf=0;const k=$('kscene');if(k){k.style.setProperty('--px',(-tx).toFixed(3));k.style.setProperty('--py',(-ty).toFixed(3))}})};
+ addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const land=matchMedia('(orientation:landscape)').matches;const g=land?e.beta:e.gamma,b=land?-(e.gamma):(e.beta-40);set(g/25,b/30)});
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse')set((e.clientX/innerWidth-.5)*2,(e.clientY/innerHeight-.5)*2)},{passive:true})}
+setInterval(()=>{if(FX.tod==='auto')envApply()},300000);
+function ambRain(){if(ENV.wx==='rain'){noise(2.6,.045,0,2600,'bandpass',.5,null,BUS.water);for(let i=0;i<4;i++)noise(.03,.08,Math.random()*2,3800+Math.random()*1500,'bandpass',4,null,BUS.water)}
+ else if(ENV.wx==='wind'&&Math.random()<.5)noise(2.4,.05,0,380,'bandpass',.8,900,BUS.water)}
 function sceneMode(){const m=!$('start').classList.contains('hide');document.body.classList.toggle('ks-game',!m)}
 new MutationObserver(sceneMode).observe($('start'),{attributes:true,attributeFilter:['class']});
 function splashShow(){const sp=document.createElement('div');sp.id='ksplash';
@@ -2141,6 +2206,7 @@ function reliefCheck(){if(!S)return;const now=new Set();S.row.forEach((s,i)=>{if
 
 /* ===================== historie verzí ===================== */
 const CHANGELOG=[
+ ['0.18.0',['Denní doba: den, soumrak a noc – podle hodin v telefonu nebo ručně v Nastavení → Grafika','V noci svítí měsíc, hvězdy a světlušky a létá netopýr; přes den vážka','Počasí na pozadí: déšť s kroužky na vodě, vítr ohýbá rákos a nese listí, mlha nad hladinou – náhodně každou hru nebo podle volby','Paralaxa: stromy, rákos a obloha se posouvají při naklonění telefonu','Zvuky podle doby: přes den ptáci, v noci cvrčci; k dešti šumění a kapky, k větru poryvy']],
  ['0.17.1',['Oprava: kachny u jmen hráčů už nejsou „utopené“ – vidět je celá kachna i s doplňkem']],
  ['0.17.0',['Kreslené portréty soupeřů – podle povahy mají kovbojský klobouk, korunu, helmu, párty čepičku nebo sluneční brýle','Soupeři mluví: při tahu prohodí hlášku a po zásahu se radují nebo naříkají','Velký nápis TVŮJ TAH! když jsi na řadě','Vítězná obrazovka se stupni vítězů a konfetami','Vlastní kreslené ikony místo emoji v horní liště a v menu']],
  ['0.16.0',['🏅 Úspěchy: statistiky her – výhry, série, zásahy, ztráty, výsledky podle obtížnosti a nejoblíbenější karty','15 odznaků k získání, např. První lov, Dvě jednou ranou, Nedotknutelný, Mistr rybníka, Velký lov nebo Absolvent výuky','Po hře se ukáže umístění, počet tvých zásahů a nově získané odznaky','Na úzkém telefonu jsou dlaždice v menu ve dvou řadách, aby se vešly popisky']],
@@ -2409,7 +2475,7 @@ function splashAt(col,delay){if(!FX.anim)return;setTimeout(()=>{if(!col.isConnec
  setTimeout(()=>w.remove(),1300)},delay)}
 function musDuck(){const f=MUS&&MUS.fade;if(!f||!AC)return;const t=AC.currentTime,v=.45;try{f.gain.cancelScheduledValues(t);f.gain.setValueAtTime(Math.max(f.gain.value,.0001),t);f.gain.setTargetAtTime(v*.25,t+.05,.04);f.gain.setTargetAtTime(v,t+1.3,.25)}catch(e){}}
 
-sceneInit();sceneMode();cfgChip();sndIc();
+envPick();envApply();sceneInit();sceneMode();cfgChip();sndIc();
 {const n=+new URLSearchParams(location.search).get('test');if(n>0)setTimeout(()=>runSelfTest(Math.min(n,2000)),300)}
 if(!/[?&]nosplash/.test(location.search))splashShow();
 </script>
