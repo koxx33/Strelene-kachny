@@ -1,10 +1,15 @@
 {
- "version": "0.18.0",
+ "version": "0.19.0",
  "notes": [
-  "Denní doba: den, soumrak a noc – podle hodin v telefonu nebo ručně v Nastavení → Grafika",
-  "V noci svítí měsíc, hvězdy a světlušky a létá netopýr; přes den vážka",
-  "Počasí na pozadí: déšť s kroužky na vodě, vítr ohýbá rákos a nese listí, mlha nad hladinou – náhodně každou hru nebo podle volby",
-  "Paralaxa: stromy, rákos a obloha se posouvají při naklonění telefonu",
-  "Zvuky podle doby: přes den ptáci, v noci cvrčci; k dešti šumění a kapky, k větru poryvy"
+  "🌐 Angličtina: celou hru jde přepnout do angličtiny (Duck Shoot) – v Nastavení → Hra nebo tlačítkem 🇬🇧 English dole v menu",
+  "Jazyk se při prvním spuštění vybere podle telefonu",
+  "Přeložené je všechno: menu, nastavení, karty, pravidla, výuka, hlášky soupeřů, záznam hry, odznaky i historie verzí",
+  "V pravidlech oprava: počty karet odpovídají originální hře"
+ ],
+ "notes_en": [
+  "🌐 English: the whole game can be switched to English (Duck Shoot) – in Settings → Game or with the 🇬🇧 English button at the bottom of the menu",
+  "The language is chosen from the phone settings on first start",
+  "Everything is translated: menu, settings, cards, rules, tutorial, opponent lines, game log, badges and the version history",
+  "Rules fix: the card counts follow the original game"
  ]
 }

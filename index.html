@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Střelené kachny v0.18.0</title>
-<meta name="version" content="0.18.0">
+<title>Střelené kachny v0.19.0</title>
+<meta name="version" content="0.19.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -555,7 +555,7 @@ body.ks-game #kscene{filter:saturate(.75) brightness(.97)}
 @keyframes ksXh{0%,55%{transform:translate(320px,600px);opacity:0}62%{opacity:.9}75%{transform:translate(170px,640px);opacity:.9}82%{transform:translate(185px,630px) scale(.85);opacity:.9}90%,100%{transform:translate(185px,630px);opacity:0}}
 .ks-reed{animation:ksReed 5s ease-in-out infinite alternate;transform-origin:200px 800px}
 @keyframes ksReed{to{transform:skewX(-2deg)}}
-/* prostředí: denní doba, počasí, paralaxa (v0.18.0) */
+/* prostředí: denní doba, počasí, paralaxa (v0.19.0) */
 .lay-far,.lay-mid,.lay-near{transition:transform .35s ease-out}
 .lay-far{transform:translate(calc(var(--px,0)*4px),calc(var(--py,0)*3px))}
 .lay-mid{transform:translate(calc(var(--px,0)*10px),calc(var(--py,0)*5px))}
@@ -811,7 +811,7 @@ html.noanim .col.fog .card::after{animation:none}
 <body>
 <div class="wrap">
  <header>
-  <h1 class="gtitle">Střelené kachny<span class="ver">v0.18.0</span></h1>
+  <h1 class="gtitle">Střelené kachny<span class="ver">v0.19.0</span></h1>
   <div style="display:flex;gap:6px">
    <div class="sndwrap"><button class="btn sm" id="bSound" title="Nastavení (podrž = ztlumit zvuk)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7" fill="#cbd5e1"/><path d="M12 1.8v3.4M12 18.8v3.4M1.8 12h3.4M18.8 12h3.4M4.8 4.8l2.4 2.4M16.8 16.8l2.4 2.4M4.8 19.2l2.4-2.4M16.8 7.2l2.4-2.4" stroke-width="3"/><circle cx="12" cy="12" r="2.8" fill="#fff"/></svg></button></div>
    <button class="btn sm" id="bFull" title="Celá obrazovka"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg></button>
@@ -836,7 +836,7 @@ html.noanim .col.fog .card::after{animation:none}
 
 <div class="overlay menu" id="start">
  <div class="mwrap">
-  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.18.0</span></div></div>
+  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.19.0</span></div></div>
   <div id="updWrap"></div>
   <div id="contWrap"></div>
   <button class="btn big ok" id="bStart">🦆 Nová hra – do rybníka!</button>
@@ -850,7 +850,7 @@ html.noanim .col.fog .card::after{animation:none}
    <button class="mtile" id="bOrient" type="button"></button>
    <button class="mtile dk" id="bQuit" type="button"><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5h11V21" fill="#b45309"/><path d="M2.5 21h19"/><circle cx="13" cy="12.5" r="1.1" fill="#facc15"/><path d="M16 7l4-1v14l-4 1" fill="#78350f"/></svg></span><span class="tl">Konec</span></button>
   </div>
-  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.18.0 · novinky</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
+  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.19.0 · novinky</button> · <button class="vbtn" id="bLang" type="button">🇬🇧 English</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
  </div>
 </div>
 
@@ -889,7 +889,7 @@ html.noanim .col.fog .card::after{animation:none}
 <div class="overlay hide" id="updov">
  <div class="panel" style="text-align:center">
   <h2>⬇️ Aktualizace</h2>
-  <p>Nainstalovaná verze: <b id="updCur">0.18.0</b></p>
+  <p>Nainstalovaná verze: <b id="updCur">0.19.0</b></p>
   <label class="tog" style="margin:8px 0"><input type="checkbox" id="cUpd"> Kontrolovat nové verze</label>
   <p id="updMsg" style="min-height:22px;font-weight:600"></p>
   <h3 class="histh">📜 Historie verzí</h3>
@@ -924,7 +924,7 @@ html.noanim .col.fog .card::after{animation:none}
   <div class="cardlist" id="cardlist"></div>
   <h3>Konec hry</h3>
   <p>Hra končí, jakmile zbudou kachny jen jedinému hráči – ten vítězí.</p>
-  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Přesný počet jednotlivých druhů akčních karet pravidla neuvádějí, rozložení 52 karet je proto odhad. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.18.0</p>
+  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Počty karet odpovídají originální hře. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.19.0</p>
   <div class="rfoot" id="rFoot"><button class="btn" id="rPrev">◀ Zpět</button><div class="dots" id="rDots"></div><button class="btn pri" id="rNext">Dál ▶</button></div>
   <div class="actions center"><button class="btn pri" id="bCloseRules">Zavřít</button></div>
  </div>
@@ -950,49 +950,60 @@ html.noanim .col.fog .card::after{animation:none}
 </div>
 
 <script>
-const VERSION='0.18.0';
-const COLS=[{h:'#facc15',n:'Žlutá'},{h:'#3b82f6',n:'Modrá'},{h:'#22c55e',n:'Zelená'},{h:'#ec4899',n:'Růžová'},{h:'#f97316',n:'Oranžová'},{h:'#a855f7',n:'Fialová'}];
+/* ---------- jazyk / language (v0.19.0) ---------- */
+const LANG=(()=>{try{const v=localStorage.getItem('kachnyLang');if(v==='cs'||v==='en')return v}catch(e){}const n=(navigator.language||'cs').toLowerCase();return n.startsWith('cs')||n.startsWith('sk')?'cs':'en'})();
+const tr=(c,e)=>LANG==='en'?e:c;
+const HTML_EN={"Střelené kachny": "Duck Shoot", "⬅ čelo řady (kachny plují doleva)": "⬅ front of the line (ducks swim left)", "📜 Záznam hry": "📜 Game log", "Zavřít": "Close", "STŘELENÉ": "DUCK", "KACHNY": "SHOOT", "KARETNÍ HRA ·": "CARD GAME ·", "🦆 Nová hra – do rybníka!": "🦆 New game – to the pond!", "Výuka": "Tutorial", "Úspěchy": "Achievements", "Pravidla": "Rules", "Nastavení": "Settings", "Na celou": "Full", "Konec": "Quit", "· rozehraná hra se uloží tlačítkem 🏠 i automaticky.": "· a game in progress is saved with 🏠 and automatically.", "🦆 Nastavení hry": "🦆 Game settings", "Tvoje jméno": "Your name", "Soupeři": "Opponents", "Barva tvých kachen": "Your duck colour", "Obtížnost": "Difficulty", "Rychlost soupeřů": "Opponent speed", "Rozšíření": "Expansions", "Tví soupeři": "Your opponents", "Hotovo": "Done", "⚙️ Nastavení": "⚙️ Settings", "Zvuk": "Sound", "Grafika": "Graphics", "Hra": "Game", "O hře": "About", "⬇️ Aktualizace": "⬇️ Updates", "Nainstalovaná verze:": "Installed version:", "Kontrolovat nové verze": "Check for new versions", "📜 Historie verzí": "📜 Version history", "🔄 Zkontrolovat teď": "🔄 Check now", "Bez tvého potvrzení se hra nikdy sama nezmění. Nová verze se nainstaluje jen tlačítkem „Aktualizovat“.": "The game never changes without your confirmation. A new version is installed only with the “Update” button.", "KONEC HRY": "GAME OVER", "Rozehraná hra je uložená. Teď můžeš okno nebo kartu zavřít.": "The game in progress is saved. You can close the window or tab now.", "↩ Zpět do menu": "↩ Back to menu", "Každý hráč má kachny jedné barvy (5 kusů na rybníce). Všechny kachny se zamíchají s 5 kartami vody do balíčku. Pod oblohou leží řada 6 karet – kachny plují zprava doleva, levé pole je čelo řady. Nad poli se pokládají zaměřovače – zaměřují": "Every player has ducks of one colour (5 on the pond). All ducks are shuffled with 5 water cards into a deck. Under the sky lies a line of 6 cards – ducks swim from right to left, the leftmost field is the front of the line. Aimers are placed above the fields – they aim at a", "pole": "field", ", ne konkrétní kachnu.": ", not at a particular duck.", "Tah": "Turn", "Zahraj právě jednu akční kartu – i když ti nepomůže nebo dokonce uškodí.": "Play exactly one action card – even if it doesn’t help you or even hurts you.", "Proveď její efekt.": "Carry out its effect.", "Doplň si ruku na 3 karty.": "Draw back up to 3 cards.", "Kartu smíš odhodit (a líznout si náhradní) jen tehdy, když žádnou kartu z ruky nelze smysluplně zahrát.": "You may discard a card (and draw a new one) only when no card in your hand can be played sensibly.", "Když je kachna zastřelena, karty za ní se posunou o pole dopředu a poslední pole se doplní z balíčku. Hráč bez kachen nemůže vyhrát, ale hraje dál a může střílet. Kachny odplavené Kachním pochodem se vracejí do balíčku – nejsou mrtvé.": "When a duck is shot, the cards behind it move one field forward and the last field is filled from the deck. A player without ducks can’t win but keeps playing and may shoot. Ducks that swim away with Duck March go back into the deck – they are not dead.", "Akční karty": "Action cards", "Konec hry": "End of the game", "Hra končí, jakmile zbudou kachny jen jedinému hráči – ten vítězí.": "The game ends as soon as only one player has ducks left – that player wins.", "◀ Zpět": "◀ Back", "Dál ▶": "Next ▶", "🏅 Úspěchy": "🏅 Achievements", "🗑 Vynulovat": "🗑 Reset", "Hrát znovu": "Play again", "Nastavení (podrž = ztlumit zvuk)": "Settings (hold = mute)", "Celá obrazovka": "Full screen", "Záznam hry": "Game log", "Domů – uloží hru": "Home – saves the game", "Ty": "You", "Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Počty karet odpovídají originální hře. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.": "Based on the Albi rules (by Keith Meyers) and the description on Zatrolené hry. The card counts follow the original game. Simplification: a Fire! hit on a Duck Escape destroys the cover and the duck survives."};
+function langHTML(){document.documentElement.lang=LANG;if(LANG!=='en')return;document.title=document.title.replace('Střelené kachny','Duck Shoot');
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;const nodes=[];while(n=w.nextNode())nodes.push(n);
+ nodes.forEach(n=>{const t=n.nodeValue,k=t.trim();if(k&&HTML_EN[k]!=null)n.nodeValue=t.replace(k,HTML_EN[k])});
+ document.querySelectorAll('[title],[placeholder],[aria-label]').forEach(el=>['title','placeholder','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v&&HTML_EN[v]!=null)el.setAttribute(a,HTML_EN[v])}))}
+function setLang(l){try{localStorage.setItem('kachnyLang',l)}catch(e){}location.reload()}
+langHTML();
+
+const VERSION='0.19.0';
+const COLS=[{h:'#facc15',n:tr('Žlutá','Yellow')},{h:'#3b82f6',n:tr('Modrá','Blue')},{h:'#22c55e',n:tr('Zelená','Green')},{h:'#ec4899',n:tr('Růžová','Pink')},{h:'#f97316',n:tr('Oranžová','Orange')},{h:'#a855f7',n:tr('Fialová','Purple')}];
 const BOTS=['Franta','Lojza','Božka','Venca','Jarmila'];
 const CARDS={
- aim:{n:'Zamířit!',i:'🎯',c:10,d:'Umísti zaměřovač nad libovolné nezaměřené pole (i nad vodu).'},
- fire:{n:'Vystřelit!',i:'🔫',c:12,d:'Zastřel jednu zaměřenou kachnu – je jedno, kdo ji zaměřil.'},
- dthreat:{n:'Dvojitá hrozba',i:'🎯🎯',c:1,d:'Zaměř dvě sousední pole (když to nejde, aspoň jedno).'},
- dshot:{n:'Dvojitá trefa',i:'💥💥',c:1,d:'Zastřel dvě zaměřené kachny, které jsou hned vedle sebe.'},
- miss:{n:'Jejda, vedle!',i:'😬',c:2,d:'Zastřel kachnu těsně před nebo za zaměřeným polem.'},
- right:{n:'Střílej vpravo!',i:'➡️',c:2,d:'Posuň zaměřovač o pole doprava (na nezaměřené pole).'},
- left:{n:'Střílej vlevo!',i:'⬅️',c:2,d:'Posuň zaměřovač o pole doleva (na nezaměřené pole).'},
- bill:{n:'Divokej Bill',i:'🤠',c:1,d:'Zastřel libovolnou kachnu, i nezaměřenou. Skrytou ne.'},
- march:{n:'Kachní pochod',i:'🚶',c:6,d:'Všechny karty se posunou o pole doleva, první odplave do balíčku.'},
- back:{n:'Leháro',i:'😴',c:3,d:'Prohoď svou kachnu s kartou těsně za ní.'},
- fwd:{n:'Chvátám!',i:'🏃',c:3,d:'Prohoď svou kachnu s kartou těsně před ní.'},
- turbo:{n:'Turbokachna',i:'🚀',c:1,d:'Přesuň svou kachnu na čelo řady.'},
- rosambo:{n:'Rošambo',i:'🔀',c:2,d:'Libovolně přeskládej všech 6 karet v řadě.'},
- dance:{n:'Kachní tanec',i:'💃',c:1,d:'Zamíchej celou řadu do balíčku a vylož 6 nových karet.'},
- shield:{n:'Živý štít',i:'🛡️',c:2,d:'Schovej svou kachnu pod sousední cizí kachnu.'},
- escape:{n:'Kachní únik',i:'🌿',c:3,d:'Zakryj kachnu na jedno kolo – nejde zastřelit.'},
+ aim:{n:tr('Zamířit!','Take Aim!'),i:'🎯',c:10,d:tr('Umísti zaměřovač nad libovolné nezaměřené pole (i nad vodu).','Place an aimer over any field that is not aimed at yet (water too).')},
+ fire:{n:tr('Vystřelit!','Fire!'),i:'🔫',c:12,d:tr('Zastřel jednu zaměřenou kachnu – je jedno, kdo ji zaměřil.','Shoot one aimed duck – no matter who aimed at it.')},
+ dthreat:{n:tr('Dvojitá hrozba','Double Threat'),i:'🎯🎯',c:1,d:tr('Zaměř dvě sousední pole (když to nejde, aspoň jedno).','Aim at two neighbouring fields (if you can’t, at least one).')},
+ dshot:{n:tr('Dvojitá trefa','Double Shot'),i:'💥💥',c:1,d:tr('Zastřel dvě zaměřené kachny, které jsou hned vedle sebe.','Shoot two aimed ducks that sit right next to each other.')},
+ miss:{n:tr('Jejda, vedle!','Oops, Missed!'),i:'😬',c:2,d:tr('Zastřel kachnu těsně před nebo za zaměřeným polem.','Shoot the duck right in front of or behind an aimed field.')},
+ right:{n:tr('Střílej vpravo!','Aim Right!'),i:'➡️',c:2,d:tr('Posuň zaměřovač o pole doprava (na nezaměřené pole).','Move an aimer one field to the right (onto a free field).')},
+ left:{n:tr('Střílej vlevo!','Aim Left!'),i:'⬅️',c:2,d:tr('Posuň zaměřovač o pole doleva (na nezaměřené pole).','Move an aimer one field to the left (onto a free field).')},
+ bill:{n:tr('Divokej Bill','Wild Bill'),i:'🤠',c:1,d:tr('Zastřel libovolnou kachnu, i nezaměřenou. Skrytou ne.','Shoot any duck, even one nobody aimed at. Not a hidden one.')},
+ march:{n:tr('Kachní pochod','Duck March'),i:'🚶',c:6,d:tr('Všechny karty se posunou o pole doleva, první odplave do balíčku.','All cards move one field left, the first one swims back into the deck.')},
+ back:{n:tr('Leháro','Lazy Float'),i:'😴',c:3,d:tr('Prohoď svou kachnu s kartou těsně za ní.','Swap your duck with the card right behind it.')},
+ fwd:{n:tr('Chvátám!','In a Hurry!'),i:'🏃',c:3,d:tr('Prohoď svou kachnu s kartou těsně před ní.','Swap your duck with the card right in front of it.')},
+ turbo:{n:tr('Turbokachna','Turbo Duck'),i:'🚀',c:1,d:tr('Přesuň svou kachnu na čelo řady.','Move your duck to the front of the line.')},
+ rosambo:{n:tr('Rošambo','Shuffle Up'),i:'🔀',c:2,d:tr('Libovolně přeskládej všech 6 karet v řadě.','Rearrange all 6 cards in the line any way you like.')},
+ dance:{n:tr('Kachní tanec','Duck Dance'),i:'💃',c:1,d:tr('Zamíchej celou řadu do balíčku a vylož 6 nových karet.','Shuffle the whole line back into the deck and lay out 6 new cards.')},
+ shield:{n:tr('Živý štít','Living Shield'),i:'🛡️',c:2,d:tr('Schovej svou kachnu pod sousední cizí kachnu.','Hide your duck under a neighbouring duck of another player.')},
+ escape:{n:tr('Kachní únik','Duck Escape'),i:'🌿',c:3,d:tr('Zakryj kachnu na jedno kolo – nejde zastřelit.','Cover a duck for one round – it can’t be shot.')},
  /* --- rozšíření ⛈️ Počasí --- */
- mlha:{n:'Mlha',i:'🌫️',c:2,x:'wx',d:'Mlha zahalí pole 4–6 až do tvého dalšího tahu – tam se nedá mířit ani střílet.'},
- bourka:{n:'Bouřka',i:'⛈️',c:1,x:'wx',d:'Blesk a liják – všechny zaměřovače spadnou do vody.'},
- vitr:{n:'Vítr',i:'🌬️',c:2,x:'wx',d:'Vítr posune všechny zaměřovače o pole doleva, ten z prvního pole uletí.'},
+ mlha:{n:tr('Mlha','Fog'),i:'🌫️',c:2,x:'wx',d:tr('Mlha zahalí pole 4–6 až do tvého dalšího tahu – tam se nedá mířit ani střílet.','Fog covers fields 4–6 until your next turn – nobody can aim or shoot there.')},
+ bourka:{n:tr('Bouřka','Storm'),i:'⛈️',c:1,x:'wx',d:tr('Blesk a liják – všechny zaměřovače spadnou do vody.','Lightning and rain – all aimers fall into the water.')},
+ vitr:{n:tr('Vítr','Wind'),i:'🌬️',c:2,x:'wx',d:tr('Vítr posune všechny zaměřovače o pole doleva, ten z prvního pole uletí.','The wind moves all aimers one field left, the one on the first field blows away.')},
  /* --- rozšíření 🛡️ Kachní triky --- */
- dive:{n:'Potápěčka',i:'🤿',c:2,x:'trick',d:'Tvoje zaměřená kachna se potopí a zaměřovač nad ní spadne do vody.'},
- helma:{n:'Kachní helma',i:'🪖',c:2,x:'trick',d:'Nasaď své kachně helmu – první zásah ji jen shodí.'},
- vejce:{n:'Vajíčko',i:'🥚',c:1,x:'trick',d:'Vylíhne se ti nová kachna – jedna střelená se vrátí do balíčku kachen.'},
+ dive:{n:tr('Potápěčka','Diver'),i:'🤿',c:2,x:'trick',d:tr('Tvoje zaměřená kachna se potopí a zaměřovač nad ní spadne do vody.','Your aimed duck dives and the aimer above it falls into the water.')},
+ helma:{n:tr('Kachní helma','Duck Helmet'),i:'🪖',c:2,x:'trick',d:tr('Nasaď své kachně helmu – první zásah ji jen shodí.','Give your duck a helmet – the first hit only knocks it off.')},
+ vejce:{n:tr('Vajíčko','Egg'),i:'🥚',c:1,x:'trick',d:tr('Vylíhne se ti nová kachna – jedna střelená se vrátí do balíčku kachen.','A new duck hatches – one of your shot ducks returns to the duck deck.')},
  /* --- rozšíření 🎯 Lovecká výbava --- */
- brok:{n:'Brokovnice',i:'💥',c:2,x:'hunt',d:'Zastřel zaměřenou kachnu – broky projdou i úkrytem a helmou.'},
- sniper:{n:'Ostrostřelec',i:'🔭',c:1,x:'hunt',d:'Zastřel kachnu ob jedno pole od zaměřovače (2 pole vedle).'},
- pes:{n:'Lovecký pes',i:'🐕',c:2,x:'hunt',d:'Pes zruší všechny úkryty a schované kachny vyžene ven za jejich štít.'}
+ brok:{n:tr('Brokovnice','Shotgun'),i:'💥',c:2,x:'hunt',d:tr('Zastřel zaměřenou kachnu – broky projdou i úkrytem a helmou.','Shoot an aimed duck – the pellets go through cover and helmets.')},
+ sniper:{n:tr('Ostrostřelec','Sharpshooter'),i:'🔭',c:1,x:'hunt',d:tr('Zastřel kachnu ob jedno pole od zaměřovače (2 pole vedle).','Shoot a duck two fields away from an aimer (skipping one).')},
+ pes:{n:tr('Lovecký pes','Hunting Dog'),i:'🐕',c:2,x:'hunt',d:tr('Pes zruší všechny úkryty a schované kachny vyžene ven za jejich štít.','The dog removes all covers and chases hidden ducks out behind their shield.')}
 };
-const EXPS={wx:{n:'Počasí',i:'⛈️',d:'Mlha, Bouřka, Vítr'},trick:{n:'Kachní triky',i:'🛡️',d:'Potápěčka, Kachní helma, Vajíčko'},hunt:{n:'Lovecká výbava',i:'🎯',d:'Brokovnice, Ostrostřelec, Lovecký pes'}};
+const EXPS={wx:{n:tr('Počasí','Weather'),i:'⛈️',d:tr('Mlha, Bouřka, Vítr','Fog, Storm, Wind')},trick:{n:tr('Kachní triky','Duck Tricks'),i:'🛡️',d:tr('Potápěčka, Kachní helma, Vajíčko','Diver, Duck Helmet, Egg')},hunt:{n:tr('Lovecká výbava','Hunting Gear'),i:'🎯',d:tr('Brokovnice, Ostrostřelec, Lovecký pes','Shotgun, Sharpshooter, Hunting Dog')}};
 const INSTANT=['march','dance','mlha','bourka','vitr','vejce','pes'];
 const PROMPTS={
- aim:['Vyber pole, které zaměříš.'],fire:['Vyber zaměřenou kachnu, na kterou vystřelíš.'],
- dthreat:['Vyber první pole.','Vyber sousední pole.'],dshot:['Vyber první zaměřenou kachnu.','Vyber sousední zaměřenou kachnu.'],
- miss:['Vyber zaměřené pole.','Vyber kachnu hned vedle něj.'],right:['Vyber zaměřovač, který posuneš doprava.'],left:['Vyber zaměřovač, který posuneš doleva.'],
- bill:['Vyber kachnu, kterou Bill sejme.'],back:['Vyber svou kachnu.'],fwd:['Vyber svou kachnu.'],turbo:['Vyber svou kachnu.'],
- shield:['Vyber svou kachnu, která se schová.','Vyber sousední cizí kachnu – štít.'],escape:['Vyber kachnu, kterou zakryješ.'],
- march:['Potvrď tlačítkem Zahrát.'],dance:['Potvrď tlačítkem Zahrát.'],
- dive:['Vyber svou zaměřenou kachnu.'],helma:['Vyber svou kachnu, které nasadíš helmu.'],brok:['Vyber zaměřenou kachnu.'],sniper:['Vyber zaměřené pole.','Vyber kachnu o 2 pole vedle.']
+ aim:[tr('Vyber pole, které zaměříš.','Pick the field to aim at.')],fire:[tr('Vyber zaměřenou kachnu, na kterou vystřelíš.','Pick the aimed duck to shoot.')],
+ dthreat:[tr('Vyber první pole.','Pick the first field.'),tr('Vyber sousední pole.','Pick a neighbouring field.')],dshot:[tr('Vyber první zaměřenou kachnu.','Pick the first aimed duck.'),tr('Vyber sousední zaměřenou kachnu.','Pick the neighbouring aimed duck.')],
+ miss:[tr('Vyber zaměřené pole.','Pick an aimed field.'),tr('Vyber kachnu hned vedle něj.','Pick the duck right next to it.')],right:[tr('Vyber zaměřovač, který posuneš doprava.','Pick the aimer to move right.')],left:[tr('Vyber zaměřovač, který posuneš doleva.','Pick the aimer to move left.')],
+ bill:[tr('Vyber kachnu, kterou Bill sejme.','Pick the duck Bill takes out.')],back:[tr('Vyber svou kachnu.','Pick your duck.')],fwd:[tr('Vyber svou kachnu.','Pick your duck.')],turbo:[tr('Vyber svou kachnu.','Pick your duck.')],
+ shield:[tr('Vyber svou kachnu, která se schová.','Pick your duck that will hide.'),tr('Vyber sousední cizí kachnu – štít.','Pick a neighbouring duck of another player – the shield.')],escape:[tr('Vyber kachnu, kterou zakryješ.','Pick the duck to cover.')],
+ march:[tr('Potvrď tlačítkem Zahrát.','Confirm with the Play button.')],dance:[tr('Potvrď tlačítkem Zahrát.','Confirm with the Play button.')],
+ dive:[tr('Vyber svou zaměřenou kachnu.','Pick your aimed duck.')],helma:[tr('Vyber svou kachnu, které nasadíš helmu.','Pick your duck that gets the helmet.')],brok:[tr('Vyber zaměřenou kachnu.','Pick an aimed duck.')],sniper:[tr('Vyber zaměřené pole.','Pick an aimed field.'),tr('Vyber kachnu o 2 pole vedle.','Pick a duck 2 fields away.')]
 };
 
 let S=null,cfg={opp:3,color:0,name:'',diff:'normal',speed:1,exp:{}},ui={card:null,sel:[],perm:null,pick:null,detail:null},fxTimer=null,lastDetail='';
@@ -1021,7 +1032,7 @@ function sceneSVG(col,o={}){ // komiksová karta rybníka
 <g stroke="${I}" stroke-width="2" fill="none" stroke-linecap="round"><path d="M8 66q2-12-1-22M52 64q-1-12 3-20M38 58q2-9 6-14"/></g>
 <g stroke="${I}" stroke-width="1.2" fill="#7a4a22"><rect x="4" y="38" width="5" height="12" rx="2.5"/><rect x="53" y="40" width="5" height="12" rx="2.5"/></g>
 <g fill="#a7f3a0"><ellipse cx="24" cy="66" rx="4" ry="2" transform="rotate(-20 24 66)"/><ellipse cx="46" cy="72" rx="4" ry="2" transform="rotate(25 46 72)"/></g></g>`:'';
- return `<svg class="scene" viewBox="0 0 60 80" preserveAspectRatio="xMidYMid slice">
+ return tr(`<svg class="scene" viewBox="0 0 60 80" preserveAspectRatio="xMidYMid slice">
 <defs><pattern id="htk" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r=".55" fill="rgba(0,0,0,.10)"/></pattern></defs>
 <rect width="60" height="50" fill="#a8defc"/><g class="pcl">${cl(14,10,.8)}${cl(46,17,.9)}</g>
 <rect y="37" width="60" height="12" fill="#e8e2d0" stroke="${I}" stroke-width="1.2"/><g stroke="${I}" stroke-width="1">${[6,14,22,30,38,46,54].map(x=>`<path d="M${x} 37v12"/>`).join('')}</g>
@@ -1029,7 +1040,15 @@ function sceneSVG(col,o={}){ // komiksová karta rybníka
 <rect y="52" width="60" height="28" fill="#4fb3d9" stroke="${I}" stroke-width="1.2"/><g stroke="#c9f0ff" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M4 57 q4-2 8 0M44 58 q4-2 8 0"/></g>
 ${hid}${duck}${front}${bush}
 <g class="bub"><path d="M14 3 h44 v14 h-28 l-6 6 v-6 h-10z" fill="#fff" stroke="${I}" stroke-width="1.4"/><text class="bt" x="36" y="13.6" text-anchor="middle" style="font:11px Bangers,Impact,sans-serif" fill="${I}">KVÁK!</text></g>
-<rect width="60" height="80" fill="url(#htk)"/><rect x="1.5" y="1.5" width="57" height="77" rx="6" fill="none" stroke="${I}" stroke-width="3"/></svg>`}
+<rect width="60" height="80" fill="url(#htk)"/><rect x="1.5" y="1.5" width="57" height="77" rx="6" fill="none" stroke="${I}" stroke-width="3"/></svg>`,`<svg class="scene" viewBox="0 0 60 80" preserveAspectRatio="xMidYMid slice">
+<defs><pattern id="htk" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r=".55" fill="rgba(0,0,0,.10)"/></pattern></defs>
+<rect width="60" height="50" fill="#a8defc"/><g class="pcl">${cl(14,10,.8)}${cl(46,17,.9)}</g>
+<rect y="37" width="60" height="12" fill="#e8e2d0" stroke="${I}" stroke-width="1.2"/><g stroke="${I}" stroke-width="1">${[6,14,22,30,38,46,54].map(x=>`<path d="M${x} 37v12"/>`).join('')}</g>
+<rect y="47" width="60" height="6" fill="#7fd36a" stroke="${I}" stroke-width="1.2"/><g stroke="#2f7d32" stroke-width="1" fill="none" stroke-linecap="round"><path d="M5 50l1.5-3 1.5 3M30 50l1.5-3 1.5 3M52 50l1.5-3 1.5 3"/></g>
+<rect y="52" width="60" height="28" fill="#4fb3d9" stroke="${I}" stroke-width="1.2"/><g stroke="#c9f0ff" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M4 57 q4-2 8 0M44 58 q4-2 8 0"/></g>
+${hid}${duck}${front}${bush}
+<g class="bub"><path d="M14 3 h44 v14 h-28 l-6 6 v-6 h-10z" fill="#fff" stroke="${I}" stroke-width="1.4"/><text class="bt" x="36" y="13.6" text-anchor="middle" style="font:11px Bangers,Impact,sans-serif" fill="${I}">QUACK!</text></g>
+<rect width="60" height="80" fill="url(#htk)"/><rect x="1.5" y="1.5" width="57" height="77" rx="6" fill="none" stroke="${I}" stroke-width="3"/></svg>`)}
 
 /* ---------- ilustrace akčních karet (vlastní kresby) ---------- */
 const AY='#facc15',AB='#3b82f6',AG='#22c55e',AP='#ec4899',AO='#f97316',AV='#a855f7',AR='#ef4444',AC2='#06b6d4';
@@ -1079,17 +1098,17 @@ const ART={
  shield:()=>D(50,18,.46,AV)+D(20,26,.62,AG)+txt(68,14,'psst',9),
  mlha:()=>D(8,26,.5,AB)+D(56,26,.5,AP)+`<g stroke="#111" stroke-width="1.6" fill="#f1f5f9" opacity=".93"><path d="M40 52 Q38 40 50 40 Q54 30 66 34 Q76 26 86 34 Q100 32 100 44 V58 H40Z"/><path d="M52 30 Q58 20 70 24 Q80 16 92 24 Q100 24 100 30 V36 H52Z" opacity=".8"/></g><g stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round"><path d="M48 50 h18M70 46 h20M58 56 h24M62 30 h14"/></g>`+txt(80,20,'?',16,'#fff'),
  bourka:()=>`<g stroke="#111" stroke-width="1.8"><path d="M16 22 Q14 10 28 10 Q34 0 48 6 Q60 -2 70 8 Q86 6 86 20 Q86 26 78 26 H22 Q14 26 16 22Z" fill="#64748b"/></g><path d="M50 24 L42 40 L50 40 L44 56 L60 34 L52 34 L58 24Z" fill="#fde047" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><g stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round"><path d="M24 30 l-3 7M32 32 l-3 7M70 30 l-3 7M78 32 l-3 7M86 30 l-3 7M18 40 l-3 7"/></g>`+X(74,56,7)+`<g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M62 64 q4-6 8-1M80 63 q4-5 8 0"/></g>`,
- vitr:()=>X(74,30,10)+arr(58,30,22,30,'#38bdf8')+`<g stroke="#111" stroke-width="3.8" fill="none" stroke-linecap="round"><path d="M10 56 h34 q8 0 8 -6 q0 -5 -5 -5M30 64 h44 q8 0 8 6"/></g><g stroke="#e0f2fe" stroke-width="2" fill="none" stroke-linecap="round"><path d="M10 56 h34 q8 0 8 -6 q0 -5 -5 -5M30 64 h44 q8 0 8 6"/></g>`+D(4,22,.36,AO)+txt(8,16,'fíí!',10,'#e0f2fe'),
+ vitr:()=>X(74,30,10)+arr(58,30,22,30,'#38bdf8')+`<g stroke="#111" stroke-width="3.8" fill="none" stroke-linecap="round"><path d="M10 56 h34 q8 0 8 -6 q0 -5 -5 -5M30 64 h44 q8 0 8 6"/></g><g stroke="#e0f2fe" stroke-width="2" fill="none" stroke-linecap="round"><path d="M10 56 h34 q8 0 8 -6 q0 -5 -5 -5M30 64 h44 q8 0 8 6"/></g>`+D(4,22,.36,AO)+txt(8,16,tr('fíí!','whoosh!'),10,'#e0f2fe'),
  dive:()=>DA(22,24,.62,AY,[],0,215)+`<rect y="50" width="100" height="20" fill="#4fb3d9" stroke="#111" stroke-width="1.2"/><g fill="#e0f2fe" stroke="#111" stroke-width=".9"><circle cx="34" cy="60" r="2.4"/><circle cx="40" cy="64" r="1.6"/><circle cx="52" cy="62" r="2"/><circle cx="46" cy="57" r="1.4"/></g>`+X(76,38,8)+`<g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M66 56 q5-7 10-1q5-6 10 1"/></g>`+txt(6,22,'blub!',11,'#e0f2fe'),
  helma:()=>DA(22,20,.66,AG,['army'])+`<g fill="#fde047" stroke="#111" stroke-width="1"><path d="M30 6 l2 5 5 -3 -2 5 5 2 -5 2 2 5 -5 -3 -2 5 -2 -5 -5 3 2 -5 -5 -2 5 -2 -2 -5 5 3z"/></g><g fill="#cbd5e1" stroke="#111" stroke-width="1"><ellipse cx="70" cy="12" rx="4" ry="2.4" transform="rotate(-25 70 12)"/></g><path d="M44 14 Q58 4 66 12" stroke="#111" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>`+txt(58,34,'PING!',13,'#ffe14d'),
  vejce:()=>`<g stroke="#111" stroke-width="1.6"><ellipse cx="50" cy="58" rx="30" ry="9" fill="#a16207"/><path d="M24 56 q6 -4 12 0M40 60 q6-4 12 0M60 56 q6-4 12 0" stroke="#713f12" fill="none"/></g>
 <g stroke="#111" stroke-width="2" stroke-linejoin="round"><path d="M32 52 Q30 26 50 22 Q70 26 68 52 Z" fill="#fef3c7"/></g>
 <g transform="translate(37,10) scale(.5)"><circle cx="26" cy="20" r="14" fill="${AY}" stroke="#111" stroke-width="3"/><path d="M12 20 Q2 18 0 24 Q8 27 13 24Z" fill="#fb923c" stroke="#111" stroke-width="2.4"/><circle cx="24" cy="17" r="3" fill="#111"/><circle cx="23" cy="16" r="1" fill="#fff"/><path d="M24 6 q2 -6 6 -2" stroke="#111" stroke-width="2.4" fill="none"/></g>
-<path d="M32 40 l6 -5 5 5 6 -6 5 6 6 -5 5 5 3 -2 V52 H32Z" fill="#fef3c7" stroke="#111" stroke-width="2" stroke-linejoin="round"/>`+txt(72,26,'píp!',12,'#fff')+txt(10,30,'♥',14,'#ef4444'),
+<path d="M32 40 l6 -5 5 5 6 -6 5 6 6 -5 5 5 3 -2 V52 H32Z" fill="#fef3c7" stroke="#111" stroke-width="2" stroke-linejoin="round"/>`+txt(72,26,tr('píp!','peep!'),12,'#fff')+txt(10,30,'♥',14,'#ef4444'),
  brok:()=>D(34,20,.56,AB)+`<g stroke="#14532d" stroke-width="1.2" fill="#22a052"><ellipse cx="34" cy="58" rx="18" ry="9"/><ellipse cx="66" cy="58" rx="18" ry="9"/></g>`+boom(52,34,14)+`<g fill="#111">${[[20,20],[84,22],[26,46],[80,48],[14,34],[90,36],[50,10]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6"/>`).join('')}</g><g fill="#86efac" stroke="#14532d" stroke-width=".8"><ellipse cx="18" cy="14" rx="4" ry="2" transform="rotate(-30 18 14)"/><ellipse cx="88" cy="14" rx="4" ry="2" transform="rotate(30 88 14)"/><ellipse cx="10" cy="44" rx="4" ry="2" transform="rotate(10 10 44)"/></g>`,
  sniper:()=>X(18,42,9)+`<path d="M30 42 Q50 20 70 34" stroke="#111" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>`+D(62,22,.48,AP)+boom(78,32,10)+txt(42,22,'2',16,'#ffe14d')+`<g transform="translate(4,8)"><rect width="24" height="8" rx="4" fill="#334155" stroke="#111" stroke-width="1.4"/><circle cx="21" cy="4" r="3" fill="#7dd3fc" stroke="#111" stroke-width="1.2"/></g>`,
  pes:()=>`<g stroke="#14532d" stroke-width="1.2" fill="#22a052"><ellipse cx="72" cy="56" rx="22" ry="12"/><ellipse cx="62" cy="48" rx="14" ry="9"/></g>`+D(60,16,.42,AV)+txt(88,18,'!',16,'#dc2626')+`<g stroke="#111" stroke-width="2" stroke-linejoin="round">
-<path d="M6 70 Q4 46 20 42 Q36 40 38 70Z" fill="#b45309"/><ellipse cx="24" cy="34" rx="14" ry="12" fill="#d97706"/><path d="M12 28 Q4 30 6 46 Q14 44 16 34Z" fill="#78350f"/><ellipse cx="38" cy="38" rx="7" ry="5" fill="#fcd34d"/><circle cx="44" cy="36" r="2.6" fill="#111"/><circle cx="26" cy="30" r="2.4" fill="#111" stroke="none"/><path d="M38 42 q2 6 6 4" fill="#f472b6"/></g>`+txt(30,18,'HAF!',12,'#ffe14d'),
+<path d="M6 70 Q4 46 20 42 Q36 40 38 70Z" fill="#b45309"/><ellipse cx="24" cy="34" rx="14" ry="12" fill="#d97706"/><path d="M12 28 Q4 30 6 46 Q14 44 16 34Z" fill="#78350f"/><ellipse cx="38" cy="38" rx="7" ry="5" fill="#fcd34d"/><circle cx="44" cy="36" r="2.6" fill="#111"/><circle cx="26" cy="30" r="2.4" fill="#111" stroke="none"/><path d="M38 42 q2 6 6 4" fill="#f472b6"/></g>`+txt(30,18,tr('HAF!','WOOF!'),12,'#ffe14d'),
  escape:()=>D(30,20,.6,AO)+`<g stroke="#14532d" stroke-width="1.2" fill="#22a052"><ellipse cx="34" cy="56" rx="22" ry="13"/><ellipse cx="56" cy="54" rx="20" ry="14"/><ellipse cx="46" cy="47" rx="16" ry="11"/></g><g stroke="#14532d" stroke-width="1.6" fill="none"><path d="M24 50q3-10 0-18M70 50q-2-12 3-20M58 46q2-9 7-14"/></g><g fill="#86efac"><ellipse cx="40" cy="52" rx="4" ry="2" transform="rotate(-20 40 52)"/><ellipse cx="60" cy="58" rx="4" ry="2" transform="rotate(25 60 58)"/></g>`
 };
 function artInner(t){return artBg()+(ART[t]?ART[t]():'')}
@@ -1150,11 +1169,11 @@ const txt=(x,y,t,sz=12,c='#ffe14d')=>`<text x="${x}" y="${y}" style="font-family
 function D(x,y,sc,col,flip){return flip?`<g transform="translate(${x+68*sc},${y}) scale(${-sc},${sc})">${duckGC(col)}</g>`:`<g transform="translate(${x},${y}) scale(${sc})">${duckGC(col)}</g>`}
 /* ---------- komiksová akční karta 63×88 ---------- */
 const KIND={aim:'aim',dthreat:'aim',right:'aim',left:'aim',fire:'shot',dshot:'shot',miss:'shot',bill:'shot',march:'move',back:'move',fwd:'move',turbo:'move',rosambo:'move',dance:'move',shield:'prot',escape:'prot',mlha:'wx',bourka:'wx',vitr:'wx',dive:'prot',helma:'prot',vejce:'prot',brok:'shot',sniper:'shot',pes:'move'};
-const KINDS={aim:{n:'Míření',i:'🎯'},shot:{n:'Střelba',i:'🔫'},move:{n:'Pohyb',i:'🌊'},prot:{n:'Ochrana',i:'🛡️'},wx:{n:'Počasí',i:'⛅'}};
+const KINDS={aim:{n:tr('Míření','Aiming'),i:'🎯'},shot:{n:tr('Střelba','Shooting'),i:'🔫'},move:{n:tr('Pohyb','Movement'),i:'🌊'},prot:{n:tr('Ochrana','Protection'),i:'🛡️'},wx:{n:tr('Počasí','Weather'),i:'⛅'}};
 function cardFace(t,cls='',attr=''){const c=CARDS[t],K=KINDS[KIND[t]],long=!c.n.includes(' ')&&c.n.length>12;
  return `<div class="cb ${cls}" data-t="${t}"${attr}><div class="rc"><div class="rtop"><span class="rkind">${K.i}</span><div class="rname"${long?' style="font-size:22px"':''}>${c.n}</div></div>`+
  `<div class="rart"><svg viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice">${artInner(t)}</svg></div>`+
- `<div class="rbody">${c.d}</div><div class="ren">${K.n} · ${c.x?EXPS[c.x].n:'Střelené kachny'}</div></div></div>`}
+ tr(`<div class="rbody">${c.d}</div><div class="ren">${K.n} · ${c.x?EXPS[c.x].n:'Střelené kachny'}</div></div></div>`,`<div class="rbody">${c.d}</div><div class="ren">${K.n} · ${c.x?EXPS[c.x].n:'Duck Shoot'}</div></div></div>`)}
 function fitHand(){const h=document.getElementById('hand');if(!h||!h.offsetParent)return;const cs=h.querySelectorAll('.cb');if(!cs.length)return;
  const H=h.clientHeight-18,CW=h.clientWidth-8,W=(CW-8*(cs.length-1))/3;
  if(innerHeight>innerWidth){ // na výšku: vějíř, karty se překryjí a mohou být větší
@@ -1168,17 +1187,17 @@ window.addEventListener('resize',fitCards);
 /* ---------- zvuky (generované přes Web Audio, žádné soubory) ---------- */
 /* Zvukové kanály: master → (efekty, příroda → voda, kachny, šplouchání, ptáci, hmyz, cvrčci) */
 const CH=[
- {k:'master',n:'Všechny zvuky',ic:'🔊',v:90},
- {k:'sfx',n:'Herní efekty',ic:'💥',v:70,p:'master'},
- {k:'music',n:'Hudba',ic:'🎵',v:45,p:'master'},
- {k:'amb',n:'Zvuky přírody',ic:'🌿',v:70,p:'master'},
- {k:'water',n:'Voda',ic:'🌊',v:70,p:'amb'},
- {k:'ducks',n:'Kachny',ic:'🦆',v:70,p:'amb'},
- {k:'splash',n:'Šplouchání',ic:'💦',v:70,p:'amb'},
- {k:'bathe',n:'Cákání (koupání)',ic:'💧',v:70,p:'amb'},
- {k:'birds',n:'Ptáci',ic:'🐦',v:70,p:'amb'},
- {k:'buzz',n:'Mouchy',ic:'🪰',v:60,p:'amb'},
- {k:'crickets',n:'Cvrčci',ic:'🦗',v:55,p:'amb'}];
+ {k:'master',n:tr('Všechny zvuky','All sounds'),ic:'🔊',v:90},
+ {k:'sfx',n:tr('Herní efekty','Game effects'),ic:'💥',v:70,p:'master'},
+ {k:'music',n:tr('Hudba','Music'),ic:'🎵',v:45,p:'master'},
+ {k:'amb',n:tr('Zvuky přírody','Nature sounds'),ic:'🌿',v:70,p:'master'},
+ {k:'water',n:tr('Voda','Water'),ic:'🌊',v:70,p:'amb'},
+ {k:'ducks',n:tr('Kachny','Ducks'),ic:'🦆',v:70,p:'amb'},
+ {k:'splash',n:tr('Šplouchání','Splashing'),ic:'💦',v:70,p:'amb'},
+ {k:'bathe',n:tr('Cákání (koupání)','Splashing (bathing)'),ic:'💧',v:70,p:'amb'},
+ {k:'birds',n:tr('Ptáci','Birds'),ic:'🐦',v:70,p:'amb'},
+ {k:'buzz',n:tr('Mouchy','Flies'),ic:'🪰',v:60,p:'amb'},
+ {k:'crickets',n:tr('Cvrčci','Crickets'),ic:'🦗',v:55,p:'amb'}];
 const SET={};CH.forEach(c=>SET[c.k]={on:true,v:c.v});
 try{const sv=JSON.parse(localStorage.getItem('kachnySound')||'{}');for(const k in sv)if(SET[k])SET[k]={on:!!sv[k].on,v:+sv[k].v}}catch(e){}
 function saveSet(){try{localStorage.setItem('kachnySound',JSON.stringify(SET))}catch(e){}}
@@ -1280,8 +1299,8 @@ function todOk(k){const t=ENV.tod;if(k==='birds')return t==='day'||Math.random()
 function ambLoop(k,fn,min,max){const id=setTimeout(()=>{AMB.timers=AMB.timers.filter(x=>x!==id);if(!AMB.nodes)return;
  if(chOn(k)&&todOk(k))try{fn()}catch(e){}ambLoop(k,fn,min,max)},rr(min,max));AMB.timers.push(id)}
 function panTo(c,x,k){if(!c.createStereoPanner)return BUS[k];const p=c.createStereoPanner();p.pan.value=x;p.connect(BUS[k]);return p}
-function ambDuck(){ // v0.18.0: občas kvákne kachna přímo na rybníce (otevře zobák)
- if(S&&!S.over&&Math.random()<.55){const ix=pondDucks();if(ix.length){duckSay(ix[Math.random()*ix.length|0],Math.random()<.25?'KVÁK KVÁK!':'KVÁK!','ducks');return}}
+function ambDuck(){ // v0.19.0: občas kvákne kachna přímo na rybníce (otevře zobák)
+ if(S&&!S.over&&Math.random()<.55){const ix=pondDucks();if(ix.length){duckSay(ix[Math.random()*ix.length|0],Math.random()<.25?tr('KVÁK KVÁK!','QUACK QUACK!'):tr('KVÁK!','QUACK!'),'ducks');return}}
  const c=AC,d=panTo(c,rr(-.8,.8),'ducks'),n=Math.random()<.4?rr(2,4)|0:1,pitch=rr(.8,1.2),vol=rr(.12,.25);
  for(let i=0;i<n;i++)quackAt(i*rr(.32,.45),pitch*rr(.95,1.05),vol,d)}
 function ambSplash(){ // šplouchnutí
@@ -1329,11 +1348,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){ambStop();
 /* ---------- panel hlasitosti ---------- */
 const PREVIEW={music:()=>musWanted(),master:()=>sfxQuack(0,1),sfx:()=>sfx('shot'),water:()=>{ambLap();setTimeout(ambBubble,300)},
  ducks:()=>quackAt(0,1,.25,BUS.ducks),splash:()=>ambSplash(),bathe:()=>ambBathe(),birds:()=>ambBird(),buzz:()=>ambBuzz(),crickets:()=>ambCricket(),amb:()=>ambBird()};
-const NGRP=[['🌊 Voda',['water','splash','bathe']],['🐾 Zvířata',['ducks','birds','buzz','crickets']]];let natOpen=false;
-const PRE={ticho:['🔇 Ticho',()=>{SET.master.on=false}],hra:['🎮 Jen hra',()=>{SET.master.on=true;SET.sfx.on=true;SET.music.on=false;SET.amb.on=false}],
+const NGRP=[[tr('🌊 Voda','🌊 Water'),['water','splash','bathe']],[tr('🐾 Zvířata','🐾 Animals'),['ducks','birds','buzz','crickets']]];let natOpen=false;
+const PRE={ticho:[tr('🔇 Ticho','🔇 Silence'),()=>{SET.master.on=false}],hra:[tr('🎮 Jen hra','🎮 Game only'),()=>{SET.master.on=true;SET.sfx.on=true;SET.music.on=false;SET.amb.on=false}],
  relax:['🌲 Relax',()=>{SET.master.on=true;SET.sfx.on=true;SET.music.on=true;SET.music.v=30;SET.amb.on=true;SET.amb.v=85}],
- def:['↺ Výchozí',()=>CH.forEach(c=>SET[c.k]={on:true,v:c.v})]};
-const SHORT={master:'Celkově',sfx:'Herní zvuky',amb:'Příroda',water:'Vlnky',bathe:'Cákání'};
+ def:[tr('↺ Výchozí','↺ Default'),()=>CH.forEach(c=>SET[c.k]={on:true,v:c.v})]};
+const SHORT={master:tr('Celkově','Overall'),sfx:tr('Herní zvuky','Game sounds'),amb:tr('Příroda','Nature'),water:tr('Vlnky','Ripples'),bathe:tr('Cákání','Splashing')};
 function spRow(c,sub){return `<div class="sp-row ${sub?'sub':''}" data-k="${c.k}">
   <label class="sw2"><input type="checkbox" data-t="${c.k}" ${SET[c.k].on?'checked':''}><span></span></label>
   <span class="sp-n">${sub?'':c.ic+' '}${SHORT[c.k]||c.n}</span>
@@ -1344,7 +1363,7 @@ function buildSoundPanel(){
  $('soundPanel').innerHTML=`<button class="btn spmute" id="spMute"></button>
   <div class="sp-opts pre">${Object.entries(PRE).map(([k,p])=>`<button class="btn sm" data-pre="${k}">${p[0]}</button>`).join('')}</div>`+
   ['master','music','sfx','amb'].map(k=>spRow(C(k))).join('')+
-  `<button class="spacc" id="spAcc">${natOpen?'▾':'▸'} Podrobnosti přírody</button><div id="spNat" class="${natOpen?'':'hide'}">`+
+  tr(`<button class="spacc" id="spAcc">${natOpen?'▾':'▸'} Podrobnosti přírody</button><div id="spNat" class="${natOpen?'':'hide'}">`,`<button class="spacc" id="spAcc">${natOpen?'▾':'▸'} Nature details</button><div id="spNat" class="${natOpen?'':'hide'}">`)+
   NGRP.map(([n,ks])=>`<div class="sp-grp">${n}</div>`+ks.map(k=>spRow(C(k),1)).join('')).join('')+'</div>'+extraPanelHTML();
  $('soundPanel').querySelectorAll('[data-t]').forEach(el=>el.onchange=()=>{const k=el.dataset.t;SET[k].on=el.checked;soundChanged(k,true)});
  $('soundPanel').querySelectorAll('[data-v]').forEach(el=>{
@@ -1352,13 +1371,13 @@ function buildSoundPanel(){
   el.onchange=()=>{const k=el.dataset.v;ac();if(chOn(k)&&PREVIEW[k]&&BUS)try{PREVIEW[k]()}catch(e){}}});
  $('soundPanel').querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{ac();PRE[b.dataset.pre][1]();soundChanged('master',false);if(chOn('sfx'))sfx('click')});
  $('spMute').onclick=()=>{SET.master.on=!SET.master.on;if(SET.master.on&&SET.master.v===0)SET.master.v=90;soundChanged('master',true)};
- $('spAcc').onclick=()=>{natOpen=!natOpen;$('spNat').classList.toggle('hide',!natOpen);$('spAcc').textContent=(natOpen?'▾':'▸')+' Podrobnosti přírody';sfx('click')};
+ $('spAcc').onclick=()=>{natOpen=!natOpen;$('spNat').classList.toggle('hide',!natOpen);$('spAcc').textContent=(natOpen?'▾':'▸')+tr(' Podrobnosti přírody',' Nature details');sfx('click')};
  buildOtherTabs();
  bindExtraPanel();
  refreshSoundPanel();
 }
 function buildOtherTabs(){
- $('tab-g').innerHTML=`<div class="sp-sec">✨ Efekty</div>
+ $('tab-g').innerHTML=tr(`<div class="sp-sec">✨ Efekty</div>
  <div class="g-row"><span>Animace karet a tahů</span><label class="sw2"><input type="checkbox" id="fxAnim" ${FX.anim?'checked':''}><span></span></label></div>
  <div class="g-row"><span>Kachny na rybníce se kolébají</span><label class="sw2"><input type="checkbox" id="fxPond" ${FX.pond?'checked':''}><span></span></label></div>
  <div class="g-row"><span>Vibrace při zásahu</span><label class="sw2"><input type="checkbox" id="fxVib" ${FX.vib!==false?'checked':''}><span></span></label></div>
@@ -1368,18 +1387,41 @@ function buildOtherTabs(){
  <div class="sp-sec">🌅 Prostředí</div>
  <div class="g-row"><span>Denní doba</span><select id="gTod">${Object.entries(TODS).map(([k,v])=>`<option value="${k}" ${FX.tod===k?'selected':''}>${v}</option>`).join('')}</select></div>
  <div class="g-row"><span>Počasí na pozadí</span><select id="gWx">${Object.entries(BGWX).map(([k,v])=>`<option value="${k}" ${FX.bgwx===k?'selected':''}>${v}</option>`).join('')}</select></div>
- <div class="g-row"><span>Paralaxa (pozadí se hýbe s telefonem)</span><label class="sw2"><input type="checkbox" id="gPar" ${FX.par!==false?'checked':''}><span></span></label></div>`;
- $('tab-h').innerHTML=`<div class="sp-sec">🐢 Rychlost soupeřů</div><div class="row" id="spdRow2"></div>
+ <div class="g-row"><span>Paralaxa (pozadí se hýbe s telefonem)</span><label class="sw2"><input type="checkbox" id="gPar" ${FX.par!==false?'checked':''}><span></span></label></div>`,`<div class="sp-sec">✨ Effects</div>
+ <div class="g-row"><span>Card and move animations</span><label class="sw2"><input type="checkbox" id="fxAnim" ${FX.anim?'checked':''}><span></span></label></div>
+ <div class="g-row"><span>Ducks bob on the pond</span><label class="sw2"><input type="checkbox" id="fxPond" ${FX.pond?'checked':''}><span></span></label></div>
+ <div class="g-row"><span>Vibrate on a hit</span><label class="sw2"><input type="checkbox" id="fxVib" ${FX.vib!==false?'checked':''}><span></span></label></div>
+ <div class="sp-sec">📱 Screen</div>
+ <div class="g-row" id="gFSrow"><span>Full screen</span><label class="sw2"><input type="checkbox" id="gFS"><span></span></label></div>
+ <div class="g-row"><span>Screen rotation</span><button class="btn sm" id="gOr" type="button"></button></div>
+ <div class="sp-sec">🌅 Surroundings</div>
+ <div class="g-row"><span>Time of day</span><select id="gTod">${Object.entries(TODS).map(([k,v])=>`<option value="${k}" ${FX.tod===k?'selected':''}>${v}</option>`).join('')}</select></div>
+ <div class="g-row"><span>Background weather</span><select id="gWx">${Object.entries(BGWX).map(([k,v])=>`<option value="${k}" ${FX.bgwx===k?'selected':''}>${v}</option>`).join('')}</select></div>
+ <div class="g-row"><span>Parallax (background moves with the phone)</span><label class="sw2"><input type="checkbox" id="gPar" ${FX.par!==false?'checked':''}><span></span></label></div>`);
+ $('tab-h').innerHTML=tr(`<div class="sp-sec">🐢 Rychlost soupeřů</div><div class="row" id="spdRow2"></div>
+<div class="sp-sec">🌐 Jazyk / Language</div>
+ <div class="g-row"><span>Čeština / English</span><select id="gLang"><option value="cs" ${LANG==='cs'?'selected':''}>Čeština</option><option value="en" ${LANG==='en'?'selected':''}>English</option></select></div>
  <div class="sp-sec">🧭 Pomocník</div>
  <div class="g-row"><span>Tlačítko 💡 Rada</span><label class="sw2"><input type="checkbox" id="gHelp" ${cfg.help!==false?'checked':''}><span></span></label></div>
  <div class="g-row"><span>Vracení tahů ↩ Zpět</span><label class="sw2"><input type="checkbox" id="gUndo" ${cfg.undo!==false?'checked':''}><span></span></label></div>
  <div class="actions center"><button class="btn" id="bTut2" type="button">🎓 Spustit výukovou hru</button></div>
  <p class="g-note">Počet soupeřů, obtížnost a barvu svých kachen nastavíš před novou hrou.</p>
- <div class="actions center"><button class="btn" id="bNewCfg" type="button">✏️ Nastavení nové hry</button></div>`;
- $('tab-o').innerHTML=`<div class="sp-sec">🦆 Střelené kachny</div>
+ <div class="actions center"><button class="btn" id="bNewCfg" type="button">✏️ Nastavení nové hry</button></div>`,`<div class="sp-sec">🐢 Opponent speed</div><div class="row" id="spdRow2"></div>
+<div class="sp-sec">🌐 Jazyk / Language</div>
+ <div class="g-row"><span>Čeština / English</span><select id="gLang"><option value="cs" ${LANG==='cs'?'selected':''}>Čeština</option><option value="en" ${LANG==='en'?'selected':''}>English</option></select></div>
+ <div class="sp-sec">🧭 Helper</div>
+ <div class="g-row"><span>💡 Hint button</span><label class="sw2"><input type="checkbox" id="gHelp" ${cfg.help!==false?'checked':''}><span></span></label></div>
+ <div class="g-row"><span>↩ Undo moves</span><label class="sw2"><input type="checkbox" id="gUndo" ${cfg.undo!==false?'checked':''}><span></span></label></div>
+ <div class="actions center"><button class="btn" id="bTut2" type="button">🎓 Start the tutorial</button></div>
+ <p class="g-note">The number of opponents, difficulty and your duck colour are set before a new game.</p>
+ <div class="actions center"><button class="btn" id="bNewCfg" type="button">✏️ New game settings</button></div>`);
+ $('tab-o').innerHTML=tr(`<div class="sp-sec">🦆 Střelené kachny</div>
  <div class="g-row"><span>Verze</span><b id="abVer"></b></div>
  <div class="actions center"><button class="btn" id="bAbUpd" type="button">📜 Novinky a aktualizace</button></div>
- <p class="g-note">Počítačová verze karetní hry Střelené kachny (Albi), původně Sitting Ducks Gallery od Keitha Meyerse. Grafika, hudba a zvuky jsou vytvořené pro tuto hru.</p>`;
+ <p class="g-note">Počítačová verze karetní hry Střelené kachny (Albi), původně Sitting Ducks Gallery od Keitha Meyerse. Grafika, hudba a zvuky jsou vytvořené pro tuto hru.</p>`,`<div class="sp-sec">🦆 Duck Shoot</div>
+ <div class="g-row"><span>Version</span><b id="abVer"></b></div>
+ <div class="actions center"><button class="btn" id="bAbUpd" type="button">📜 News and updates</button></div>
+ <p class="g-note">A computer version of the card game Střelené kachny (Albi), originally Sitting Ducks Gallery by Keith Meyers. Graphics, music and sounds were made for this game.</p>`);
  $('gTod').onchange=e=>{FX.tod=e.target.value;saveFX();envApply()};
  $('gWx').onchange=e=>{FX.bgwx=e.target.value;saveFX();envPick();envApply()};
  $('gPar').onchange=e=>{FX.par=e.target.checked;saveFX();parReset()};
@@ -1388,13 +1430,14 @@ function buildOtherTabs(){
  $('gOr').onclick=()=>{sfx('click');try{$('bOrient').onclick()}catch(e){}refreshTabs()};
  $('bNewCfg').onclick=()=>{setClose();sfx('click');renderSetup();$('cfgov').classList.remove('hide')};
  $('bAbUpd').onclick=()=>{setClose();$('bUpd').onclick()};
+ $('gLang').onchange=e=>setLang(e.target.value);
  $('gHelp').onchange=e=>{cfg.help=e.target.checked;saveCfg();if(S)render()};
  $('gUndo').onchange=e=>{cfg.undo=e.target.checked;if(!cfg.undo)UNDO=null;saveCfg();if(S)render()};
  $('bTut2').onclick=()=>{setClose();startTutorial()};
 }
 function refreshTabs(){
  try{const ok=fsOk&&!INSTALLED;$('gFSrow').style.display=ok?'':'none';$('gFS').checked=!!fsEl()}catch(e){}
- try{const o=ORL[orient];$('gOr').textContent=o[0]+' '+(orient==='auto'?'Automaticky':o[1])}catch(e){}
+ try{const o=ORL[orient];$('gOr').textContent=o[0]+' '+(orient==='auto'?tr('Automaticky','Automatic'):o[1])}catch(e){}
  try{$('spdRow2').innerHTML=SPEEDS.map(([f,n])=>`<button class="opt ${Math.abs(spd()-f)<.01?'on':''}" data-sp2="${f}">${n}</button>`).join('');
   $('spdRow2').querySelectorAll('[data-sp2]').forEach(b=>b.onclick=()=>{sfx('click');cfg.speed=+b.dataset.sp2;saveCfg();refreshTabs()})}catch(e){}
  try{$('abVer').textContent=VERSION}catch(e){}}
@@ -1415,7 +1458,7 @@ function soundChanged(k,toggled){
  if(chOn('music'))musWanted();else musStop();
  if(toggled&&SET[k].on&&chOn(k)&&PREVIEW[k])setTimeout(()=>{try{PREVIEW[k]()}catch(e){}},80)}
 function updateSoundBtn(){const b=$('bSound');if(b)b.classList.toggle('muted',!chOn('master'));
- const m=$('spMute');if(m){const on=chOn('master');m.textContent=on?'🔊 Ztlumit všechno':'🔇 Zvuk je vypnutý – zapnout';m.classList.toggle('off',!on)}
+ const m=$('spMute');if(m){const on=chOn('master');m.textContent=on?tr('🔊 Ztlumit všechno','🔊 Mute everything'):tr('🔇 Zvuk je vypnutý – zapnout','🔇 Sound is off – turn it on');m.classList.toggle('off',!on)}
  if(typeof sndIc==='function')try{sndIc()}catch(e){}}
 
 
@@ -1436,7 +1479,7 @@ function quitGame(){musStop();MUS.want=null;if(S&&!S.over)saveGame();stopGame();
  $('start').classList.add('hide');$('quit').classList.remove('hide');try{window.close()}catch(e){}}
 function renderMenu(){const o=loadSaved();let h='';
  if(o){const g=o.S,alive=g.players.map((_,q)=>aliveCountOf(g,q));
-  h=`<button class="btn big pri" id="bResume">▶ Pokračovat v rozehrané hře</button><div class="svinfo">${g.players[0].name} (${alive[0]} 🦆) vs. ${g.players.length-1} ${g.players.length-1<5?'soupeři':'soupeřů'} · uloženo ${new Date(o.t).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})} · <span class="dl" id="bDelSave">smazat</span></div>`}
+  h=tr(`<button class="btn big pri" id="bResume">▶ Pokračovat v rozehrané hře</button><div class="svinfo">${g.players[0].name} (${alive[0]} 🦆) vs. ${g.players.length-1} ${g.players.length-1<5?'soupeři':'soupeřů'} · uloženo ${new Date(o.t).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})} · <span class="dl" id="bDelSave">smazat</span></div>`,`<button class="btn big pri" id="bResume">▶ Continue the saved game</button><div class="svinfo">${g.players[0].name} (${alive[0]} 🦆) vs. ${g.players.length-1} ${g.players.length-1>1?'opponents':'opponent'} · saved ${new Date(o.t).toLocaleString('en-GB',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})} · <span class="dl" id="bDelSave">delete</span></div>`)}
  $('contWrap').innerHTML=h;
  if(o){$('bResume').onclick=resumeGame;$('bDelSave').onclick=()=>{lsDel(SKEY);renderMenu()}}
  $('bStart').classList.toggle('pri',!o);$('bStart').classList.toggle('ok',!!o);
@@ -1447,8 +1490,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()}
 
 /* ===================== animace a hudba ===================== */
 const FXKEY='kachny_fx_v1';const FX={anim:true,pond:false,track:'mix',tod:'auto',bgwx:'random',par:true};
-const TODS={auto:'Podle hodin',day:'Den',dusk:'Soumrak',night:'Noc'};
-const BGWX={random:'Náhodné',clear:'Jasno',rain:'Déšť',wind:'Vítr',fog:'Mlha'};
+const TODS={auto:tr('Podle hodin','By the clock'),day:tr('Den','Day'),dusk:tr('Soumrak','Dusk'),night:tr('Noc','Night')};
+const BGWX={random:tr('Náhodné','Random'),clear:tr('Jasno','Clear'),rain:tr('Déšť','Rain'),wind:tr('Vítr','Wind'),fog:tr('Mlha','Fog')};
 const ENV={tod:'day',wx:'clear'};
 try{Object.assign(FX,JSON.parse(lsGet(FXKEY)||'{}'))}catch(e){}
 function saveFX(){lsSet(FXKEY,JSON.stringify(FX))}
@@ -1524,7 +1567,7 @@ function wxAnim(fx,cols,pa){const bd=$('board');if(!bd)return;const br=bd.getBou
   e.animate([{transform:'scale(.2) rotate(-20deg)',opacity:0},{transform:'scale(1.2) rotate(8deg)',opacity:1,offset:.3},{transform:'scale(1) rotate(-6deg)',offset:.5},{transform:'scale(1) rotate(4deg)',offset:.7},{transform:'translateY(-20px) scale(.8)',opacity:0}],{duration:1600,fill:'forwards'}).finished.then(()=>e.remove())}
  if(fx.wx==='dog'){const dg=overlay({left:br.left-60,top:br.top+br.height*.55,width:56,height:44},`<svg viewBox="0 0 56 44"><g stroke="#111" stroke-width="2" stroke-linejoin="round"><path d="M6 38 Q4 20 20 18 L38 18 Q46 18 46 30 L46 38" fill="#b45309"/><ellipse cx="42" cy="14" rx="11" ry="9" fill="#d97706"/><path d="M33 8 Q27 9 29 22 Q35 20 36 12Z" fill="#78350f"/><ellipse cx="52" cy="17" rx="4.5" ry="3.5" fill="#fcd34d"/><circle cx="55" cy="16" r="1.8" fill="#111"/><circle cx="43" cy="11" r="1.8" fill="#111" stroke="none"/><path d="M6 24 q-6-6 -2-12" fill="none"/></g></svg>`,'nofill');
   dg.animate([{transform:'none'},{transform:`translateX(${br.width*.5}px) translateY(-6px)`,offset:.5},{transform:`translateX(${br.width+80}px)`}],{duration:1500,easing:'linear',fill:'forwards'}).finished.then(()=>dg.remove());
-  setTimeout(()=>{const c=cols[2]||cols[0];if(c)popText(c,'HAF! HAF!')},500)}}
+  setTimeout(()=>{const c=cols[2]||cols[0];if(c)popText(c,tr('HAF! HAF!','WOOF! WOOF!'))},500)}}
 function pondAnimate(before){
  S.row.forEach(x=>{if(x.sid>SID)SID=x.sid});
  const aimNow=S.aim.slice(),hadPrev=lastPos;lastPos=true;const pa=prevAim;prevAim=aimNow;
@@ -1549,7 +1592,7 @@ function pondAnimate(before){
   else g.animate([{transform:'none',opacity:1},{transform:'translateX(-110%)',opacity:0}],{duration:450,easing:'ease-in',fill:'forwards'}).finished.then(()=>g.remove())});
  (fx.helm||[]).forEach(i=>{if(cols[i])helmetFly(cols[i])});
  if(fx.wx)try{wxAnim(fx,cols,pa)}catch(e){}
- (fx.cov||[]).forEach(i=>{if(cols[i]){splashAt(cols[i],250);popText(cols[i],'VEDLE!')}});
+ (fx.cov||[]).forEach(i=>{if(cols[i]){splashAt(cols[i],250);popText(cols[i],tr('VEDLE!','MISS!'))}});
  cols.forEach((el,i)=>{if(aimNow[i]&&!(pa&&pa[i])){const x=el.querySelector('.aimcell .xh');if(x)x.animate([{transform:'scale(2.4) rotate(-90deg)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.3,1.4,.5,1)'})}})}
 
 /* --- líznutí karet do ruky --- */
@@ -1577,7 +1620,7 @@ function flyGo(){const f=FLY;FLY=null;if(!f)return;const t=document.querySelecto
 /* --- tah soupeře: karta uprostřed obrazovky --- */
 function oppShow(p,t){oppHide();if(SHOOT.includes(t))setTimeout(()=>sfx('pump'),250);const w=document.createElement('div');w.className='oppbig';w.innerHTML=cardFace(t);document.body.appendChild(w);fitCards();artAnimate(w);
  const tag=document.createElement('div');tag.className='dstate opptag';const qk=SHOOT.includes(t)?'shot':['aim','dthreat','right','left'].includes(t)?'aim':'other',qq=Math.random()<.6?quip(p,qk):'';
- tag.innerHTML=`<span class="tptr">${portrait(p)}</span><span>${pn(p)} hraje${qq?`<em>„${qq}“</em>`:''}</span>`;document.body.appendChild(tag);
+ tag.innerHTML=tr(`<span class="tptr">${portrait(p)}</span><span>${pn(p)} hraje${qq?`<em>„${qq}“</em>`:''}</span>`,`<span class="tptr">${portrait(p)}</span><span>${pn(p)} plays${qq?`<em>„${qq}“</em>`:''}</span>`);document.body.appendChild(tag);
  const r=w.getBoundingClientRect();tag.style.top=Math.max(4,r.top-tag.offsetHeight-8)+'px';sfx('swish');
  w.animate([{transform:'translate(-50%,-50%) scale(.2) rotate(-25deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.08) rotate(3deg)',opacity:1,offset:.7},{transform:'translate(-50%,-50%)'}],{duration:420,easing:'ease-out'})}
 function oppHide(){document.querySelectorAll('.oppbig,.opptag').forEach(x=>x.remove())}
@@ -1599,10 +1642,10 @@ const TRACKS={
  banjo:{n:'Banjo',bpm:132,prog:['G','G','C','G','G','D','G','G'],
   play(t,s,ch,dt){const roll=[0,1,2,3,1,2,3,2],k=s%8,tones=[ch[0]+12,ch[1]+12,ch[2]+12,ch[0]+24];mnote(t,tones[roll[k]],dt*1.6,.12,'sawtooth',2600,.002);
    if(k%4===0)mnote(t,ch[0]-12,dt*2,.3,'triangle');if(k%4===2)mnote(t,ch[2]-24,dt*2,.22,'triangle');if(k%2===1)mnoise(t,.02,.025,9000)}},
- sneak:{n:'Honička',bpm:112,prog:['Dm','Dm','Gm','A7','Dm','Bb','A7','Dm'],walk:[50,53,56,57,57,56,53,50],
+ sneak:{n:tr('Honička','Chase'),bpm:112,prog:['Dm','Dm','Gm','A7','Dm','Bb','A7','Dm'],walk:[50,53,56,57,57,56,53,50],
   play(t,s,ch,dt){const k=s%8;if(k%2===0)mnote(t,this.walk[(s/2|0)%8]-12+(ch[0]-50),dt*.45,.3,'triangle');
    if(k===3||k===7)mnote(t,ch[1]+12,dt*.25,.12,'square',2200);if(k===5)mnote(t,ch[2]+12,dt*.25,.1,'square',2200);if(k===1||k===5)mnoise(t,.02,.03,7000)}},
- calm:{n:'Rybník',bpm:76,prog:['C','Am','F','G','C','Am','Dm','G'],
+ calm:{n:tr('Rybník','Pond'),bpm:76,prog:['C','Am','F','G','C','Am','Dm','G'],
   play(t,s,ch,dt){const k=s%8;if(k===0){ch.forEach(n=>mnote(t,n,dt*7.5,.05,'sine',0,.4));mnote(t,ch[0]-12,dt*6,.14,'triangle',0,.05)}
    const arp=[0,1,2,1,0,2,1,2];mnote(t,ch[arp[k]]+12,dt*2.5,.07,'triangle',1800,.01)}}};
 const MIX=['polka','banjo','sneak'];
@@ -1620,9 +1663,10 @@ function musWanted(){if(MUS.want)musPlay(MUS.want)}
 document.addEventListener('pointerdown',function first(){document.removeEventListener('pointerdown',first,true);setTimeout(()=>{ac();musWanted()},30)},true);
 
 /* --- panel: skladba a efekty --- */
-function extraPanelHTML(){const opts=[['mix','🔀 Střídat'],['polka','🎪 Polka'],['banjo','🪕 Banjo'],['sneak','🕵️ Honička'],['calm','🌿 Rybník']];
- return `<div class="sp-sec">🎵 Skladba ve hře</div><div class="sp-opts">${opts.map(([k,n])=>`<button class="btn sm ${FX.track===k?'on':''}" data-trk="${k}">${n}</button>`).join('')}</div>
- `}
+function extraPanelHTML(){const opts=[['mix',tr('🔀 Střídat','🔀 Mix')],['polka','🎪 Polka'],['banjo','🪕 Banjo'],['sneak',tr('🕵️ Honička','🕵️ Chase')],['calm',tr('🌿 Rybník','🌿 Pond')]];
+ return tr(`<div class="sp-sec">🎵 Skladba ve hře</div><div class="sp-opts">${opts.map(([k,n])=>`<button class="btn sm ${FX.track===k?'on':''}" data-trk="${k}">${n}</button>`).join('')}</div>
+ `,`<div class="sp-sec">🎵 In-game music</div><div class="sp-opts">${opts.map(([k,n])=>`<button class="btn sm ${FX.track===k?'on':''}" data-trk="${k}">${n}</button>`).join('')}</div>
+ `)}
 function bindExtraPanel(){const sp=$('soundPanel');
  sp.querySelectorAll('[data-trk]').forEach(b=>b.onclick=()=>{FX.track=b.dataset.trk;saveFX();sp.querySelectorAll('[data-trk]').forEach(x=>x.classList.toggle('on',x===b));ac();musPlay(S&&!S.over?gameTrack():(FX.track==='mix'?'polka':FX.track))});
  $('fxAnim').onchange=e=>{FX.anim=e.target.checked;saveFX();applyFX();if(!FX.anim)oppHide()};
@@ -1630,7 +1674,7 @@ function bindExtraPanel(){const sp=$('soundPanel');
 
 /* ---------- herní logika ---------- */
 function newGame(){UNDO=null;if((FX.bgwx||'random')==='random'){envPick();envApply()}setTimeout(()=>{if(S&&!S.st){S.st={hits:0,maxKill:0,hints:0,undos:0,turns:0,cards:{}};S.elim=[];S.diff=cfg.diff||'normal'}},0);HINT=null;prevAimSids=null;drawFrom=0;lastPos=null;prevAim=null;clearTimeout(oppTimer);oppHide();setTimeout(()=>musPlay(gameTrack(true)),50);
- const n=cfg.opp+1,players=[{name:cfg.name.trim()||'Ty',c:cfg.color,human:true}];
+ const n=cfg.opp+1,players=[{name:cfg.name.trim()||tr('Ty','You'),c:cfg.color,human:true}];
  const others=COLS.map((_,i)=>i).filter(i=>i!==cfg.color);
  for(let i=0;i<cfg.opp;i++)players.push({name:BOTS[i],c:others[i],human:false,pers:BOT_PERS[i]});
  const deck=[];players.forEach((_,p)=>{for(let k=0;k<5;k++)deck.push({t:'d',c:p})});
@@ -1640,7 +1684,7 @@ function newGame(){UNDO=null;if((FX.bgwx||'random')==='random'){envPick();envApp
  for(let i=0;i<6;i++)S.row.push({k:S.deck.shift(),h:null,cv:null});
  S.hands.forEach(h=>{for(let i=0;i<3;i++)h.push(S.adeck.pop())});
  const first=S.row.find(s=>s.k.t==='d');S.turn=first?first.k.c:0;
- S.log.unshift(S.players[S.turn].human?'Hra začíná – začínáš ty.':`Hra začíná – začíná ${pn(S.turn)}.`);
+ S.log.unshift(S.players[S.turn].human?tr('Hra začíná – začínáš ty.','The game begins – you start.'):tr(`Hra začíná – začíná ${pn(S.turn)}.`,`The game begins – ${pn(S.turn)} starts.`));
  clearTimeout(botTimer);resetUI();lastDetail='';$('start').classList.add('hide');$('over').classList.add('hide');$('quit').classList.add('hide');beginTurn();
 }
 function aliveCount(st,q){let a=0;st.row.forEach(s=>{if(s.k.t==='d'&&s.k.c===q)a++;if(s.h===q)a++});st.deck.forEach(k=>{if(k.t==='d'&&k.c===q)a++});return a}
@@ -1681,21 +1725,21 @@ function apply(st,p,t,sel,perm){
  const draw=()=>({k:st.deck.length?st.deck.shift():{t:'w'},h:null,cv:null});
  const toDeck=s=>{st.deck.push(s.k);if(s.h!=null)st.deck.push({t:'d',c:s.h})};
  const kill=(i,pierce)=>{const s=st.row[i];
-  if(s.ar&&!pierce){s.ar=false;st.fx.kill.push(i);(st.fx.helm=st.fx.helm||[]).push(i);st.msgs.push(`🪖 Helma zachránila kachnu (${pn(s.k.c)}) – spadla jen helma.`);return}
-  st.dead[s.k.c]++;(st.fx.kc=st.fx.kc||[]).push(s.k.c);st.fx.kill.push(i);(st.fx.kid=st.fx.kid||[]).push(s.sid);st.msgs.push(`💥 ${cn(s.k.c)} kachna (${pn(s.k.c)}) je střelená!`);
-  if(s.h!=null){st.row[i]={k:{t:'d',c:s.h},h:null,cv:null};st.msgs.push(`Pod ní se odkryla ${cn(s.h).toLowerCase()} kachna.`)}
+  if(s.ar&&!pierce){s.ar=false;st.fx.kill.push(i);(st.fx.helm=st.fx.helm||[]).push(i);st.msgs.push(tr(`🪖 Helma zachránila kachnu (${pn(s.k.c)}) – spadla jen helma.`,`🪖 The helmet saved the duck (${pn(s.k.c)}) – only the helmet fell off.`));return}
+  st.dead[s.k.c]++;(st.fx.kc=st.fx.kc||[]).push(s.k.c);st.fx.kill.push(i);(st.fx.kid=st.fx.kid||[]).push(s.sid);st.msgs.push(tr(`💥 ${cn(s.k.c)} kachna (${pn(s.k.c)}) je střelená!`,`💥 ${cn(s.k.c)} duck (${pn(s.k.c)}) is shot!`));
+  if(s.h!=null){st.row[i]={k:{t:'d',c:s.h},h:null,cv:null};st.msgs.push(tr(`Pod ní se odkryla ${cn(s.h).toLowerCase()} kachna.`,`Underneath, a ${cn(s.h).toLowerCase()} duck appeared.`))}
   else{st.row.splice(i,1);st.row.push(draw())}};
  const [a,b]=sel||[];
  switch(t){
   case'aim':A[a]=true;break;
-  case'fire':if(st.row[a].cv!=null){st.row[a].cv=null;st.fx.kill.push(a);(st.fx.cov=st.fx.cov||[]).push(a);st.msgs.push('Rána do úkrytu – kachna přežila.')}else kill(a);A[a]=false;break;
+  case'fire':if(st.row[a].cv!=null){st.row[a].cv=null;st.fx.kill.push(a);(st.fx.cov=st.fx.cov||[]).push(a);st.msgs.push(tr('Rána do úkrytu – kachna přežila.','Shot into cover – the duck survived.'))}else kill(a);A[a]=false;break;
   case'dthreat':sel.forEach(i=>A[i]=true);break;
   case'dshot':{const lo=Math.min(a,b),hi=Math.max(a,b);kill(hi);kill(lo);A[lo]=A[hi]=false;break}
   case'miss':kill(b);A[a]=false;break;
   case'right':A[a]=false;A[a+1]=true;break;
   case'left':A[a]=false;A[a-1]=true;break;
   case'bill':kill(a);A[a]=false;break;
-  case'march':{const s=st.row.shift();toDeck(s);st.row.push(draw());if(s.k.t==='d')st.msgs.push(`${cn(s.k.c)} kachna odplavala zpět do balíčku.`);break}
+  case'march':{const s=st.row.shift();toDeck(s);st.row.push(draw());if(s.k.t==='d')st.msgs.push(tr(`${cn(s.k.c)} kachna odplavala zpět do balíčku.`,`${cn(s.k.c)} duck swam back into the deck.`));break}
   case'back':[st.row[a],st.row[a+1]]=[st.row[a+1],st.row[a]];break;
   case'fwd':[st.row[a],st.row[a-1]]=[st.row[a-1],st.row[a]];break;
   case'turbo':{const s=st.row.splice(a,1)[0];st.row.unshift(s);break}
@@ -1703,15 +1747,15 @@ function apply(st,p,t,sel,perm){
   case'dance':st.row.forEach(toDeck);shuffle(st.deck);st.row=[];for(let i=0;i<6;i++)st.row.push(draw());break;
   case'shield':st.fx.into={from:st.row[a].sid,to:st.row[b].sid};st.row[b].h=p;st.row.splice(a,1);st.row.push(draw());break;
   case'escape':st.row[a].cv=p;break;
-  case'brok':{const s=st.row[a];if(s.cv!=null)st.msgs.push('Broky prolétly úkrytem!');s.cv=null;kill(a,true);A[a]=false;break}
+  case'brok':{const s=st.row[a];if(s.cv!=null)st.msgs.push(tr('Broky prolétly úkrytem!','The pellets flew through the cover!'));s.cv=null;kill(a,true);A[a]=false;break}
   case'sniper':kill(b);A[a]=false;break;
-  case'mlha':st.fx.wx='fog';st.wx={t:'fog',p};st.msgs.push('Nad poli 4–6 se válí mlha.');break;
-  case'bourka':st.fx.wx='storm';st.fx.drop=A.map((x,i)=>x?i:-1).filter(i=>i>=0);for(let i=0;i<6;i++)A[i]=false;st.msgs.push('Všechny zaměřovače spadly do vody.');break;
-  case'vitr':{st.fx.wx='wind';st.fx.drop=A[0]?[0]:[];const f=A[0];for(let i=0;i<5;i++)A[i]=A[i+1];A[5]=false;if(f)st.msgs.push('Zaměřovač z prvního pole uletěl.');break}
-  case'dive':st.fx.wx='dive';st.fx.drop=[a];st.fx.at=a;A[a]=false;st.msgs.push('Kachna se potopila, zaměřovač spadl do vody.');break;
+  case'mlha':st.fx.wx='fog';st.wx={t:'fog',p};st.msgs.push(tr('Nad poli 4–6 se válí mlha.','Fog rolls over fields 4–6.'));break;
+  case'bourka':st.fx.wx='storm';st.fx.drop=A.map((x,i)=>x?i:-1).filter(i=>i>=0);for(let i=0;i<6;i++)A[i]=false;st.msgs.push(tr('Všechny zaměřovače spadly do vody.','All aimers fell into the water.'));break;
+  case'vitr':{st.fx.wx='wind';st.fx.drop=A[0]?[0]:[];const f=A[0];for(let i=0;i<5;i++)A[i]=A[i+1];A[5]=false;if(f)st.msgs.push(tr('Zaměřovač z prvního pole uletěl.','The aimer on the first field blew away.'));break}
+  case'dive':st.fx.wx='dive';st.fx.drop=[a];st.fx.at=a;A[a]=false;st.msgs.push(tr('Kachna se potopila, zaměřovač spadl do vody.','The duck dived, the aimer fell into the water.'));break;
   case'helma':st.row[a].ar=true;break;
-  case'vejce':st.fx.wx='egg';st.dead[p]--;st.deck.splice(Math.random()*(st.deck.length+1)|0,0,{t:'d',c:p});st.msgs.push('🐣 Vylíhla se nová kachna a přidala se do balíčku.');break;
-  case'pes':{st.fx.wx='dog';for(let i=st.row.length-1;i>=0;i--){const s=st.row[i];s.cv=null;if(s.h!=null){st.row.splice(i+1,0,{k:{t:'d',c:s.h},h:null,cv:null});st.msgs.push(`🐕 Pes vyhnal ${cn(s.h).toLowerCase()} kachnu.`);s.h=null}}
+  case'vejce':st.fx.wx='egg';st.dead[p]--;st.deck.splice(Math.random()*(st.deck.length+1)|0,0,{t:'d',c:p});st.msgs.push(tr('🐣 Vylíhla se nová kachna a přidala se do balíčku.','🐣 A new duck hatched and joined the deck.'));break;
+  case'pes':{st.fx.wx='dog';for(let i=st.row.length-1;i>=0;i--){const s=st.row[i];s.cv=null;if(s.h!=null){st.row.splice(i+1,0,{k:{t:'d',c:s.h},h:null,cv:null});st.msgs.push(tr(`🐕 Pes vyhnal ${cn(s.h).toLowerCase()} kachnu.`,`🐕 The dog chased out the ${cn(s.h).toLowerCase()} duck.`));s.h=null}}
    while(st.row.length>6){const s=st.row.pop();st.deck.unshift(s.k)}break}
  }
 }
@@ -1746,7 +1790,7 @@ function botPlay(){
 function beginTurn(){
  if(S.over)return;const p=S.turn;
  S.row.forEach(s=>{if(s.cv===p)s.cv=null});
- if(S.wx&&S.wx.p===p){fogLift();S.wx=null;S.log.unshift('🌤️ Mlha se zvedla.')}
+ if(S.wx&&S.wx.p===p){fogLift();S.wx=null;S.log.unshift(tr('🌤️ Mlha se zvedla.','🌤️ The fog lifted.'))}
  render();
  if(S.players[p].human&&S.players.length>1&&!(S.tut&&TUT))setTimeout(turnBanner,FX.anim?350:0);
  if(!S.players[p].human)botTimer=setTimeout(botPlay,(FX.anim?700:1150)*spd());
@@ -1755,22 +1799,22 @@ let UNDO=null,HINT=null;
 function snapUndo(p){if(p===0&&S.players[0].human&&cfg.undo!==false)UNDO=JSON.stringify({...S,fx:null})}
 function doUndo(){if(!UNDO)return;clearTimeout(botTimer);clearTimeout(oppTimer);botGo=null;oppHide();clearTimeout(fxTimer);
  const hs=S.st?S.st.hints:0,us=S.st?S.st.undos:0;S=JSON.parse(UNDO);UNDO=null;if(S.st){S.st.hints=hs;S.st.undos=us+1}HINT=null;S.fx=null;resetUI();lastPos=null;prevAim=null;drawFrom=null;S.turn=0;
- S.log.unshift('↩ Tah vrácen.');sfx('swish');render();saveGame()}
+ S.log.unshift(tr('↩ Tah vrácen.','↩ Move undone.'));sfx('swish');render();saveGame()}
 function hintWhy(b){const t=b.t,st=clone();apply(st,0,t,b.sel,b.perm);const sel=(b.sel||[]).map(i=>i+1);
  const enemy=S.players.reduce((a,_,q)=>q?a+(st.dead[q]-S.dead[q]):a,0);
- if(enemy>0)return `trefíš soupeřovu kachnu${sel.length?' (pole '+sel[sel.length-1]+')':''}`;
- if(['aim','dthreat'].includes(t))return `zaměř pole ${sel.join(' a ')}`;
- if(['right','left'].includes(t))return `posuň zaměřovač z pole ${sel[0]}`;
- if(['shield','escape','dive','helma','mlha'].includes(t))return 'ochráníš svou kachnu';
- if(t==='vejce')return 'vrátí se ti střelená kachna';
- if(['back','fwd','turbo','march','dance','rosambo'].includes(t))return 'dostaneš svou kachnu z nebezpečí';
- if(['bourka','vitr','pes'].includes(t))return 'zamícháš soupeřům plány';
- return sel.length?`vyber pole ${sel.join(' a ')}`:'';}
+ if(enemy>0)return tr(`trefíš soupeřovu kachnu${sel.length?' (pole '+sel[sel.length-1]+')':''}`,`you hit an opponent’s duck${sel.length?' (field '+sel[sel.length-1]+')':''}`);
+ if(['aim','dthreat'].includes(t))return tr(`zaměř pole ${sel.join(' a ')}`,`aim at field ${sel.join(' and ')}`);
+ if(['right','left'].includes(t))return tr(`posuň zaměřovač z pole ${sel[0]}`,`move the aimer from field ${sel[0]}`);
+ if(['shield','escape','dive','helma','mlha'].includes(t))return tr('ochráníš svou kachnu','you protect your duck');
+ if(t==='vejce')return tr('vrátí se ti střelená kachna','one of your shot ducks comes back');
+ if(['back','fwd','turbo','march','dance','rosambo'].includes(t))return tr('dostaneš svou kachnu z nebezpečí','you get your duck out of danger');
+ if(['bourka','vitr','pes'].includes(t))return tr('zamícháš soupeřům plány','you mess up your opponents’ plans');
+ return sel.length?tr(`vyber pole ${sel.join(' a ')}`,`pick field ${sel.join(' and ')}`):'';}
 function giveHint(){if(!S||!myTurn()||S.over)return;sfx('click');if(S.st)S.st.hints++;
  const b=aiChoose(0,'hard',null);
- if(!b){const hi=0;HINT={hi,t:S.hands[0][hi],sel:[]};flashStatus('💡 Nic nejde zahrát – ťukni na kartu a odhoď ji.');return}
+ if(!b){const hi=0;HINT={hi,t:S.hands[0][hi],sel:[]};flashStatus(tr('💡 Nic nejde zahrát – ťukni na kartu a odhoď ji.','💡 Nothing can be played – tap a card and discard it.'));return}
  HINT={hi:b.hi,t:b.t,sel:b.sel||[],perm:b.perm};
- const w=hintWhy(b);flashMsg=null;flashStatus(`💡 Zkus ${CARDS[b.t].n}${w?' – '+w:''}.`)}
+ const w=hintWhy(b);flashMsg=null;flashStatus(tr(`💡 Zkus ${CARDS[b.t].n}${w?' – '+w:''}.`,`💡 Try ${CARDS[b.t].n}${w?' – '+w:''}.`))}
 function play(p,hi,sel,perm){
  snapUndo(p);if(p===0)HINT=null;
  flyPrep(p,hi);
@@ -1780,7 +1824,7 @@ function play(p,hi,sel,perm){
  {const vic=S.players.map((_,q)=>q).filter(q=>S.dead[q]>d0[q]);if(vic.some(q=>q!==p)&&p!==0)chipSay(p,quip(p,'hit'),700);
   vic.filter(q=>q!==0&&q!==p).slice(0,1).forEach(q=>chipSay(q,quip(q,'ouch'),p!==0?1500:800))}
  if(p===0&&S.st){const k=S.dead.reduce((a,v,q)=>q?a+v-d0[q]:a,0);S.st.hits+=k;S.st.maxKill=Math.max(S.st.maxKill,k);S.st.turns++;S.st.cards[t]=(S.st.cards[t]||0)+1}
- cardSound(t,S.msgs.filter(m=>m.startsWith('💥')).length,S.msgs.some(m=>m.startsWith('Rána do úkrytu')||m.startsWith('🪖')));
+ cardSound(t,S.msgs.filter(m=>m.startsWith('💥')).length,S.msgs.some(m=>m.startsWith(tr('Rána do úkrytu','Shot into cover'))||m.startsWith('🪖')));
  S.log.unshift(`${pn(p)}: ${CARDS[t].i} ${CARDS[t].n}${S.msgs.length?' – '+S.msgs.join(' '):''}`);
  finishTurn(p);
  flyGo();
@@ -1788,7 +1832,7 @@ function play(p,hi,sel,perm){
 function discardCard(p,hi){
  snapUndo(p);if(p===0)HINT=null;
  const t=S.hands[p].splice(hi,1)[0];S.discard.push(t);S.fx=null;sfx('swish');
- S.log.unshift(`${pn(p)} nemá co zahrát a odhazuje ${CARDS[t].n}.`);finishTurn(p);
+ S.log.unshift(tr(`${pn(p)} nemá co zahrát a odhazuje ${CARDS[t].n}.`,`${pn(p)} has nothing to play and discards ${CARDS[t].n}.`));finishTurn(p);
 }
 function drawAction(){if(!S.adeck.length){S.adeck=shuffle(S.discard);S.discard=[]}return S.adeck.pop()}
 function finishTurn(p){
@@ -1802,8 +1846,8 @@ function finishTurn(p){
 }
 function showOver(w){musStop();MUS.want=null;try{overStats(recordGame(w))}catch(e){$('overStats').innerHTML=''}
  const me=w===0;setTimeout(()=>sfx(me?'win':'lose'),700);$('overIcon').textContent=w==null?'🪦':me?'🏆':'🦆';
- $('overTitle').textContent=w==null?'Nepřežila žádná kachna!':me?'Vyhrál(a) jsi!':`Vítězí ${pn(w)}`;
- $('overText').textContent=w==null?'Rybník je prázdný.':`Na rybníce zbyla jen ${cn(w).toLowerCase()} kachna${me?' – tvoje!':'.'}`;
+ $('overTitle').textContent=w==null?tr('Nepřežila žádná kachna!','No duck survived!'):me?tr('Vyhrál(a) jsi!','You won!'):tr(`Vítězí ${pn(w)}`,`${pn(w)} wins`);
+ $('overText').textContent=w==null?tr('Rybník je prázdný.','The pond is empty.'):tr(`Na rybníce zbyla jen ${cn(w).toLowerCase()} kachna${me?' – tvoje!':'.'}`,`Only the ${cn(w).toLowerCase()} duck is left on the pond${me?' – yours!':'.'}`);
  $('overPod').innerHTML=podiumHTML(w);
  setTimeout(()=>{$('over').classList.remove('hide');if(me)confetti()},900);
 }
@@ -1821,7 +1865,7 @@ function tapHand(i){if(!S)return;sfx('click');ui.detail=i;render()}
 function choosePlay(i){
  if(!myTurn())return render();
  const t=S.hands[0][i];
- if(!moves(S,0,t).length){render();sfx('error');flashStatus('Tuhle kartu teď nejde smysluplně zahrát.');return}
+ if(!moves(S,0,t).length){render();sfx('error');flashStatus(tr('Tuhle kartu teď nejde smysluplně zahrát.','This card can’t be played sensibly right now.'));return}
  resetUI();
  if(INSTANT.includes(t)){play(0,i,[],null);return}
  ui.card=i;sfx('click');if(SHOOT.includes(t))setTimeout(()=>sfx('pump'),120);
@@ -1838,15 +1882,15 @@ function detailAct(a){
 }
 function detailHTML(){
  if(ui.detail==='last'){if(!S||!S.discard.length)return'';const t=S.discard[S.discard.length-1];
-  return `<div class="sheet-bg"><div class="sheet">${cardFace(t,'big')}<div class="dside"><div class="dstate">Naposledy zahraná karta</div><div class="dctrl"><button class="btn" data-d="close">Zavřít</button></div></div></div></div>`}
+  return tr(`<div class="sheet-bg"><div class="sheet">${cardFace(t,'big')}<div class="dside"><div class="dstate">Naposledy zahraná karta</div><div class="dctrl"><button class="btn" data-d="close">Zavřít</button></div></div></div></div>`,`<div class="sheet-bg"><div class="sheet">${cardFace(t,'big')}<div class="dside"><div class="dstate">Last played card</div><div class="dctrl"><button class="btn" data-d="close">Close</button></div></div></div></div>`)}
  const i=ui.detail;if(i==null||!S||S.hands[0][i]==null)return'';
  const t=S.hands[0][i],my=myTurn(),ok=moves(S,0,t).length>0,ap=my&&anyPlayable();let st,btns='';
- if(!my)st=S.over?'Hra skončila':`Na tahu je ${pn(S.turn)} – kartu si jen prohlížíš`;
- else if(!ap){st='Nic nejde zahrát – tuhle kartu můžeš odhodit';btns=`<button class="btn pri" data-d="discard">🗑 Odhodit a líznout</button>`}
- else if(ui.card===i){st='Karta je vybraná – vyber cíl na rybníce';btns=`<button class="btn" data-d="unsel">Zrušit výběr</button>`}
- else if(ok){st=INSTANT.includes(t)?'Zahraje se hned':t==='rosambo'?'Pak přeskládáš řadu':'Pak vybereš cíl na rybníce';btns=`<button class="btn pri" data-d="play">▶ Zahrát</button>`}
- else{st='Teď ji nelze smysluplně zahrát';btns=`<button class="btn pri" disabled>▶ Zahrát</button>`}
- return `<div class="sheet-bg"><div class="sheet">${cardFace(t,'big')}<div class="dside"><div class="dstate">${st}</div><div class="dctrl">${btns}<button class="btn" data-d="close">Zavřít</button></div></div></div></div>`;
+ if(!my)st=S.over?tr('Hra skončila','Game over'):tr(`Na tahu je ${pn(S.turn)} – kartu si jen prohlížíš`,`It’s ${pn(S.turn)}’s turn – you’re just looking at the card`);
+ else if(!ap){st=tr('Nic nejde zahrát – tuhle kartu můžeš odhodit','Nothing can be played – you may discard this card');btns=tr(`<button class="btn pri" data-d="discard">🗑 Odhodit a líznout</button>`,`<button class="btn pri" data-d="discard">🗑 Discard and draw</button>`)}
+ else if(ui.card===i){st=tr('Karta je vybraná – vyber cíl na rybníce','Card selected – pick a target on the pond');btns=tr(`<button class="btn" data-d="unsel">Zrušit výběr</button>`,`<button class="btn" data-d="unsel">Cancel selection</button>`)}
+ else if(ok){st=INSTANT.includes(t)?tr('Zahraje se hned','Plays right away'):t==='rosambo'?tr('Pak přeskládáš řadu','Then you rearrange the line'):tr('Pak vybereš cíl na rybníce','Then you pick a target on the pond');btns=tr(`<button class="btn pri" data-d="play">▶ Zahrát</button>`,`<button class="btn pri" data-d="play">▶ Play</button>`)}
+ else{st=tr('Teď ji nelze smysluplně zahrát','It can’t be played sensibly now');btns=tr(`<button class="btn pri" disabled>▶ Zahrát</button>`,`<button class="btn pri" disabled>▶ Play</button>`)}
+ return tr(`<div class="sheet-bg"><div class="sheet">${cardFace(t,'big')}<div class="dside"><div class="dstate">${st}</div><div class="dctrl">${btns}<button class="btn" data-d="close">Zavřít</button></div></div></div></div>`,`<div class="sheet-bg"><div class="sheet">${cardFace(t,'big')}<div class="dside"><div class="dstate">${st}</div><div class="dctrl">${btns}<button class="btn" data-d="close">Close</button></div></div></div></div>`);
 }
 $('detail').onclick=e=>{const b=e.target.closest('button[data-d]');if(b){if(!b.disabled)detailAct(b.dataset.d);return}
  if(e.target.classList.contains('sheet-bg')||e.target.classList.contains('sheet'))detailAct('close')};
@@ -1876,9 +1920,9 @@ function flashStatus(m){flashMsg=m;render();setTimeout(()=>{flashMsg=null;if(S)r
 function render(){
  if(!S)return;
  $('players').innerHTML=S.players.map((pl,q)=>{const a=aliveCount(S,q);
-  return `<div class="chip ${q===S.turn&&!S.over?'turn':''} ${a===0?'out':''}"><span class="dot">${portrait(q)}</span><span><b>${pl.name}</b>${persOf(pl)?`<i class="pico" title="${PERS[persOf(pl)].n}">${PERS[persOf(pl)].i}</i>`:''}<span class="lives" title="${a} ${a===1?'kachna':a>1&&a<5?'kachny':'kachen'} ve hře">${lifeDucks(COLS[pl.c].h,a)}</span></span></div>`}).join('');
- $('piles').innerHTML=`<div class="pile">${backSVG('duck')}<span>kachny ${S.deck.length}</span></div><div class="pile">${backSVG('act')}<span>akce ${S.adeck.length}</span></div>`+
-  (S.discard.length?`<div class="pile" id="pileLast" title="Náhled poslední karty">${miniCard(S.discard[S.discard.length-1])}<span>naposledy</span></div>`:'');
+  return tr(`<div class="chip ${q===S.turn&&!S.over?'turn':''} ${a===0?'out':''}"><span class="dot">${portrait(q)}</span><span><b>${pl.name}</b>${persOf(pl)?`<i class="pico" title="${PERS[persOf(pl)].n}">${PERS[persOf(pl)].i}</i>`:''}<span class="lives" title="${a} ${a===1?'kachna':a>1&&a<5?'kachny':'kachen'} ve hře">${lifeDucks(COLS[pl.c].h,a)}</span></span></div>`,`<div class="chip ${q===S.turn&&!S.over?'turn':''} ${a===0?'out':''}"><span class="dot">${portrait(q)}</span><span><b>${pl.name}</b>${persOf(pl)?`<i class="pico" title="${PERS[persOf(pl)].n}">${PERS[persOf(pl)].i}</i>`:''}<span class="lives" title="${a} ${a===1?'duck':'ducks'} in play">${lifeDucks(COLS[pl.c].h,a)}</span></span></div>`)}).join('');
+ $('piles').innerHTML=tr(`<div class="pile">${backSVG('duck')}<span>kachny ${S.deck.length}</span></div><div class="pile">${backSVG('act')}<span>akce ${S.adeck.length}</span></div>`,`<div class="pile">${backSVG('duck')}<span>ducks ${S.deck.length}</span></div><div class="pile">${backSVG('act')}<span>actions ${S.adeck.length}</span></div>`)+
+  (S.discard.length?tr(`<div class="pile" id="pileLast" title="Náhled poslední karty">${miniCard(S.discard[S.discard.length-1])}<span>naposledy</span></div>`,`<div class="pile" id="pileLast" title="Preview of the last card">${miniCard(S.discard[S.discard.length-1])}<span>last</span></div>`):'');
  const before=pondSnap();S.row.forEach(x=>{if(!x.sid)x.sid=++SID});
  const rowView=ui.perm?ui.perm.map(k=>S.row[k]):S.row;
  const targets=new Set(candidates().map(m=>m.sel[ui.sel.length]).filter(x=>x!=null));
@@ -1891,21 +1935,21 @@ function render(){
   const isD=s.k.t==='d',scared=isD&&S.aim[i]&&s.cv==null;
   let inner=sceneSVG(isD?ch(s.k.c):null,{scared,hid:s.h!=null?ch(s.h):null,cover:s.cv!=null,helm:!!s.ar});
   if(S.wx&&S.wx.t==='fog'&&i>=3&&!ui.perm)cls+=' fog';
-  if(s.cv!=null)inner+=`<div class="covtag" title="Kachní únik">únik</div>`;
+  if(s.cv!=null)inner+=tr(`<div class="covtag" title="Kachní únik">únik</div>`,`<div class="covtag" title="Duck Escape">escape</div>`);
   return `<div class="${cls}" data-i="${i}" data-sid="${s.sid}"><div class="aimcell">${skySVG(i,S.aim[i])}</div><div class="card">${inner}</div></div>`}).join('');
  document.querySelectorAll('.col').forEach(el=>el.onclick=()=>tapCol(+el.dataset.i));
  pondAnimate(before);reliefCheck();
  // stav
  let st='',sub='';
- if(S.over)st='Konec hry.';
- else if(!myTurn())st=`${pn(S.turn)} je na tahu…`;
- else if(ui.perm)st='Rošambo: ťukni na dvě karty a prohodíš je. Až budeš hotov(a), dej Zahrát.';
+ if(S.over)st=tr('Konec hry.','Game over.');
+ else if(!myTurn())st=tr(`${pn(S.turn)} je na tahu…`,`${pn(S.turn)}’s turn…`);
+ else if(ui.perm)st=tr('Rošambo: ťukni na dvě karty a prohodíš je. Až budeš hotov(a), dej Zahrát.','Shuffle Up: tap two cards to swap them. When you’re done, press Play.');
  else if(ui.card!=null){const t=S.hands[0][ui.card],pr=PROMPTS[t]||[''];st=`${CARDS[t].n}: ${pr[Math.min(ui.sel.length,pr.length-1)]}`}
- else if(!anyPlayable())st='Žádnou kartu nelze smysluplně zahrát – ťukni na kartu a odhoď ji.';
- else st='Tvůj tah – ťukni na akční kartu.';
+ else if(!anyPlayable())st=tr('Žádnou kartu nelze smysluplně zahrát – ťukni na kartu a odhoď ji.','No card can be played sensibly – tap a card and discard it.');
+ else st=tr('Tvůj tah – ťukni na akční kartu.','Your turn – tap an action card.');
  if(flashMsg)st=flashMsg;
  if(S.log[0])sub=S.log[0];
- if(aliveCount(S,0)===0&&!S.over)sub='Tvoje kachny jsou pryč – vyhrát už nemůžeš, ale hraješ dál. '+sub;
+ if(aliveCount(S,0)===0&&!S.over)sub=tr('Tvoje kachny jsou pryč – vyhrát už nemůžeš, ale hraješ dál. ','Your ducks are gone – you can’t win any more, but you keep playing. ')+sub;
  $('status').innerHTML=`${st}<small>${sub}</small>`;
  // ruka
  const my=myTurn(),ap=my&&anyPlayable();
@@ -1917,10 +1961,10 @@ function render(){
  // tlačítka
  let act='';
  if(my&&ui.card!=null){const t=S.hands[0][ui.card];
-  if(INSTANT.includes(t)||t==='rosambo')act+=`<button class="btn ok" id="bPlay">Zahrát</button>`;
-  act+=`<button class="btn" id="bCancel">Zrušit</button>`;}
- if(!S.over&&my&&ui.card==null&&cfg.help!==false)act+=`<button class="btn" id="bHint" title="Poradit nejlepší tah">💡 Rada</button>`;
- if(!S.over&&UNDO&&cfg.undo!==false)act+=`<button class="btn" id="bUndo" title="Vrátit můj poslední tah">↩ Zpět</button>`;
+  if(INSTANT.includes(t)||t==='rosambo')act+=tr(`<button class="btn ok" id="bPlay">Zahrát</button>`,`<button class="btn ok" id="bPlay">Play</button>`);
+  act+=tr(`<button class="btn" id="bCancel">Zrušit</button>`,`<button class="btn" id="bCancel">Cancel</button>`);}
+ if(!S.over&&my&&ui.card==null&&cfg.help!==false)act+=tr(`<button class="btn" id="bHint" title="Poradit nejlepší tah">💡 Rada</button>`,`<button class="btn" id="bHint" title="Suggest the best move">💡 Hint</button>`);
+ if(!S.over&&UNDO&&cfg.undo!==false)act+=tr(`<button class="btn" id="bUndo" title="Vrátit můj poslední tah">↩ Zpět</button>`,`<button class="btn" id="bUndo" title="Undo my last move">↩ Undo</button>`);
  $('actions').innerHTML=act;
  if($('bHint'))$('bHint').onclick=giveHint;
  if($('bUndo'))$('bUndo').onclick=doUndo;
@@ -1942,9 +1986,9 @@ function renderSetup(){
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cfg.color=+b.dataset.c;renderSetup()});
 }
 {const li=([k,c])=>`<div class="mini">${cardArt(k)}<span><b>${c.n}</b> (${c.c}×) – ${c.d}</span></div>`,E=Object.entries(CARDS);
- $('cardlist').innerHTML=`<div class="cardlist-h">🦆 Základní hra (52 karet)</div>`+E.filter(([,c])=>!c.x).map(li).join('')+
- Object.entries(EXPS).map(([x,e])=>`<div class="cardlist-h">${e.i} Rozšíření ${e.n}</div>`+E.filter(([,c])=>c.x===x).map(li).join('')).join('')+
- `<p class="hint">Rozšíření zapneš v nastavení hry ✏️ – každé zvlášť.</p>`}
+ $('cardlist').innerHTML=tr(`<div class="cardlist-h">🦆 Základní hra (52 karet)</div>`,`<div class="cardlist-h">🦆 Base game (52 cards)</div>`)+E.filter(([,c])=>!c.x).map(li).join('')+
+ Object.entries(EXPS).map(([x,e])=>tr(`<div class="cardlist-h">${e.i} Rozšíření ${e.n}</div>`,`<div class="cardlist-h">${e.i} Expansion ${e.n}</div>`)+E.filter(([,c])=>c.x===x).map(li).join('')).join('')+
+ tr(`<p class="hint">Rozšíření zapneš v nastavení hry ✏️ – každé zvlášť.</p>`,`<p class="hint">Turn expansions on in the game settings ✏️ – each one separately.</p>`)}
 try{const o=loadSaved();if(o&&o.cfg)cfg={...cfg,...o.cfg}}catch(e){}
 $('iName').oninput=e=>{cfg.name=e.target.value;cfgChip()};
 $('bStart').onclick=()=>{ac();newGame();quackAt(.1);ambStart()};
@@ -1960,13 +2004,13 @@ buildSoundPanel();
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 const fsOk=document.fullscreenEnabled||document.webkitFullscreenEnabled;
 const FS_ON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg>',FS_OFF='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"/></svg>';
-function updateFullBtn(){const b=$('bFull');b.innerHTML=fsEl()?FS_OFF:FS_ON;b.title=fsEl()?'Zavřít celou obrazovku':'Celá obrazovka'}
+function updateFullBtn(){const b=$('bFull');b.innerHTML=fsEl()?FS_OFF:FS_ON;b.title=fsEl()?tr('Zavřít celou obrazovku','Exit full screen'):tr('Celá obrazovka','Full screen')}
 if(!fsOk)$('bFull').style.display='none';
 $('bFull').onclick=async()=>{
  try{
   if(fsEl()){if(document.exitFullscreen)await document.exitFullscreen();else document.webkitExitFullscreen()}
   else{const el=document.documentElement;if(el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'});else el.webkitRequestFullscreen()}
- }catch(e){flashStatus&&S?flashStatus('Celou obrazovku tady prohlížeč nepovolil.'):0}
+ }catch(e){flashStatus&&S?flashStatus(tr('Celou obrazovku tady prohlížeč nepovolil.','The browser didn’t allow full screen here.')):0}
  updateFullBtn()};
 document.addEventListener('fullscreenchange',()=>{updateFullBtn();setTimeout(fitCards,150)});document.addEventListener('webkitfullscreenchange',()=>{updateFullBtn();setTimeout(fitCards,150)});
 /* ---------- automaticky na celou obrazovku (při prvním klepnutí) ---------- */
@@ -1975,7 +2019,7 @@ const INSTALLED=matchMedia('(display-mode: fullscreen)').matches||matchMedia('(d
 let autoFS=false;
 function enterFS(){try{const el=document.documentElement;const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 document.addEventListener('click',e=>{if(fsOk&&autoFS&&!fsEl()&&!(e.target.closest&&e.target.closest('#bFull,#bQuit,#togFS,input')))enterFS()},true);
-function updFSBtn(){const on=!!fsEl();$('fsLbl').textContent=on?'Zmenšit':'Na celou';$('togFS').classList.toggle('on',on)}
+function updFSBtn(){const on=!!fsEl();$('fsLbl').textContent=on?tr('Zmenšit','Shrink'):tr('Na celou','Full');$('togFS').classList.toggle('on',on)}
 $('togFS').onclick=()=>{sfx('click');if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else enterFS()};
 document.addEventListener('fullscreenchange',updFSBtn);document.addEventListener('webkitfullscreenchange',updFSBtn);
 if(INSTALLED||!fsOk){$('togFS').style.display='none';$('bFull').style.display='none';document.documentElement.classList.add('installed')}
@@ -1983,7 +2027,7 @@ updFSBtn();
 
 /* ---------- otáčení displeje ---------- */
 const ORKEY='kachny_orient_v1';const ORS=['auto','portrait','landscape'];
-const ORL={auto:['🔄','Otáčení'],portrait:['📱','Na výšku'],landscape:['📲','Na šířku']};
+const ORL={auto:['🔄',tr('Otáčení','Rotation')],portrait:['📱',tr('Na výšku','Portrait')],landscape:['📲',tr('Na šířku','Landscape')]};
 let orient=lsGet(ORKEY)||'auto';if(!ORS.includes(orient))orient='auto';
 function applyOrient(){const so=screen.orientation;if(!so)return;
  try{if(orient==='auto'){so.unlock&&so.unlock()}else if((fsEl()||INSTALLED)&&so.lock){so.lock(orient).catch(()=>{})}}catch(e){}}
@@ -2004,22 +2048,22 @@ const APP_FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','
 const isApp=()=>'serviceWorker' in navigator&&!!navigator.serviceWorker.controller&&/^https?:$/.test(location.protocol);
 const newer=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
 async function checkUpdate(manual){
- if(!isApp()){if(manual)$('updMsg').textContent='Aktualizace fungují v aplikaci nainstalované z GitHubu.';return}
- if(manual)$('updMsg').textContent='Hledám novou verzi…';
+ if(!isApp()){if(manual)$('updMsg').textContent=tr('Aktualizace fungují v aplikaci nainstalované z GitHubu.','Updates work in the app installed from GitHub.');return}
+ if(manual)$('updMsg').textContent=tr('Hledám novou verzi…','Looking for a new version…');
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
-  if(j&&j.version&&newer(j.version,VERSION)){updNew=j.version;updNotes=j.notes||[];if(manual){updSkip=null;$('updMsg').textContent='Je dostupná verze '+j.version+'.'}}
-  else{updNew=null;if(manual)$('updMsg').textContent='Máš nejnovější verzi.'}}
- catch(e){if(manual)$('updMsg').textContent='Bez internetu nelze zkontrolovat.'}
+  if(j&&j.version&&newer(j.version,VERSION)){updNew=j.version;updNotes=(LANG==='en'&&j.notes_en)||j.notes||[];if(manual){updSkip=null;$('updMsg').textContent=tr('Je dostupná verze ','Version available: ')+j.version+'.'}}
+  else{updNew=null;if(manual)$('updMsg').textContent=tr('Máš nejnovější verzi.','You have the newest version.')}}
+ catch(e){if(manual)$('updMsg').textContent=tr('Bez internetu nelze zkontrolovat.','Can’t check without the internet.')}
  renderUpd()}
 function renderUpd(){const w=$('updWrap');if(!w)return;
- w.innerHTML=updNew&&updSkip!==updNew?`<div class="updbar">✨ Nová verze <b>${updNew}</b>${updNotes.length?`<ul class="updnotes">${updNotes.map(n=>`<li>${n}</li>`).join('')}</ul>`:''}<button class="btn sm ok" id="bUpdGo">Aktualizovat</button><button class="btn sm" id="bUpdNo">Teď ne</button><button class="btn sm sk" id="bUpdSk">Přeskočit</button></div>`:'';
+ w.innerHTML=updNew&&updSkip!==updNew?tr(`<div class="updbar">✨ Nová verze <b>${updNew}</b>${updNotes.length?`<ul class="updnotes">${updNotes.map(n=>`<li>${n}</li>`).join('')}</ul>`:''}<button class="btn sm ok" id="bUpdGo">Aktualizovat</button><button class="btn sm" id="bUpdNo">Teď ne</button><button class="btn sm sk" id="bUpdSk">Přeskočit</button></div>`,`<div class="updbar">✨ New version <b>${updNew}</b>${updNotes.length?`<ul class="updnotes">${updNotes.map(n=>`<li>${n}</li>`).join('')}</ul>`:''}<button class="btn sm ok" id="bUpdGo">Update</button><button class="btn sm" id="bUpdNo">Not now</button><button class="btn sm sk" id="bUpdSk">Skip</button></div>`):'';
  if($('bUpdGo')){$('bUpdGo').onclick=doUpdate;$('bUpdNo').onclick=()=>{updSkip=updNew;renderUpd()};$('bUpdSk').onclick=()=>{updSkip=updNew;lsSet('kachny_skip_v1',updNew);renderUpd()}}
- const vb=$('bUpd');if(vb){vb.classList.toggle('new',!!updNew);vb.textContent='⬇️ Verze '+VERSION+(updNew?' · NOVÁ!':' · novinky')}}
-async function doUpdate(){if(S&&!S.over)saveGame();$('updWrap').innerHTML='<div class="updbar">⏳ Stahuji novou verzi…</div>';
+ const vb=$('bUpd');if(vb){vb.classList.toggle('new',!!updNew);vb.textContent=tr('⬇️ Verze ','⬇️ Version ')+VERSION+(updNew?tr(' · NOVÁ!',' · NEW!'):tr(' · novinky',' · news'))}}
+async function doUpdate(){if(S&&!S.over)saveGame();$('updWrap').innerHTML=tr('<div class="updbar">⏳ Stahuji novou verzi…</div>','<div class="updbar">⏳ Downloading the new version…</div>');
  try{const c=await caches.open('kachny-app');
   for(const f of APP_FILES){const r=await fetch(f+'?t='+Date.now(),{cache:'no-store'});if(r.ok){await c.put(new Request(f),r.clone());if(f==='./index.html')await c.put(new Request('./'),r.clone())}}
-  location.reload()}catch(e){$('updWrap').innerHTML='<div class="updbar">⚠️ Aktualizace se nepovedla, zkus to znovu.</div>'}}
-$('bUpd').onclick=()=>{sfx('click');$('cUpd').checked=updOn;$('updMsg').textContent=updNew?'Je dostupná verze '+updNew+'.':'';$('updov').classList.remove('hide')};
+  location.reload()}catch(e){$('updWrap').innerHTML=tr('<div class="updbar">⚠️ Aktualizace se nepovedla, zkus to znovu.</div>','<div class="updbar">⚠️ The update failed, please try again.</div>')}}
+$('bUpd').onclick=()=>{sfx('click');$('cUpd').checked=updOn;$('updMsg').textContent=updNew?tr('Je dostupná verze ','Version available: ')+updNew+'.':'';$('updov').classList.remove('hide')};
 $('cUpd').onchange=e=>{updOn=e.target.checked;lsSet(UKEY,updOn?'1':'0');if(!updOn){updNew=null;renderUpd()}};
 $('bUpdCheck').onclick=()=>checkUpdate(true);
 $('bUpdClose').onclick=()=>{$('updov').classList.add('hide');renderUpd()};
@@ -2037,11 +2081,11 @@ $('heroDuck').innerHTML=`<svg viewBox="-6 -2 72 60">${duckGC('#facc15')}</svg>`;
 $('iName').value=cfg.name;
 /* ---------- pravidla: po stránkách nebo vše najednou ---------- */
 let RCARDS=[],RBASE=null,RPER=0;
-function pagesFor(){const per=4;RPER=per;const out=[];RBASE.forEach(p=>{if(!p.isCards)return out.push(p);const n=Math.ceil(RCARDS.length/per);for(let i=0;i<n;i++)out.push({t:'Akční karty '+(i+1)+'/'+n,cards:RCARDS.slice(i*per,i*per+per)})});return out}
+function pagesFor(){const per=4;RPER=per;const out=[];RBASE.forEach(p=>{if(!p.isCards)return out.push(p);const n=Math.ceil(RCARDS.length/per);for(let i=0;i<n;i++)out.push({t:tr('Akční karty ','Action cards ')+(i+1)+'/'+n,cards:RCARDS.slice(i*per,i*per+per)})});return out}
 const RCL=document.getElementById('cardlist');const RKEY='kachny_rules_v1';let rMode=lsGet(RKEY)||'pages',rPage=0,RPAGES=null;
 function buildRules(){
  const pn=$('rules').querySelector('.panel'),kids=[...pn.children];
- const h2=kids.find(e=>e.tagName==='H2');h2.outerHTML=`<div class="rhead"><h2>📖 Pravidla</h2><div class="rmode"><button class="btn sm" data-rm="pages">📄 Stránky</button><button class="btn sm" data-rm="all">📜 Vše</button></div></div>`;
+ const h2=kids.find(e=>e.tagName==='H2');h2.outerHTML=tr(`<div class="rhead"><h2>📖 Pravidla</h2><div class="rmode"><button class="btn sm" data-rm="pages">📄 Stránky</button><button class="btn sm" data-rm="all">📜 Vše</button></div></div>`,`<div class="rhead"><h2>📖 Rules</h2><div class="rmode"><button class="btn sm" data-rm="pages">📄 Pages</button><button class="btn sm" data-rm="all">📜 All</button></div></div>`);
  const all=[...pn.children];const body=document.createElement('div');body.className='rulebody';body.id='rBody';
  const head=pn.querySelector('.rhead');const foot=$('rFoot');
  all.forEach(e=>{if(e!==head&&e!==foot&&!e.classList.contains('actions'))body.appendChild(e)});
@@ -2049,9 +2093,9 @@ function buildRules(){
  // rozdělení na stránky
  const els=[...body.children];const pages=[];let cur=null;
  const start=(t)=>{cur={t,els:[]};pages.push(cur)};
- start('Úvod');
+ start(tr('Úvod','Intro'));
  els.forEach(e=>{
-  if(e.tagName==='H3'){const t=e.textContent.trim();if(t==='Akční karty')return start('_karty');start(t)}
+  if(e.tagName==='H3'){const t=e.textContent.trim();if(t===tr('Akční karty','Action cards'))return start('_karty');start(t)}
   if(e===RCL){RCARDS=[...e.children];start('_cards');cur.isCards=true;return}
   if(cur.t==='_karty')return;cur.els.push(e)});
  RBASE=pages.filter(p=>p.t!=='_karty');RPAGES=pagesFor();
@@ -2076,10 +2120,10 @@ function buildRules(){
 function showRules(){if(!RPAGES)buildRules();{const per=4;if(per!==RPER){const old=RPAGES[rPage];RPAGES=pagesFor();rPage=Math.min(rPage,RPAGES.length-1);if(old&&!old.cards){const k=RPAGES.indexOf(old);if(k>=0)rPage=k}}}const b=$('rBody'),cl=RCL;
  $('rules').querySelectorAll('[data-rm]').forEach(x=>x.classList.toggle('on',x.dataset.rm===rMode));
  $('rules').classList.toggle('paged',rMode==='pages');
- if(rMode==='all'){b.innerHTML='';RPAGES.forEach(p=>{if(p.cards){if(!b.contains(cl)){const h=document.createElement('h3');h.textContent='Akční karty';b.appendChild(h);b.appendChild(cl)}p.cards.forEach(c=>cl.appendChild(c))}else p.els.forEach(e=>b.appendChild(e))});b.scrollTop=0;return}
+ if(rMode==='all'){b.innerHTML='';RPAGES.forEach(p=>{if(p.cards){if(!b.contains(cl)){const h=document.createElement('h3');h.textContent=tr('Akční karty','Action cards');b.appendChild(h);b.appendChild(cl)}p.cards.forEach(c=>cl.appendChild(c))}else p.els.forEach(e=>b.appendChild(e))});b.scrollTop=0;return}
  const p=RPAGES[rPage];b.innerHTML='';const h=document.createElement('h3');h.className='rpt';h.textContent=p.t;
  if(p.cards){b.appendChild(h);cl.innerHTML='';p.cards.forEach(c=>cl.appendChild(c));b.appendChild(cl)}
- else{if(p.t!=='Úvod'){const f=p.els[0];if(!(f&&f.tagName==='H3'))b.appendChild(h)}else b.appendChild(h);p.els.forEach(e=>b.appendChild(e))}
+ else{if(p.t!==tr('Úvod','Intro')){const f=p.els[0];if(!(f&&f.tagName==='H3'))b.appendChild(h)}else b.appendChild(h);p.els.forEach(e=>b.appendChild(e))}
  $('rDots').innerHTML=RPAGES.map((_,i)=>`<i class="${i===rPage?'on':''}"></i>`).join('');
  {const f=b.firstElementChild;if(f&&f.tagName==='H3')f.classList.add('rpt')}
  $('rPrev').disabled=rPage===0;$('rNext').disabled=rPage===RPAGES.length-1;b.scrollTop=0}
@@ -2093,7 +2137,7 @@ renderSetup();renderMenu();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 
 /* ===================== úvod, menu a živý rybník ===================== */
-function cfgChip(){const c=COLS[cfg.color]||COLS[0];$('bCfg').innerHTML=`<span>👤 <b>${(cfg.name||'Ty').replace(/</g,'&lt;')}</b></span><span>🎯 <b>${cfg.opp}</b> ${cfg.opp<5?'soupeři':'soupeřů'}</span><span class="cdk">${duckSVG(c.h)}</span>${Object.keys(EXPS).filter(k=>(cfg.exp||{})[k]).map(k=>`<span>${EXPS[k].i}</span>`).join('')}<span class="ed">✏️</span>`}
+function cfgChip(){const c=COLS[cfg.color]||COLS[0];$('bCfg').innerHTML=tr(`<span>👤 <b>${(cfg.name||'Ty').replace(/</g,'&lt;')}</b></span><span>🎯 <b>${cfg.opp}</b> ${cfg.opp<5?'soupeři':'soupeřů'}</span><span class="cdk">${duckSVG(c.h)}</span>${Object.keys(EXPS).filter(k=>(cfg.exp||{})[k]).map(k=>`<span>${EXPS[k].i}</span>`).join('')}<span class="ed">✏️</span>`,`<span>👤 <b>${(cfg.name||'You').replace(/</g,'&lt;')}</b></span><span>🎯 <b>${cfg.opp}</b> ${cfg.opp>1?'opponents':'opponent'}</span><span class="cdk">${duckSVG(c.h)}</span>${Object.keys(EXPS).filter(k=>(cfg.exp||{})[k]).map(k=>`<span>${EXPS[k].i}</span>`).join('')}<span class="ed">✏️</span>`)}
 {const _rs=renderSetup;renderSetup=function(){_rs();cfgChip()}}
 $('bCfg').onclick=()=>{sfx('click');renderSetup();$('cfgov').classList.remove('hide')};
 $('bCfgClose').onclick=()=>{sfx('click');$('cfgov').classList.add('hide');cfgChip()};
@@ -2147,7 +2191,7 @@ function sceneMode(){const m=!$('start').classList.contains('hide');document.bod
 new MutationObserver(sceneMode).observe($('start'),{attributes:true,attributeFilter:['class']});
 function splashShow(){const sp=document.createElement('div');sp.id='ksplash';
  const L=(t,o)=>[...t].map((c,i)=>`<span style="animation-delay:${(o+i*.07).toFixed(2)}s">${c===' '?'&nbsp;':c}</span>`).join('');
- sp.innerHTML=`<div class="ksp-logo"><div class="ksp-duck"><svg viewBox="-6 -2 72 60">${duckGC('#facc15')}</svg></div><div class="ksp-h">${L('STŘELENÉ',.3)}</div><div class="ksp-h k2">${L('KACHNY',.85)}</div><div class="ksp-x"><svg viewBox="-34 -34 68 68"><circle r="22" fill="none" stroke="#e11d48" stroke-width="5"/><circle r="5" fill="#e11d48"/><path d="M0-32V-12M0 12V32M-32 0H-12M12 0H32" stroke="#e11d48" stroke-width="5" stroke-linecap="round"/></svg></div><div class="ksp-bang">PRÁSK!</div><div class="ksp-sub">KARETNÍ HRA</div></div><div class="ksp-tap">KLEPNI PRO VSTUP</div><div class="ksp-ver">fanouškovská verze ${VERSION}</div>`;
+ sp.innerHTML=tr(`<div class="ksp-logo"><div class="ksp-duck"><svg viewBox="-6 -2 72 60">${duckGC('#facc15')}</svg></div><div class="ksp-h">${L('STŘELENÉ',.3)}</div><div class="ksp-h k2">${L('KACHNY',.85)}</div><div class="ksp-x"><svg viewBox="-34 -34 68 68"><circle r="22" fill="none" stroke="#e11d48" stroke-width="5"/><circle r="5" fill="#e11d48"/><path d="M0-32V-12M0 12V32M-32 0H-12M12 0H32" stroke="#e11d48" stroke-width="5" stroke-linecap="round"/></svg></div><div class="ksp-bang">PRÁSK!</div><div class="ksp-sub">KARETNÍ HRA</div></div><div class="ksp-tap">KLEPNI PRO VSTUP</div><div class="ksp-ver">fanouškovská verze ${VERSION}</div>`,`<div class="ksp-logo"><div class="ksp-duck"><svg viewBox="-6 -2 72 60">${duckGC('#facc15')}</svg></div><div class="ksp-h">${L('DUCK',.3)}</div><div class="ksp-h k2">${L('SHOOT',.85)}</div><div class="ksp-x"><svg viewBox="-34 -34 68 68"><circle r="22" fill="none" stroke="#e11d48" stroke-width="5"/><circle r="5" fill="#e11d48"/><path d="M0-32V-12M0 12V32M-32 0H-12M12 0H32" stroke="#e11d48" stroke-width="5" stroke-linecap="round"/></svg></div><div class="ksp-bang">BANG!</div><div class="ksp-sub">CARD GAME</div></div><div class="ksp-tap">TAP TO ENTER</div><div class="ksp-ver">fan version ${VERSION}</div>`);
  document.body.appendChild(sp);document.body.classList.add('ksplashing');let done=false;
  const go=()=>{if(done)return;done=true;try{ac();sfx('click');quackAt(.05)}catch(e){}sp.classList.add('out');document.body.classList.remove('ksplashing');setTimeout(()=>sp.remove(),520)};
  sp.addEventListener('click',go);setTimeout(()=>sp.classList.add('ready'),2600)}
@@ -2162,7 +2206,7 @@ function miniCard(t){const c=CARDS[t];return `<svg viewBox="0 0 50 70"><defs><pa
 <text x="25" y="12.5" text-anchor="middle"${c.n.length>7?' textLength="40" lengthAdjust="spacingAndGlyphs"':''} style="font:9.5px Bangers,Impact,sans-serif" fill="#ffe14d" stroke="#111" stroke-width="1.3" paint-order="stroke">${c.n.toUpperCase()}</text>
 <svg x="5" y="16" width="40" height="28" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice">${artInner(t)}</svg><rect x="5" y="16" width="40" height="28" rx="2" fill="none" stroke="#111" stroke-width="1.6"/>
 <rect x="5" y="47" width="40" height="17" rx="3" fill="#fffdf6" stroke="#111" stroke-width="1.3"/><rect x="5" y="47" width="40" height="17" rx="3" fill="url(#htm)"/><path d="M9 52h32M9 57h26" stroke="#94a3b8" stroke-width="1.6"/></svg>`}
-function bangSVG(){const w=Math.random()<.2?'BUM!':'PRÁSK!';let p=[];for(let i=0;i<22;i++){const a=i*Math.PI/11,r=i%2?17:28;p.push((40+r*Math.cos(a)).toFixed(1)+','+(40+r*.72*Math.sin(a)).toFixed(1))}
+function bangSVG(){const w=Math.random()<.2?tr('BUM!','BOOM!'):tr('PRÁSK!','BANG!');let p=[];for(let i=0;i<22;i++){const a=i*Math.PI/11,r=i%2?17:28;p.push((40+r*Math.cos(a)).toFixed(1)+','+(40+r*.72*Math.sin(a)).toFixed(1))}
  const fe=[[10,60,-30],[70,56,25],[62,72,-50],[14,20,40]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="2.3" transform="rotate(${r} ${x} ${y})" fill="#fff" stroke="#111" stroke-width="1"/>`).join('');
  return `<svg viewBox="0 0 80 80" style="width:100%;display:block;overflow:visible"><g>${fe}</g><polygon points="${p.join(' ')}" fill="#ffe14d" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>
 <text x="40" y="46" text-anchor="middle" transform="rotate(-8 40 40)" style="font:${w.length>4?17:20}px Bangers,Impact,sans-serif" fill="#ff3d7f" stroke="#111" stroke-width="1.8" paint-order="stroke">${w}</text></svg>`}
@@ -2191,52 +2235,53 @@ function ownerTip(i){
 addEventListener('resize',()=>{const o=document.querySelector('.otip');if(o)o.remove()});
 function duckSay(i,word,chan){const s=S&&S.row[i];if(!s||s.k.t!=='d')return;const ch_=chan||'sfx';if(!chOn(ch_))return;const c=ac();if(!c)return;
  const dest=panTo(c,(i/5)*1.4-.7,ch_),n=/KVÁK KVÁK|UF/.test(word)?2:1,v=ch_==='ducks'?.35:.8;
- for(let k=0;k<n;k++)quackV(k*.36,s.k.c,v,dest,k?1.04:1);duckAnim(i,word.startsWith('UF')?'uf':'q',word,n*360+120)}
+ for(let k=0;k<n;k++)quackV(k*.36,s.k.c,v,dest,k?1.04:1);duckAnim(i,word.startsWith(tr('UF','PHEW'))?'uf':'q',word,n*360+120)}
 function clackAt(at,v,dest){noise(.025,v,at,2600+Math.random()*700,'bandpass',4,null,dest);tone(1400,.02,'triangle',v*.25,at,null,dest)}
 function chatter(i){const s=S&&S.row[i];if(!s||!chOn('sfx'))return;const c=ac();if(!c)return;const d=panTo(c,(i/5)*1.4-.7,'sfx'),n=6+(Math.random()*5|0);
- for(let k=0;k<n;k++)clackAt(k*.085,.35,d);duckAnim(i,'ch','CVAK CVAK',n*85+150)}
+ for(let k=0;k<n;k++)clackAt(k*.085,.35,d);duckAnim(i,'ch',tr('CVAK CVAK','CLICK CLACK'),n*85+150)}
 /* vyděšené kachny pod zaměřovačem občas zacvakají zobákem */
 setInterval(()=>{if(!S||S.over||document.hidden||!$('start').classList.contains('hide')||Math.random()>.28)return;
  const ix=[];S.row.forEach((s,i)=>{if(s.k.t==='d'&&s.cv==null&&S.aim[i])ix.push(i)});if(ix.length&&vis($('board')))chatter(ix[Math.random()*ix.length|0])},1200);
 /* úleva: kachna, nad kterou zmizel zaměřovač a přežila */
 function reliefCheck(){if(!S)return;const now=new Set();S.row.forEach((s,i)=>{if(s.k.t==='d'&&S.aim[i])now.add(s.sid)});
  const prev=prevAimSids;prevAimSids=now;if(!prev)return;
- for(const sid of prev){if(now.has(sid))continue;const i=S.row.findIndex(s=>s.sid===sid&&s.k.t==='d');if(i>=0){setTimeout(()=>{const j=S&&S.row.findIndex(s=>s.sid===sid);if(j>=0)duckSay(j,'UF, KVÁK!','sfx')},650);break}}}
+ for(const sid of prev){if(now.has(sid))continue;const i=S.row.findIndex(s=>s.sid===sid&&s.k.t==='d');if(i>=0){setTimeout(()=>{const j=S&&S.row.findIndex(s=>s.sid===sid);if(j>=0)duckSay(j,tr('UF, KVÁK!','PHEW, QUACK!'),'sfx')},650);break}}}
 
 
 /* ===================== historie verzí ===================== */
 const CHANGELOG=[
- ['0.18.0',['Denní doba: den, soumrak a noc – podle hodin v telefonu nebo ručně v Nastavení → Grafika','V noci svítí měsíc, hvězdy a světlušky a létá netopýr; přes den vážka','Počasí na pozadí: déšť s kroužky na vodě, vítr ohýbá rákos a nese listí, mlha nad hladinou – náhodně každou hru nebo podle volby','Paralaxa: stromy, rákos a obloha se posouvají při naklonění telefonu','Zvuky podle doby: přes den ptáci, v noci cvrčci; k dešti šumění a kapky, k větru poryvy']],
- ['0.17.1',['Oprava: kachny u jmen hráčů už nejsou „utopené“ – vidět je celá kachna i s doplňkem']],
- ['0.17.0',['Kreslené portréty soupeřů – podle povahy mají kovbojský klobouk, korunu, helmu, párty čepičku nebo sluneční brýle','Soupeři mluví: při tahu prohodí hlášku a po zásahu se radují nebo naříkají','Velký nápis TVŮJ TAH! když jsi na řadě','Vítězná obrazovka se stupni vítězů a konfetami','Vlastní kreslené ikony místo emoji v horní liště a v menu']],
- ['0.16.0',['🏅 Úspěchy: statistiky her – výhry, série, zásahy, ztráty, výsledky podle obtížnosti a nejoblíbenější karty','15 odznaků k získání, např. První lov, Dvě jednou ranou, Nedotknutelný, Mistr rybníka, Velký lov nebo Absolvent výuky','Po hře se ukáže umístění, počet tvých zásahů a nově získané odznaky','Na úzkém telefonu jsou dlaždice v menu ve dvou řadách, aby se vešly popisky']],
- ['0.15.0',['🎓 Výuková hra: krok za krokem tě naučí zamířit, vystřelit a orientovat se na rybníce (v menu i v Nastavení → Hra)','💡 Rada: poradí nejlepší tah, zvýrazní kartu i cíl a řekne proč','↩ Zpět: vrátí tvůj poslední tah i tahy soupeřů po něm','Radu i vracení tahů jde vypnout v Nastavení → Hra']],
- ['0.14.2',['Bouřka: záblesk, blesk a déšť nad rybníkem, zaměřovače spadnou do vody','Vítr: přes rybník se prožene vítr a zaměřovače odplachtí doleva, ten z prvního pole uletí','Mlha se pomalu přivalí a při zvednutí se rozplyne','Potápěčka: bubliny a BLUB!, zaměřovač spadne do vody; Vajíčko se vylíhne u balíčku; Lovecký pes proběhne přes rybník','Úvodní hláška už neprozrazuje, čí kachna je na čele – jen kdo začíná']],
- ['0.14.1',['Zásah: kachna se otočí břichem nahoru a rozletí se peříčka v její barvě','Každá barva kachny má svůj hlas – hluboký, vysoký, chraplavý i rychlý','Rána do úkrytu: hvizd kulky, žbluňk do vody a nápis VEDLE!','Zásah do helmy: kovové PING! a helma odletí','Jejda, vedle! a Ostrostřelec mají před ranou hvizd kulky']],
- ['0.14.0',['Počty karet podle originálu: Zamířit 10, Divokej Bill 1, Kachní pochod 6, Leháro 3, Chvátám 3, Rošambo 2, Kachní únik 3 (celkem 52)','Tři rozšíření, každé zvlášť zapínatelné v nastavení hry ✏️','⛈️ Počasí: Mlha (zahalí pole 4–6), Bouřka (smete zaměřovače), Vítr (posune zaměřovače doleva)','🛡️ Kachní triky: Potápěčka (shodí zaměřovač z tvé kachny), Kachní helma (vydrží jeden zásah), Vajíčko (vrátí jednu střelenou kachnu)','🎯 Lovecká výbava: Brokovnice (prostřelí úkryt i helmu), Ostrostřelec (trefa 2 pole od zaměřovače), Lovecký pes (vyžene schované kachny)','Nové kresby pro všech 9 karet rozšíření, mlha nad rybníkem a helma na kachnách','Pravidla v menu ukazují i karty rozšíření']],
- ['0.13.4',['Nové kresby akčních karet: Turbokachna s helmou, brýlemi a šálou','Leháro: kachna se slunečními brýlemi na nafukovacím kruhu','Divokej Bill: kachna s kovbojským kloboukem, šátkem a šerifskou hvězdou','Kachní tanec: disko koule se světly a dvě tančící kachny','Pestřejší barvy kachen na akčních kartách']],
- ['0.13.3',['Nové okno ⚙️ Nastavení se záložkami Zvuk, Grafika, Hra a O hře – ikona ozubeného kola nahradila reproduktor','Zvuky v kategoriích: celkově, hudba, herní zvuky a příroda; podrobnosti přírody (voda, zvířata) se rozbalí','Rychlé předvolby zvuku: Ticho, Jen hra, Relax a Výchozí a velké tlačítko pro ztlumení všeho','Dlouhý stisk ⚙️ ve hře zvuk rychle ztlumí nebo zapne','Nová volba: vibrace telefonu při zásahu kachny']],
- ['0.13.2',['Karty na rybníce už nemají jmenovky ani zvýraznění vlastních kachen – svou barvu si musíš pamatovat','Jméno majitele kachny ukáže malá krémová bublina po klepnutí na kartu nebo při výběru cíle']],
- ['0.13.1',['Životy hráčů jako 5 kreslených kachniček – střelené jsou šedé a přeškrtnuté','Jmenovky na kartách rybníka ve štítku v barvě hráče','Kachny na rybníce občas mrknou','Nová kachna při příjezdu do řady šplouchne a rozběhnou se kruhy na vodě','Před výstřelem cvakne nabití brokovnice','Hudba se při ráně na chvilku ztiší']],
- ['0.13.0',['Obtížnost soupeřů v nastavení hry ✏️: Lehký, Střední a Těžký','Každý soupeř má povahu: Franta 🔫 Střelec, Lojza 👑 Lovec vůdce, Božka 🛡️ Opatrná, Venca 🃏 Šprýmař, Jarmila 😌 Vyrovnaná','Rychlost soupeřů: Pomalu, Normálně, Rychle, Bleskově – a ťuknutím jejich tah přeskočíš','⚠️ na tvé kachně, když je zaměřená nebo vedle zaměřovače','Nastavení hry se pamatuje i bez rozehrané hry','Automatický test (?test=200) už nesmaže rozehranou hru ani nastavení a zkouší všechny obtížnosti']],
- ['0.12.4',['Úklid kódu: smazané nepoužívané a přebité styly a staré kreslicí funkce – hra vypadá i hraje stejně','Rozehraná hra se ukládá po každém tahu, ne při každém překreslení obrazovky','Automatický test: hra otevřená s ?test=200 sama odehraje 200 her počítačů a ukáže výsledek']],
- ['0.12.3',['Opraven seznam verzí: po verzi 0.10 rovnou následuje 0.11.0']],
- ['0.12.2',['Zelená tráva zmizela i z obrázků na akčních kartách – místo ní je voda a světlejší obloha','V okně Aktualizace (tlačítko „Verze“ dole v menu) je historie všech verzí']],
- ['0.12.1',['Kachny na rybníce plavou ve vodě – spodek těla je pod hladinou','Pod plotem z rákosí je úzký břeh a pod ním voda','Světlejší obloha na kartách i nad poli','Kachny jsou menší a zobák nečouhá na okraj karty']],
- ['0.12.0',['Rybník v komiksovém stylu s černými obrysy a rastrem','Opraveno: kachny na kartách rybníka mizely','Zaměřená kachna se bojí, třese se a cvaká zobákem','Kachny kvákají s pohyblivým zobákem a bublinou, každý hráč má jiný hlas','Ťuknutím na kachnu kvákne, po odvráceném nebezpečí si úlevně zakváká','Zásah: komiksové PRÁSK! nebo BUM! s peřím','Kachní únik je keř, schovaná kachna vykukuje a šeptá „psst“','Naposledy zahraná karta je zmenšená komiksová karta']],
- ['0.11.0',['Úvodní animace s PRÁSK!','Živý rybník v pozadí menu i hry','Nové menu s dlaždicemi: nastavení hry v okně ✏️, Zvuk i v menu','Okno aktualizace se seznamem změn a tlačítkem Přeskočit','Komiksový vzhled celé hry a akční karty ve tvaru opravdové karty','Hudba ve hře (Polka, Banjo, Honička, Rybník) a animace karet a tahů','Ukládání rozehrané hry a tlačítko Pokračovat','Pravidla po stránkách s listováním','Rozložení na výšku i na šířku a zámek otáčení displeje','Instalace jako aplikace a aktualizace z GitHubu','Záznam hry 📜']],
- ['0.10',['Tlačítko pro celou obrazovku']],
- ['0.9',['Voda zní jako klidný rybník: čvachtání a bublinky']],
- ['0.8',['Kachny se cákají a koupou']],
- ['0.7',['Panel zvuku s přepínači a posuvníky hlasitosti']],
- ['0.6',['Zvuky přírody na pozadí: kachny, ptáci, hmyz, voda']],
- ['0.5',['Obloha s mráčky nad poli se zaměřovači']],
- ['0.4',['Zvukové efekty: výstřel, kvák, zaměření, fanfára']],
- ['0.3',['Vlastní obrázky na všech 16 akčních kartách','Balíčky s rubem a naposledy zahraná karta']],
- ['0.2',['Kreslená grafika: kachny, nebe s mráčky, komiksové nadpisy']],
- ['0.1',['První verze hry s číslem verze: všech 16 akčních karet a počítačoví soupeři']]];
+ ['0.19.0',[tr('🌐 Angličtina: celou hru jde přepnout do angličtiny (Duck Shoot) – v Nastavení → Hra nebo tlačítkem 🇬🇧 English dole v menu','🌐 English: the whole game can be switched to English (Duck Shoot) – in Settings → Game or with the 🇬🇧 English button at the bottom of the menu'),tr('Jazyk se při prvním spuštění vybere podle telefonu','The language is chosen from the phone settings on first start'),tr('Přeložené je všechno: menu, nastavení, karty, pravidla, výuka, hlášky soupeřů, záznam hry, odznaky i historie verzí','Everything is translated: menu, settings, cards, rules, tutorial, opponent lines, game log, badges and the version history'),tr('V pravidlech oprava: počty karet odpovídají originální hře','Rules fix: the card counts follow the original game')]],
+ ['0.18.0',[tr('Denní doba: den, soumrak a noc – podle hodin v telefonu nebo ručně v Nastavení → Grafika','Time of day: day, dusk and night – by the phone clock or set by hand in Settings → Graphics'),tr('V noci svítí měsíc, hvězdy a světlušky a létá netopýr; přes den vážka','At night the moon, stars and fireflies shine and a bat flies by; during the day a dragonfly'),tr('Počasí na pozadí: déšť s kroužky na vodě, vítr ohýbá rákos a nese listí, mlha nad hladinou – náhodně každou hru nebo podle volby','Background weather: rain with rings on the water, wind bending the reeds and carrying leaves, fog over the pond – random every game or chosen'),tr('Paralaxa: stromy, rákos a obloha se posouvají při naklonění telefonu','Parallax: trees, reeds and sky shift when you tilt the phone'),tr('Zvuky podle doby: přes den ptáci, v noci cvrčci; k dešti šumění a kapky, k větru poryvy','Sounds by time of day: birds during the day, crickets at night; rain hiss and drops, gusts of wind')]],
+ ['0.17.1',[tr('Oprava: kachny u jmen hráčů už nejsou „utopené“ – vidět je celá kachna i s doplňkem','Fix: the ducks next to player names are no longer “drowned” – the whole duck with its accessory is visible')]],
+ ['0.17.0',[tr('Kreslené portréty soupeřů – podle povahy mají kovbojský klobouk, korunu, helmu, párty čepičku nebo sluneční brýle','Drawn opponent portraits – by personality they wear a cowboy hat, crown, helmet, party hat or sunglasses'),tr('Soupeři mluví: při tahu prohodí hlášku a po zásahu se radují nebo naříkají','Opponents talk: they drop a line when playing and cheer or moan after a hit'),tr('Velký nápis TVŮJ TAH! když jsi na řadě','Big YOUR TURN! sign when it’s your turn'),tr('Vítězná obrazovka se stupni vítězů a konfetami','Victory screen with a podium and confetti'),tr('Vlastní kreslené ikony místo emoji v horní liště a v menu','Own drawn icons instead of emoji in the top bar and menu')]],
+ ['0.16.0',[tr('🏅 Úspěchy: statistiky her – výhry, série, zásahy, ztráty, výsledky podle obtížnosti a nejoblíbenější karty','🏅 Achievements: game statistics – wins, streaks, hits, losses, results by difficulty and favourite cards'),tr('15 odznaků k získání, např. První lov, Dvě jednou ranou, Nedotknutelný, Mistr rybníka, Velký lov nebo Absolvent výuky','15 badges to earn, e.g. First Hunt, Two with One Shot, Untouchable, Pond Master, Big Hunt or Tutorial Graduate'),tr('Po hře se ukáže umístění, počet tvých zásahů a nově získané odznaky','After a game you see your place, your hits and newly earned badges'),tr('Na úzkém telefonu jsou dlaždice v menu ve dvou řadách, aby se vešly popisky','On a narrow phone the menu tiles are in two rows so the labels fit')]],
+ ['0.15.0',[tr('🎓 Výuková hra: krok za krokem tě naučí zamířit, vystřelit a orientovat se na rybníce (v menu i v Nastavení → Hra)','🎓 Tutorial: step by step it teaches you to aim, shoot and find your way on the pond (in the menu and in Settings → Game)'),tr('💡 Rada: poradí nejlepší tah, zvýrazní kartu i cíl a řekne proč','💡 Hint: suggests the best move, highlights the card and target and says why'),tr('↩ Zpět: vrátí tvůj poslední tah i tahy soupeřů po něm','↩ Undo: takes back your last move and the opponents’ moves after it'),tr('Radu i vracení tahů jde vypnout v Nastavení → Hra','Hints and undo can be turned off in Settings → Game')]],
+ ['0.14.2',[tr('Bouřka: záblesk, blesk a déšť nad rybníkem, zaměřovače spadnou do vody','Storm: a flash, lightning and rain over the pond, aimers fall into the water'),tr('Vítr: přes rybník se prožene vítr a zaměřovače odplachtí doleva, ten z prvního pole uletí','Wind: a gust sweeps over the pond and the aimers sail left, the one on the first field blows away'),tr('Mlha se pomalu přivalí a při zvednutí se rozplyne','Fog slowly rolls in and fades away when it lifts'),tr('Potápěčka: bubliny a BLUB!, zaměřovač spadne do vody; Vajíčko se vylíhne u balíčku; Lovecký pes proběhne přes rybník','Diver: bubbles and BLUB!, the aimer falls into the water; the Egg hatches by the deck; the Hunting Dog runs across the pond'),tr('Úvodní hláška už neprozrazuje, čí kachna je na čele – jen kdo začíná','The opening message no longer reveals whose duck is in front – only who starts')]],
+ ['0.14.1',[tr('Zásah: kachna se otočí břichem nahoru a rozletí se peříčka v její barvě','Hit: the duck flips belly-up and feathers in its colour fly'),tr('Každá barva kachny má svůj hlas – hluboký, vysoký, chraplavý i rychlý','Every duck colour has its own voice – deep, high, raspy and fast'),tr('Rána do úkrytu: hvizd kulky, žbluňk do vody a nápis VEDLE!','Shot into cover: a bullet whistle, a splash and the word MISS!'),tr('Zásah do helmy: kovové PING! a helma odletí','Helmet hit: a metallic PING! and the helmet flies off'),tr('Jejda, vedle! a Ostrostřelec mají před ranou hvizd kulky','Oops, Missed! and Sharpshooter whistle before the shot')]],
+ ['0.14.0',[tr('Počty karet podle originálu: Zamířit 10, Divokej Bill 1, Kachní pochod 6, Leháro 3, Chvátám 3, Rošambo 2, Kachní únik 3 (celkem 52)','Card counts as in the original: Take Aim 10, Wild Bill 1, Duck March 6, Lazy Float 3, In a Hurry 3, Shuffle Up 2, Duck Escape 3 (52 in total)'),tr('Tři rozšíření, každé zvlášť zapínatelné v nastavení hry ✏️','Three expansions, each one can be turned on separately in the game settings ✏️'),tr('⛈️ Počasí: Mlha (zahalí pole 4–6), Bouřka (smete zaměřovače), Vítr (posune zaměřovače doleva)','⛈️ Weather: Fog (covers fields 4–6), Storm (sweeps the aimers away), Wind (moves the aimers left)'),tr('🛡️ Kachní triky: Potápěčka (shodí zaměřovač z tvé kachny), Kachní helma (vydrží jeden zásah), Vajíčko (vrátí jednu střelenou kachnu)','🛡️ Duck Tricks: Diver (drops the aimer from your duck), Duck Helmet (survives one hit), Egg (brings back one shot duck)'),tr('🎯 Lovecká výbava: Brokovnice (prostřelí úkryt i helmu), Ostrostřelec (trefa 2 pole od zaměřovače), Lovecký pes (vyžene schované kachny)','🎯 Hunting Gear: Shotgun (shoots through cover and helmets), Sharpshooter (hit 2 fields from an aimer), Hunting Dog (chases out hidden ducks)'),tr('Nové kresby pro všech 9 karet rozšíření, mlha nad rybníkem a helma na kachnách','New drawings for all 9 expansion cards, fog over the pond and a helmet on ducks'),tr('Pravidla v menu ukazují i karty rozšíření','The rules in the menu also show the expansion cards')]],
+ ['0.13.4',[tr('Nové kresby akčních karet: Turbokachna s helmou, brýlemi a šálou','New action card drawings: Turbo Duck with a helmet, goggles and scarf'),tr('Leháro: kachna se slunečními brýlemi na nafukovacím kruhu','Lazy Float: a duck with sunglasses on an inflatable ring'),tr('Divokej Bill: kachna s kovbojským kloboukem, šátkem a šerifskou hvězdou','Wild Bill: a duck with a cowboy hat, bandana and sheriff’s star'),tr('Kachní tanec: disko koule se světly a dvě tančící kachny','Duck Dance: a disco ball with lights and two dancing ducks'),tr('Pestřejší barvy kachen na akčních kartách','More colourful ducks on the action cards')]],
+ ['0.13.3',[tr('Nové okno ⚙️ Nastavení se záložkami Zvuk, Grafika, Hra a O hře – ikona ozubeného kola nahradila reproduktor','New ⚙️ Settings window with tabs Sound, Graphics, Game and About – the gear icon replaced the speaker'),tr('Zvuky v kategoriích: celkově, hudba, herní zvuky a příroda; podrobnosti přírody (voda, zvířata) se rozbalí','Sounds in categories: overall, music, game sounds and nature; nature details (water, animals) fold out'),tr('Rychlé předvolby zvuku: Ticho, Jen hra, Relax a Výchozí a velké tlačítko pro ztlumení všeho','Quick sound presets: Silence, Game only, Relax and Default plus a big mute-all button'),tr('Dlouhý stisk ⚙️ ve hře zvuk rychle ztlumí nebo zapne','A long press on ⚙️ in a game quickly mutes or unmutes the sound'),tr('Nová volba: vibrace telefonu při zásahu kachny','New option: phone vibration when a duck is hit')]],
+ ['0.13.2',[tr('Karty na rybníce už nemají jmenovky ani zvýraznění vlastních kachen – svou barvu si musíš pamatovat','Pond cards no longer have name tags or highlight your own ducks – you have to remember your colour'),tr('Jméno majitele kachny ukáže malá krémová bublina po klepnutí na kartu nebo při výběru cíle','A small cream bubble shows the duck owner’s name when you tap a card or pick a target')]],
+ ['0.13.1',[tr('Životy hráčů jako 5 kreslených kachniček – střelené jsou šedé a přeškrtnuté','Player lives as 5 drawn ducklings – shot ones are grey and crossed out'),tr('Jmenovky na kartách rybníka ve štítku v barvě hráče','Name tags on pond cards in the player’s colour'),tr('Kachny na rybníce občas mrknou','Ducks on the pond blink now and then'),tr('Nová kachna při příjezdu do řady šplouchne a rozběhnou se kruhy na vodě','A new duck splashes when it arrives in the line and rings spread on the water'),tr('Před výstřelem cvakne nabití brokovnice','The shotgun clicks as it’s loaded before a shot'),tr('Hudba se při ráně na chvilku ztiší','The music quiets down for a moment on a shot')]],
+ ['0.13.0',[tr('Obtížnost soupeřů v nastavení hry ✏️: Lehký, Střední a Těžký','Opponent difficulty in the game settings ✏️: Easy, Medium and Hard'),tr('Každý soupeř má povahu: Franta 🔫 Střelec, Lojza 👑 Lovec vůdce, Božka 🛡️ Opatrná, Venca 🃏 Šprýmař, Jarmila 😌 Vyrovnaná','Every opponent has a personality: Franta 🔫 Shooter, Lojza 👑 Leader Hunter, Božka 🛡️ Careful, Venca 🃏 Joker, Jarmila 😌 Balanced'),tr('Rychlost soupeřů: Pomalu, Normálně, Rychle, Bleskově – a ťuknutím jejich tah přeskočíš','Opponent speed: Slow, Normal, Fast, Lightning – and a tap skips their move'),tr('⚠️ na tvé kachně, když je zaměřená nebo vedle zaměřovače','⚠️ on your duck when it’s aimed at or next to an aimer'),tr('Nastavení hry se pamatuje i bez rozehrané hry','Game settings are remembered even without a saved game'),tr('Automatický test (?test=200) už nesmaže rozehranou hru ani nastavení a zkouší všechny obtížnosti','The automatic test (?test=200) no longer deletes a saved game or settings and tries all difficulties')]],
+ ['0.12.4',[tr('Úklid kódu: smazané nepoužívané a přebité styly a staré kreslicí funkce – hra vypadá i hraje stejně','Code cleanup: removed unused and overridden styles and old drawing functions – the game looks and plays the same'),tr('Rozehraná hra se ukládá po každém tahu, ne při každém překreslení obrazovky','A saved game is stored after every move, not on every screen redraw'),tr('Automatický test: hra otevřená s ?test=200 sama odehraje 200 her počítačů a ukáže výsledek','Automatic test: the game opened with ?test=200 plays 200 computer games by itself and shows the result')]],
+ ['0.12.3',[tr('Opraven seznam verzí: po verzi 0.10 rovnou následuje 0.11.0','Fixed version list: version 0.10 is followed directly by 0.11.0')]],
+ ['0.12.2',[tr('Zelená tráva zmizela i z obrázků na akčních kartách – místo ní je voda a světlejší obloha','The green grass is gone from the action card pictures too – water and a lighter sky instead'),tr('V okně Aktualizace (tlačítko „Verze“ dole v menu) je historie všech verzí','The Update window (the “Version” button at the bottom of the menu) has the history of all versions')]],
+ ['0.12.1',[tr('Kachny na rybníce plavou ve vodě – spodek těla je pod hladinou','Ducks on the pond swim in the water – the bottom of the body is under the surface'),tr('Pod plotem z rákosí je úzký břeh a pod ním voda','A narrow bank below the reed fence and water below it'),tr('Světlejší obloha na kartách i nad poli','Lighter sky on the cards and above the fields'),tr('Kachny jsou menší a zobák nečouhá na okraj karty','Ducks are smaller and the beak doesn’t stick out over the card edge')]],
+ ['0.12.0',[tr('Rybník v komiksovém stylu s černými obrysy a rastrem','Comic-style pond with black outlines and halftone'),tr('Opraveno: kachny na kartách rybníka mizely','Fixed: ducks on the pond cards were disappearing'),tr('Zaměřená kachna se bojí, třese se a cvaká zobákem','An aimed duck is scared, trembles and clacks its beak'),tr('Kachny kvákají s pohyblivým zobákem a bublinou, každý hráč má jiný hlas','Ducks quack with a moving beak and a bubble, each player has a different voice'),tr('Ťuknutím na kachnu kvákne, po odvráceném nebezpečí si úlevně zakváká','Tapping a duck makes it quack, after danger passes it quacks with relief'),tr('Zásah: komiksové PRÁSK! nebo BUM! s peřím','Hit: comic BANG! or BOOM! with feathers'),tr('Kachní únik je keř, schovaná kachna vykukuje a šeptá „psst“','Duck Escape is a bush, the hidden duck peeks out and whispers “psst”'),tr('Naposledy zahraná karta je zmenšená komiksová karta','The last played card is a small comic card')]],
+ ['0.11.0',[tr('Úvodní animace s PRÁSK!','Intro animation with BANG!'),tr('Živý rybník v pozadí menu i hry','Living pond behind the menu and the game'),tr('Nové menu s dlaždicemi: nastavení hry v okně ✏️, Zvuk i v menu','New tile menu: game settings in the ✏️ window, Sound in the menu too'),tr('Okno aktualizace se seznamem změn a tlačítkem Přeskočit','Update window with a list of changes and a Skip button'),tr('Komiksový vzhled celé hry a akční karty ve tvaru opravdové karty','Comic look for the whole game and action cards shaped like real cards'),tr('Hudba ve hře (Polka, Banjo, Honička, Rybník) a animace karet a tahů','In-game music (Polka, Banjo, Chase, Pond) and card and move animations'),tr('Ukládání rozehrané hry a tlačítko Pokračovat','Saving the game in progress and a Continue button'),tr('Pravidla po stránkách s listováním','Rules in pages you can flip through'),tr('Rozložení na výšku i na šířku a zámek otáčení displeje','Portrait and landscape layouts and a screen rotation lock'),tr('Instalace jako aplikace a aktualizace z GitHubu','Install as an app and update from GitHub'),tr('Záznam hry 📜','Game log 📜')]],
+ ['0.10',[tr('Tlačítko pro celou obrazovku','Full screen button')]],
+ ['0.9',[tr('Voda zní jako klidný rybník: čvachtání a bublinky','Water sounds like a calm pond: lapping and bubbles')]],
+ ['0.8',[tr('Kachny se cákají a koupou','Ducks splash and bathe')]],
+ ['0.7',[tr('Panel zvuku s přepínači a posuvníky hlasitosti','Sound panel with switches and volume sliders')]],
+ ['0.6',[tr('Zvuky přírody na pozadí: kachny, ptáci, hmyz, voda','Nature sounds in the background: ducks, birds, insects, water')]],
+ ['0.5',[tr('Obloha s mráčky nad poli se zaměřovači','Sky with little clouds above the fields with aimers')]],
+ ['0.4',[tr('Zvukové efekty: výstřel, kvák, zaměření, fanfára','Sound effects: shot, quack, aim, fanfare')]],
+ ['0.3',[tr('Vlastní obrázky na všech 16 akčních kartách','Own pictures on all 16 action cards'),tr('Balíčky s rubem a naposledy zahraná karta','Decks with card backs and the last played card')]],
+ ['0.2',[tr('Kreslená grafika: kachny, nebe s mráčky, komiksové nadpisy','Drawn graphics: ducks, sky with clouds, comic headings')]],
+ ['0.1',[tr('První verze hry s číslem verze: všech 16 akčních karet a počítačoví soupeři','First version of the game with a version number: all 16 action cards and computer opponents')]]];
 function renderHistory(){const h=$('histList');if(!h)return;
- h.innerHTML=CHANGELOG.map(([v,n])=>`<div class="hv"><b>v${v}</b>${v===VERSION?'<span class="now">TEĎ MÁŠ</span>':''}<ul>${n.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+ h.innerHTML=CHANGELOG.map(([v,n])=>tr(`<div class="hv"><b>v${v}</b>${v===VERSION?'<span class="now">TEĎ MÁŠ</span>':''}<ul>${n.map(x=>`<li>${x}</li>`).join('')}</ul></div>`,`<div class="hv"><b>v${v}</b>${v===VERSION?'<span class="now">YOU HAVE</span>':''}<ul>${n.map(x=>`<li>${x}</li>`).join('')}</ul></div>`)).join('')}
 renderHistory();
 
 
@@ -2247,28 +2292,28 @@ function runSelfTest(n){
   try{cfg.opp=1+g%5;cfg.diff=diffs[g%3];cfg.exp=g%2?{wx:1,trick:1,hunt:1}:(g%4===2?{hunt:1}:{});newGame();clearTimeout(botTimer);clearTimeout(oppTimer);S.players.forEach(p=>p.human=false);
    let k=0;
    while(!S.over&&k<4000){clearTimeout(botTimer);botPlay();k++;turns++;
-    if(S.row.length!==6)throw Error('řada nemá 6 karet');
-    S.players.forEach((_,q)=>{if(aliveCount(S,q)+S.dead[q]!==5)throw Error('nesedí počet kachen hráče '+q)});
-    if(S.hands.some(h=>h.length>3))throw Error('víc než 3 karty v ruce')}
-   if(!S.over)throw Error('hra neskončila');ok++;
-  }catch(e){errs.push('hra '+(g+1)+': '+e.message)}
+    if(S.row.length!==6)throw Error(tr('řada nemá 6 karet','the line doesn’t have 6 cards'));
+    S.players.forEach((_,q)=>{if(aliveCount(S,q)+S.dead[q]!==5)throw Error(tr('nesedí počet kachen hráče ','wrong number of ducks for player ')+q)});
+    if(S.hands.some(h=>h.length>3))throw Error(tr('víc než 3 karty v ruce','more than 3 cards in hand'))}
+   if(!S.over)throw Error(tr('hra neskončila','the game didn’t end'));ok++;
+  }catch(e){errs.push(tr('hra ','game ')+(g+1)+': '+e.message)}
  }
  TESTING=false;render=r0;saveGame=s0;clearTimeout(botTimer);clearTimeout(oppTimer);oppHide();stopGame();if(keepSave)lsSet(SKEY,keepSave);else lsDel(SKEY);cfg=JSON.parse(keepCfg);FX.anim=anim;SET.master.on=mOn;showMenu();cfgChip();
  const sec=((performance.now()-t0)/1000).toFixed(1);
  const box=document.createElement('div');box.id='selftest';
  box.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:999;background:#fff;border:3px solid #111;border-radius:12px;box-shadow:4px 4px 0 #111;padding:10px 14px;font:600 15px Fredoka,sans-serif;max-width:92vw';
- box.innerHTML=(errs.length?'❌ ':'✅ ')+`Test v${VERSION}: ${ok}/${n} her dohráno, ${turns} tahů, ${sec} s`+(errs.length?'<br>'+errs.slice(0,5).join('<br>'):'')+'<br><small>klepnutím zavřeš</small>';
+ box.innerHTML=(errs.length?'❌ ':'✅ ')+tr(`Test v${VERSION}: ${ok}/${n} her dohráno, ${turns} tahů, ${sec} s`,`Test v${VERSION}: ${ok}/${n} games finished, ${turns} moves, ${sec} s`)+(errs.length?'<br>'+errs.slice(0,5).join('<br>'):'')+tr('<br><small>klepnutím zavřeš</small>','<br><small>tap to close</small>');
  box.onclick=()=>box.remove();document.body.appendChild(box);
  console.log(box.innerText);return {ok,n,errs,turns};
 }
 
 
 /* ===================== soupeři: obtížnost, povahy, rychlost ===================== */
-const PERS={strelec:{n:'Střelec',i:'🔫',d:'rád střílí a míří na cizí kachny'},lovec:{n:'Lovec vůdce',i:'👑',d:'jde po tom, kdo má nejvíc kachen'},
- opatrna:{n:'Opatrná',i:'🛡️',d:'chrání a schovává svoje kachny'},sprymar:{n:'Šprýmař',i:'🃏',d:'rád míchá a přehazuje řadu'},klidna:{n:'Vyrovnaná',i:'😌',d:'hraje bez zvláštních zálib'}};
+const PERS={strelec:{n:tr('Střelec','Shooter'),i:'🔫',d:tr('rád střílí a míří na cizí kachny','likes shooting and aiming at other ducks')},lovec:{n:tr('Lovec vůdce','Leader Hunter'),i:'👑',d:tr('jde po tom, kdo má nejvíc kachen','goes after whoever has the most ducks')},
+ opatrna:{n:tr('Opatrná','Careful'),i:'🛡️',d:tr('chrání a schovává svoje kachny','protects and hides her ducks')},sprymar:{n:tr('Šprýmař','Joker'),i:'🃏',d:tr('rád míchá a přehazuje řadu','likes shuffling and mixing up the line')},klidna:{n:tr('Vyrovnaná','Balanced'),i:'😌',d:tr('hraje bez zvláštních zálib','plays without any special habits')}};
 const BOT_PERS=['strelec','lovec','opatrna','sprymar','klidna'];   // Franta, Lojza, Božka, Venca, Jarmila
-const DIFFS={easy:{n:'Lehký',d:'Soupeři často hrají náhodně – hodí se pro děti a na první hry.'},normal:{n:'Střední',d:'Soupeři vybírají rozumné tahy, ale občas zaváhají.'},hard:{n:'Těžký',d:'Soupeři hlídají svoje kachny, jdou po tom, kdo vede, a hlavně po tobě.'}};
-const SPEEDS=[[1.6,'Pomalu'],[1,'Normálně'],[.55,'Rychle'],[.25,'Bleskově']];
+const DIFFS={easy:{n:tr('Lehký','Easy'),d:tr('Soupeři často hrají náhodně – hodí se pro děti a na první hry.','Opponents often play at random – good for kids and first games.')},normal:{n:tr('Střední','Medium'),d:tr('Soupeři vybírají rozumné tahy, ale občas zaváhají.','Opponents choose sensible moves but sometimes hesitate.')},hard:{n:tr('Těžký','Hard'),d:tr('Soupeři hlídají svoje kachny, jdou po tom, kdo vede, a hlavně po tobě.','Opponents guard their ducks, go after the leader – and especially after you.')}};
+const SPEEDS=[[1.6,tr('Pomalu','Slow')],[1,tr('Normálně','Normal')],[.55,tr('Rychle','Fast')],[.25,tr('Bleskově','Lightning')]];
 let botGo=null;
 function persOf(pl){return pl&&!pl.human?(pl.pers||BOT_PERS[BOTS.indexOf(pl.name)]||'klidna'):null}
 function spd(){return +cfg.speed||1}
@@ -2308,23 +2353,23 @@ function aiChoose(p,diff,pers){
 }
 /* ťuknutí přeskočí čekání na tah soupeře */
 document.addEventListener('pointerdown',e=>{if(botGo&&e.target.closest&&e.target.closest('.oppbig,#board,.pond,.hand,#hand'))botGo()},true);
-{const _os=oppShow;oppShow=function(p,t){_os(p,t);const w=document.querySelector('.oppbig');if(w&&FX.anim){const h=document.createElement('div');h.className='skiphint';h.textContent='ťukni = přeskočit';w.appendChild(h)}}}
+{const _os=oppShow;oppShow=function(p,t){_os(p,t);const w=document.querySelector('.oppbig');if(w&&FX.anim){const h=document.createElement('div');h.className='skiphint';h.textContent=tr('ťukni = přeskočit','tap = skip');w.appendChild(h)}}}
 /* ---------- portréty, hlášky, banner, vítězná obrazovka ---------- */
 const PACC={strelec:['cowboy'],lovec:['crown'],opatrna:['army'],sprymar:['party'],klidna:['shades']};
 function portrait(q){const pl=S&&S.players[q];if(!pl)return'';const ps=persOf(pl);
  return `<svg class="ptr" viewBox="-5 -19 74 74">${duckGC(COLS[pl.c].h)}${(PACC[ps]||[]).map(a=>ACC[a]).join('')}</svg>`}
 const QUIPS={
- strelec:{shot:['Mám tě na mušce!','Bum a hotovo.','Tahle je moje!'],aim:['Zamířeno…','Nehýbej se!'],other:['Hmm…','Jen počkej.'],hit:['Trefa! 😎','Další do sbírky!'],ouch:['Au! To si vrátím!','Hej, to bolí!']},
- lovec:{shot:['Na vůdce!','Kdo vede, padá.'],aim:['Ty jsi moc velká ryba…','Zaměřuju šampiona.'],other:['Mám plán.','Trpělivost…'],hit:['Koruna padá! 👑','Tak, srovnáno.'],ouch:['Drzost!','Na krále se nestřílí!']},
- opatrna:{shot:['Promiň, musím…','Nerada, ale…'],aim:['Jen pro jistotu.'],other:['Hlavně opatrně.','Schovat, schovat!'],hit:['Jejda, trefila jsem!'],ouch:['Moje kachnička! 😢','Ale ne…']},
- sprymar:{shot:['Prásk, cha cha!','Překvápko!'],aim:['Ťuk ťuk!','Kdo je tam?'],other:['Zamícháme to! 🎲','Hopla!','Tadá!'],hit:['Bum! Cha cha!','To byla rána, co?'],ouch:['Haha… to nebylo vtipný.','Au, cha… au.']},
- klidna:{shot:['V klidu…','Bez emocí.'],aim:['Pomalu a jistě.'],other:['Žádný stres.','Ommm… 🧘'],hit:['Tak.','Hotovo.'],ouch:['To se stává.','Klid, jen klid.']}};
+ strelec:{shot:[tr('Mám tě na mušce!','Got you in my sights!'),tr('Bum a hotovo.','Bang, done.'),tr('Tahle je moje!','This one’s mine!')],aim:[tr('Zamířeno…','Aimed…'),tr('Nehýbej se!','Don’t move!')],other:['Hmm…',tr('Jen počkej.','Just you wait.')],hit:[tr('Trefa! 😎','Hit! 😎'),tr('Další do sbírky!','Another one for the collection!')],ouch:[tr('Au! To si vrátím!','Ow! I’ll pay you back!'),tr('Hej, to bolí!','Hey, that hurts!')]},
+ lovec:{shot:[tr('Na vůdce!','Get the leader!'),tr('Kdo vede, padá.','Whoever leads, falls.')],aim:[tr('Ty jsi moc velká ryba…','You’re too big a fish…'),tr('Zaměřuju šampiona.','Aiming at the champion.')],other:[tr('Mám plán.','I have a plan.'),tr('Trpělivost…','Patience…')],hit:[tr('Koruna padá! 👑','The crown falls! 👑'),tr('Tak, srovnáno.','There, evened out.')],ouch:[tr('Drzost!','The nerve!'),tr('Na krále se nestřílí!','You don’t shoot the king!')]},
+ opatrna:{shot:[tr('Promiň, musím…','Sorry, I have to…'),tr('Nerada, ale…','I don’t like it, but…')],aim:[tr('Jen pro jistotu.','Just to be safe.')],other:[tr('Hlavně opatrně.','Carefully now.'),tr('Schovat, schovat!','Hide, hide!')],hit:[tr('Jejda, trefila jsem!','Oops, I hit it!')],ouch:[tr('Moje kachnička! 😢','My little duck! 😢'),tr('Ale ne…','Oh no…')]},
+ sprymar:{shot:[tr('Prásk, cha cha!','Bang, ha ha!'),tr('Překvápko!','Surprise!')],aim:[tr('Ťuk ťuk!','Knock knock!'),tr('Kdo je tam?','Who’s there?')],other:[tr('Zamícháme to! 🎲','Let’s mix it up! 🎲'),tr('Hopla!','Whoops!'),tr('Tadá!','Ta-da!')],hit:[tr('Bum! Cha cha!','Boom! Ha ha!'),tr('To byla rána, co?','That was a bang, huh?')],ouch:[tr('Haha… to nebylo vtipný.','Haha… that wasn’t funny.'),tr('Au, cha… au.','Ow, ha… ow.')]},
+ klidna:{shot:[tr('V klidu…','Easy now…'),tr('Bez emocí.','No emotions.')],aim:[tr('Pomalu a jistě.','Slow and steady.')],other:[tr('Žádný stres.','No stress.'),'Ommm… 🧘'],hit:[tr('Tak.','There.'),tr('Hotovo.','Done.')],ouch:[tr('To se stává.','It happens.'),tr('Klid, jen klid.','Calm, just calm.')]}};
 const pick=a=>a[Math.random()*a.length|0];
 function quip(q,kind){const pl=S&&S.players[q];const Q=pl&&QUIPS[persOf(pl)];return Q&&Q[kind]?pick(Q[kind]):''}
 function chipSay(q,txt,delay=0){if(!txt)return;setTimeout(()=>{const ch=$('players')&&$('players').children[q];if(!ch)return;const r=ch.getBoundingClientRect();
  const b=document.createElement('div');b.className='otip csay';b.textContent=txt;b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.bottom+8)+'px';document.body.appendChild(b);
  setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),260)},1900)},delay)}
-function turnBanner(){if(!FX.anim||!S||S.over)return;document.querySelectorAll('.tbanner').forEach(x=>x.remove());const b=document.createElement('div');b.className='tbanner';b.innerHTML='<span>TVŮJ TAH!</span>';document.body.appendChild(b);
+function turnBanner(){if(!FX.anim||!S||S.over)return;document.querySelectorAll('.tbanner').forEach(x=>x.remove());const b=document.createElement('div');b.className='tbanner';b.innerHTML=tr('<span>TVŮJ TAH!</span>','<span>YOUR TURN!</span>');document.body.appendChild(b);
  b.animate([{transform:'translate(-50%,-50%) scale(.3) rotate(-14deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.12) rotate(-5deg)',opacity:1,offset:.22},{transform:'translate(-50%,-50%) scale(1) rotate(-5deg)',opacity:1,offset:.75},{transform:'translate(-50%,-80%) scale(.9) rotate(-5deg)',opacity:0}],{duration:1150,easing:'ease-out',fill:'forwards'}).finished.then(()=>b.remove());
  try{tone(660,.09,'triangle',.08,0);tone(880,.12,'triangle',.08,.09)}catch(e){}}
 function confetti(n=80){if(!FX.anim)return;const C=['#facc15','#3b82f6','#22c55e','#ec4899','#f97316','#a855f7','#fff'];
@@ -2339,25 +2384,25 @@ function podiumHTML(w){if(!S)return'';const order=[];if(w!=null)order.push(w);(S
 /* ---------- statistiky a odznaky ---------- */
 let TESTING=false;const STKEY='kachnyStats';
 const BADGES=[
- ['first','🦆','První lov','Vyhraj svou první hru.'],
- ['hunt3','🎯','Lovec','Zastřel 3 kachny v jedné hře.'],
- ['double','💥','Dvě jednou ranou','Zastřel 2 kachny jedním tahem.'],
- ['untouched','🛡️','Nedotknutelný','Vyhraj bez ztráty jediné kachny.'],
- ['close','😅','O chlup','Vyhraj s poslední kachnou.'],
- ['streak3','🔥','Série','Vyhraj 3 hry v řadě.'],
- ['hard','🏆','Mistr rybníka','Vyhraj na těžkou obtížnost.'],
- ['all5','👑','Proti všem','Vyhraj proti 5 soupeřům.'],
- ['storm','⛈️','Přežil bouřku','Vyhraj se zapnutým Počasím.'],
- ['allexp','🎪','Velký lov','Vyhraj se všemi třemi rozšířeními.'],
- ['nohelp','🧠','Samouk','Vyhraj (aspoň střední) bez 💡 rady a ↩ vracení.'],
- ['tut','🎓','Absolvent','Dokonči výukovou hru.'],
- ['collect','🃏','Sběratel','Zahraj všech 16 základních karet.'],
- ['games10','🏠','Stálý host','Odehraj 10 her.'],
- ['hundred','💯','Stovka','Zastřel celkem 100 kachen.']];
+ ['first','🦆',tr('První lov','First Hunt'),tr('Vyhraj svou první hru.','Win your first game.')],
+ ['hunt3','🎯',tr('Lovec','Hunter'),tr('Zastřel 3 kachny v jedné hře.','Shoot 3 ducks in one game.')],
+ ['double','💥',tr('Dvě jednou ranou','Two with One Shot'),tr('Zastřel 2 kachny jedním tahem.','Shoot 2 ducks in one move.')],
+ ['untouched','🛡️',tr('Nedotknutelný','Untouchable'),tr('Vyhraj bez ztráty jediné kachny.','Win without losing a single duck.')],
+ ['close','😅',tr('O chlup','By a Feather'),tr('Vyhraj s poslední kachnou.','Win with your last duck.')],
+ ['streak3','🔥',tr('Série','Streak'),tr('Vyhraj 3 hry v řadě.','Win 3 games in a row.')],
+ ['hard','🏆',tr('Mistr rybníka','Pond Master'),tr('Vyhraj na těžkou obtížnost.','Win on hard difficulty.')],
+ ['all5','👑',tr('Proti všem','Against All'),tr('Vyhraj proti 5 soupeřům.','Win against 5 opponents.')],
+ ['storm','⛈️',tr('Přežil bouřku','Storm Survivor'),tr('Vyhraj se zapnutým Počasím.','Win with Weather turned on.')],
+ ['allexp','🎪',tr('Velký lov','Big Hunt'),tr('Vyhraj se všemi třemi rozšířeními.','Win with all three expansions.')],
+ ['nohelp','🧠',tr('Samouk','Self-taught'),tr('Vyhraj (aspoň střední) bez 💡 rady a ↩ vracení.','Win (at least medium) without 💡 hints and ↩ undo.')],
+ ['tut','🎓',tr('Absolvent','Graduate'),tr('Dokonči výukovou hru.','Finish the tutorial.')],
+ ['collect','🃏',tr('Sběratel','Collector'),tr('Zahraj všech 16 základních karet.','Play all 16 base cards.')],
+ ['games10','🏠',tr('Stálý host','Regular Guest'),tr('Odehraj 10 her.','Play 10 games.')],
+ ['hundred','💯',tr('Stovka','Hundred'),tr('Zastřel celkem 100 kachen.','Shoot 100 ducks in total.')]];
 function stLoad(){let o=null;try{o=JSON.parse(lsGet(STKEY)||'null')}catch(e){}return Object.assign({games:0,wins:0,streak:0,best:0,hits:0,lost:0,places:{},diff:{},cards:{},maxKill:0,badges:{}},o||{})}
 function stSave(o){lsSet(STKEY,JSON.stringify(o))}
 function unlockOne(id){if(TESTING)return;const o=stLoad();if(o.badges[id])return;o.badges[id]=Date.now();stSave(o);badgeToast(id)}
-function badgeToast(id){const b=BADGES.find(x=>x[0]===id);if(!b)return;const t=document.createElement('div');t.className='btoast';t.innerHTML=`<b>${b[1]}</b><span>Nový odznak<br><strong>${b[2]}</strong></span>`;document.body.appendChild(t);sfx('win');setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),400)},2600)}
+function badgeToast(id){const b=BADGES.find(x=>x[0]===id);if(!b)return;const t=document.createElement('div');t.className='btoast';t.innerHTML=tr(`<b>${b[1]}</b><span>Nový odznak<br><strong>${b[2]}</strong></span>`,`<b>${b[1]}</b><span>New badge<br><strong>${b[2]}</strong></span>`);document.body.appendChild(t);sfx('win');setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),400)},2600)}
 function recordGame(w){
  if(TESTING||!S||S.tut||!S.st)return null;const o=stLoad(),g=S.st,win=w===0,n=S.players.length;
  let place=1;if(!win){const ix=(S.elim||[]).indexOf(0);place=ix<0?1:n-ix}
@@ -2371,23 +2416,30 @@ function recordGame(w){
  const fresh=[];Object.entries(test).forEach(([id,ok])=>{if(ok&&!o.badges[id]){o.badges[id]=Date.now();fresh.push(id)}});
  stSave(o);return{o,fresh,place,n,win,g}}
 function overStats(r){const el=$('overStats');if(!r){el.innerHTML='';return}
- el.innerHTML=`<div class="ostl">${r.win?`🔥 Série výher: <b>${r.o.streak}</b>`:`Umístění: <b>${r.place}. z ${r.n}</b>`} · 🎯 Tvoje zásahy: <b>${r.g.hits}</b></div>`+
- (r.fresh.length?`<div class="ostl">🏅 ${r.fresh.length>1?'Nové odznaky':'Nový odznak'}!</div><div class="onew">${r.fresh.map(id=>{const b=BADGES.find(x=>x[0]===id);return `<span class="bdg on"><b>${b[1]}</b><i>${b[2]}</i></span>`}).join('')}</div>`:'')}
+ el.innerHTML=tr(`<div class="ostl">${r.win?`🔥 Série výher: <b>${r.o.streak}</b>`:`Umístění: <b>${r.place}. z ${r.n}</b>`} · 🎯 Tvoje zásahy: <b>${r.g.hits}</b></div>`,`<div class="ostl">${r.win?`🔥 Win streak: <b>${r.o.streak}</b>`:`Place: <b>${r.place}. of ${r.n}</b>`} · 🎯 Your hits: <b>${r.g.hits}</b></div>`)+
+ (r.fresh.length?tr(`<div class="ostl">🏅 ${r.fresh.length>1?'Nové odznaky':'Nový odznak'}!</div><div class="onew">${r.fresh.map(id=>{const b=BADGES.find(x=>x[0]===id);return `<span class="bdg on"><b>${b[1]}</b><i>${b[2]}</i></span>`}).join('')}</div>`,`<div class="ostl">🏅 ${r.fresh.length>1?'New badges':'New badge'}!</div><div class="onew">${r.fresh.map(id=>{const b=BADGES.find(x=>x[0]===id);return `<span class="bdg on"><b>${b[1]}</b><i>${b[2]}</i></span>`}).join('')}</div>`):'')}
 function openStats(){ac();sfx('click');const o=stLoad(),pct=o.games?Math.round(o.wins/o.games*100):0;
  const fav=Object.entries(o.cards).sort((a,b)=>b[1]-a[1]).slice(0,3);
  const nb=Object.keys(o.badges).length;
- $('stBody').innerHTML=`<div class="stgrid">
+ $('stBody').innerHTML=tr(`<div class="stgrid">
   <div><b>${o.games}</b><i>odehraných her</i></div><div><b>${o.wins}</b><i>výher (${pct} %)</i></div>
   <div><b>${o.streak}</b><i>série teď · nejlepší ${o.best}</i></div><div><b>${o.hits}</b><i>zastřelených kachen</i></div>
   <div><b>${o.lost}</b><i>tvých ztracených kachen</i></div><div><b>${o.maxKill}</b><i>nejvíc kachen jednou ranou</i></div></div>
   ${o.games?`<div class="sp-sec">🎚️ Podle obtížnosti</div><div class="stdif">${Object.entries(DIFFS).map(([k,v])=>{const x=o.diff[k]||{g:0,w:0};return `<span>${v.n}: <b>${x.w}/${x.g}</b></span>`}).join('')}</div>`:''}
   ${fav.length?`<div class="sp-sec">🃏 Nejoblíbenější karty</div><div class="stfav">${fav.map(([t,c])=>`<span>${CARDS[t]?CARDS[t].i+' '+CARDS[t].n:t} <b>${c}×</b></span>`).join('')}</div>`:''}
   <div class="sp-sec">🏅 Odznaky ${nb}/${BADGES.length}</div>
-  <div class="bgrid">${BADGES.map(([id,ic,n,d])=>{const t=o.badges[id];return `<div class="bdg ${t?'on':''}" title="${d}"><b>${t?ic:'🔒'}</b><i>${n}</i><small>${d}${t?'<br>✔ '+new Date(t).toLocaleDateString('cs-CZ'):''}</small></div>`}).join('')}</div>`;
- $('bStReset').textContent='🗑 Vynulovat';$('bStReset').dataset.c='';$('statov').classList.remove('hide')}
+  <div class="bgrid">${BADGES.map(([id,ic,n,d])=>{const t=o.badges[id];return `<div class="bdg ${t?'on':''}" title="${d}"><b>${t?ic:'🔒'}</b><i>${n}</i><small>${d}${t?'<br>✔ '+new Date(t).toLocaleDateString('cs-CZ'):''}</small></div>`}).join('')}</div>`,`<div class="stgrid">
+  <div><b>${o.games}</b><i>games played</i></div><div><b>${o.wins}</b><i>wins (${pct} %)</i></div>
+  <div><b>${o.streak}</b><i>streak now · best ${o.best}</i></div><div><b>${o.hits}</b><i>ducks shot</i></div>
+  <div><b>${o.lost}</b><i>of your ducks lost</i></div><div><b>${o.maxKill}</b><i>most ducks in one shot</i></div></div>
+  ${o.games?`<div class="sp-sec">🎚️ By difficulty</div><div class="stdif">${Object.entries(DIFFS).map(([k,v])=>{const x=o.diff[k]||{g:0,w:0};return `<span>${v.n}: <b>${x.w}/${x.g}</b></span>`}).join('')}</div>`:''}
+  ${fav.length?`<div class="sp-sec">🃏 Favourite cards</div><div class="stfav">${fav.map(([t,c])=>`<span>${CARDS[t]?CARDS[t].i+' '+CARDS[t].n:t} <b>${c}×</b></span>`).join('')}</div>`:''}
+  <div class="sp-sec">🏅 Badges ${nb}/${BADGES.length}</div>
+  <div class="bgrid">${BADGES.map(([id,ic,n,d])=>{const t=o.badges[id];return `<div class="bdg ${t?'on':''}" title="${d}"><b>${t?ic:'🔒'}</b><i>${n}</i><small>${d}${t?'<br>✔ '+new Date(t).toLocaleDateString('en-GB'):''}</small></div>`}).join('')}</div>`);
+ $('bStReset').textContent=tr('🗑 Vynulovat','🗑 Reset');$('bStReset').dataset.c='';$('statov').classList.remove('hide')}
 function closeStats(){$('statov').classList.add('hide')}
 $('bStats').onclick=openStats;$('bStX').onclick=closeStats;$('bStClose').onclick=closeStats;
-$('bStReset').onclick=()=>{const b=$('bStReset');if(b.dataset.c){lsDel(STKEY);sfx('swish');openStats();return}b.dataset.c='1';b.textContent='Opravdu smazat?';sfx('error');setTimeout(()=>{b.dataset.c='';b.textContent='🗑 Vynulovat'},3000)};
+$('bStReset').onclick=()=>{const b=$('bStReset');if(b.dataset.c){lsDel(STKEY);sfx('swish');openStats();return}b.dataset.c='1';b.textContent=tr('Opravdu smazat?','Really delete?');sfx('error');setTimeout(()=>{b.dataset.c='';b.textContent=tr('🗑 Vynulovat','🗑 Reset')},3000)};
 /* ---------- výuková hra ---------- */
 let TUT=null;
 function placeK(j,pred,lock){const R=S.row;if(pred(R[j].k))return;
@@ -2401,20 +2453,20 @@ function startTutorial(){
  const opp=k=>k.t==='d'&&k.c===1,me=k=>k.t==='d'&&k.c===0;
  placeK(1,opp,[]);placeK(3,me,[1]);placeK(0,me,[1,3]);placeK(4,k=>k.t==='w',[0,1,3]);
  S.hands[0]=['aim','fire','march'];S.hands[1]=['aim','aim','aim'];
- S.log=['🎓 Výuková hra – hraješ proti Frantovi.'];
+ S.log=[tr('🎓 Výuková hra – hraješ proti Frantovi.','🎓 Tutorial – you’re playing against Franta.')];
  TUT={step:0};$('start').classList.add('hide');render();
 }
 const TSTEPS=[
- {t:()=>`Vítej u rybníka! Tvoje kachny jsou ${cn(0).toLowerCase()} – podívej se nahoru na svůj štítek. Malé kachničky vedle jména jsou tvoje životy.`,hl:()=>document.querySelector('.players .chip'),next:1},
- {t:()=>'Tohle je rybník: řada 6 karet. Kachny plují doleva a nad každou kartou je místo pro zaměřovač. Na kartách nejsou jména – svou barvu si musíš pamatovat.',hl:()=>$('board'),next:1},
- {t:()=>'Dole máš 3 akční karty. Ťukni na kartu Zamířit!',hl:()=>handOf('aim'),go:()=>ui.detail!=null&&S.hands[0][ui.detail]==='aim'||ui.card!=null},
- {t:()=>'Karta se zvětšila a ukazuje, co umí. Dej ▶ Zahrát.',hl:()=>document.querySelector('#detail [data-d="play"]'),go:()=>ui.card!=null,back:()=>ui.detail==null&&ui.card==null?2:null},
- {t:()=>`Teď ťukni na 2. pole s ${cn(1).toLowerCase()} kachnou – ta patří Frantovi.`,hl:()=>colEl(1),go:()=>S.aim[1],back:()=>ui.card==null&&!S.aim[1]?2:null},
- {t:()=>'Výborně, kachna je zaměřená! 🎯 Teď hraje Franta. Ťuknutím na rybník jeho tah urychlíš.',hl:()=>null,go:()=>myTurn()},
- {t:()=>'Jsi zase na tahu. Zaměřenou kachnu teď zastřel – ťukni na Vystřelit! a dej ▶ Zahrát.',hl:()=>ui.detail!=null?document.querySelector('#detail [data-d="play"]'):handOf('fire'),go:()=>ui.card!=null&&S.hands[0][ui.card]==='fire',skip:()=>tutTarget()<0||!S.hands[0].includes('fire')},
- {t:()=>'Ťukni na zaměřenou kachnu.',hl:()=>colEl(tutTarget()),go:()=>S.dead[1]>0,back:()=>ui.card==null&&S.dead[1]===0?6:null},
- {t:()=>'Trefa! 💥 Franta přišel o kachnu – u jeho jména teď jedna kachnička zešedla.',hl:()=>document.querySelectorAll('.players .chip')[1],next:1},
- {t:()=>'Pár rad na cestu: 🚶 Kachní pochod posune celou řadu, 🌿 úkryty a štíty chrání, 💡 Rada ti poradí nejlepší tah a ↩ Zpět vrátí tvůj poslední tah. Vyhraje ten, komu zůstanou kachny. Hodně štěstí!',hl:()=>$('actions'),next:1,last:1}];
+ {t:()=>tr(`Vítej u rybníka! Tvoje kachny jsou ${cn(0).toLowerCase()} – podívej se nahoru na svůj štítek. Malé kachničky vedle jména jsou tvoje životy.`,`Welcome to the pond! Your ducks are ${cn(0).toLowerCase()} – look up at your name tag. The little ducklings next to your name are your lives.`),hl:()=>document.querySelector('.players .chip'),next:1},
+ {t:()=>tr('Tohle je rybník: řada 6 karet. Kachny plují doleva a nad každou kartou je místo pro zaměřovač. Na kartách nejsou jména – svou barvu si musíš pamatovat.','This is the pond: a line of 6 cards. Ducks swim to the left and above each card there’s room for an aimer. The cards have no names – you have to remember your colour.'),hl:()=>$('board'),next:1},
+ {t:()=>tr('Dole máš 3 akční karty. Ťukni na kartu Zamířit!','Down below you have 3 action cards. Tap the Take Aim! card.'),hl:()=>handOf('aim'),go:()=>ui.detail!=null&&S.hands[0][ui.detail]==='aim'||ui.card!=null},
+ {t:()=>tr('Karta se zvětšila a ukazuje, co umí. Dej ▶ Zahrát.','The card got bigger and shows what it does. Press ▶ Play.'),hl:()=>document.querySelector('#detail [data-d="play"]'),go:()=>ui.card!=null,back:()=>ui.detail==null&&ui.card==null?2:null},
+ {t:()=>tr(`Teď ťukni na 2. pole s ${cn(1).toLowerCase()} kachnou – ta patří Frantovi.`,`Now tap field 2 with the ${cn(1).toLowerCase()} duck – it belongs to Franta.`),hl:()=>colEl(1),go:()=>S.aim[1],back:()=>ui.card==null&&!S.aim[1]?2:null},
+ {t:()=>tr('Výborně, kachna je zaměřená! 🎯 Teď hraje Franta. Ťuknutím na rybník jeho tah urychlíš.','Well done, the duck is aimed at! 🎯 Now Franta plays. Tap the pond to speed up his move.'),hl:()=>null,go:()=>myTurn()},
+ {t:()=>tr('Jsi zase na tahu. Zaměřenou kachnu teď zastřel – ťukni na Vystřelit! a dej ▶ Zahrát.','Your turn again. Now shoot the aimed duck – tap Fire! and press ▶ Play.'),hl:()=>ui.detail!=null?document.querySelector('#detail [data-d="play"]'):handOf('fire'),go:()=>ui.card!=null&&S.hands[0][ui.card]==='fire',skip:()=>tutTarget()<0||!S.hands[0].includes('fire')},
+ {t:()=>tr('Ťukni na zaměřenou kachnu.','Tap the aimed duck.'),hl:()=>colEl(tutTarget()),go:()=>S.dead[1]>0,back:()=>ui.card==null&&S.dead[1]===0?6:null},
+ {t:()=>tr('Trefa! 💥 Franta přišel o kachnu – u jeho jména teď jedna kachnička zešedla.','Hit! 💥 Franta lost a duck – one duckling next to his name turned grey.'),hl:()=>document.querySelectorAll('.players .chip')[1],next:1},
+ {t:()=>tr('Pár rad na cestu: 🚶 Kachní pochod posune celou řadu, 🌿 úkryty a štíty chrání, 💡 Rada ti poradí nejlepší tah a ↩ Zpět vrátí tvůj poslední tah. Vyhraje ten, komu zůstanou kachny. Hodně štěstí!','A few tips for the road: 🚶 Duck March moves the whole line, 🌿 covers and shields protect, 💡 Hint suggests the best move and ↩ Undo takes back your last move. Whoever still has ducks wins. Good luck!'),hl:()=>$('actions'),next:1,last:1}];
 function handOf(t){const i=S.hands[0].indexOf(t);return i<0?null:$('hand').querySelector(`[data-h="${i}"]`)}
 function colEl(i){return i<0?null:$('board').querySelector(`.col[data-i="${i}"] .card`)}
 function tutTarget(){for(let i=0;i<6;i++){const s=S.row[i];if(S.aim[i]&&s.k.t==='d'&&s.k.c===1&&s.cv==null)return i}return -1}
@@ -2430,7 +2482,7 @@ function coachTick(){
  const el=st.hl&&st.hl();if(el)el.classList.add('coach-hl');
  let c=document.querySelector('.coach');const key=TUT.step+':'+st.t();
  if(!c||c.dataset.k!==key){if(c)c.remove();c=document.createElement('div');c.className='coach';c.dataset.k=key;
-  c.innerHTML=`<span class="cdk">${duckSVG('#facc15')}</span><div>${st.t()}</div><div class="cbt"><button class="cskip" type="button">Ukončit výuku</button>${st.next?`<button class="btn ok" type="button" data-n>${st.last?'Hrát!':'Dál ▸'}</button>`:''}</div>`;
+  c.innerHTML=tr(`<span class="cdk">${duckSVG('#facc15')}</span><div>${st.t()}</div><div class="cbt"><button class="cskip" type="button">Ukončit výuku</button>${st.next?`<button class="btn ok" type="button" data-n>${st.last?'Hrát!':'Dál ▸'}</button>`:''}</div>`,`<span class="cdk">${duckSVG('#facc15')}</span><div>${st.t()}</div><div class="cbt"><button class="cskip" type="button">End tutorial</button>${st.next?`<button class="btn ok" type="button" data-n>${st.last?'Play!':'Next ▸'}</button>`:''}</div>`);
   document.body.appendChild(c);
   c.querySelector('.cskip').onclick=()=>{sfx('click');coachEnd()};
   const n=c.querySelector('[data-n]');if(n)n.onclick=()=>{sfx('click');if(st.last){coachEnd();unlockOne('tut');return}TUT.step++;coachTick()}}
@@ -2452,7 +2504,7 @@ function renderSetup2(){
  const others=COLS.map((_,i)=>i).filter(i=>i!==cfg.color);
  $('persList').innerHTML=BOTS.slice(0,cfg.opp).map((b,i)=>{const P=PERS[BOT_PERS[i]];return `<div class="prow"><span class="pd2">${duckSVG(COLS[others[i]].h)}</span><b>${b}</b><span class="pi">${P.i}</span><span><b style="font-size:15px">${P.n}</b> – ${P.d}</span></div>`}).join('');
  cfg.exp=cfg.exp||{};$('expRow').innerHTML=Object.entries(EXPS).map(([k,e])=>`<button class="opt ${cfg.exp[k]?'on':''}" data-ex="${k}">${e.i} ${e.n}<small>${e.d}</small></button>`).join('');
- const en=Object.keys(EXPS).filter(k=>cfg.exp[k]);$('expHint').textContent=en.length?`Zapnuto: ${en.map(k=>EXPS[k].n).join(', ')} – přidá ${en.reduce((a,k)=>a+Object.values(CARDS).filter(c=>c.x===k).reduce((s,c)=>s+c.c,0),0)} karet do balíčku akcí. Platí od nové hry.`:'Hraje se jen se základními kartami (52 akčních karet).';
+ const en=Object.keys(EXPS).filter(k=>cfg.exp[k]);$('expHint').textContent=en.length?tr(`Zapnuto: ${en.map(k=>EXPS[k].n).join(', ')} – přidá ${en.reduce((a,k)=>a+Object.values(CARDS).filter(c=>c.x===k).reduce((s,c)=>s+c.c,0),0)} karet do balíčku akcí. Platí od nové hry.`,`On: ${en.map(k=>EXPS[k].n).join(', ')} – adds ${en.reduce((a,k)=>a+Object.values(CARDS).filter(c=>c.x===k).reduce((s,c)=>s+c.c,0),0)} cards to the action deck. Applies from a new game.`):tr('Hraje se jen se základními kartami (52 akčních karet).','Only the base cards are used (52 action cards).');
  document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{sfx('click');cfg.exp={...cfg.exp,[b.dataset.ex]:!cfg.exp[b.dataset.ex]};saveCfg();renderSetup()});
  document.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{sfx('click');cfg.diff=b.dataset.df;saveCfg();renderSetup()});
  document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{sfx('click');cfg.speed=+b.dataset.sp;saveCfg();renderSetup()});
@@ -2476,6 +2528,8 @@ function splashAt(col,delay){if(!FX.anim)return;setTimeout(()=>{if(!col.isConnec
 function musDuck(){const f=MUS&&MUS.fade;if(!f||!AC)return;const t=AC.currentTime,v=.45;try{f.gain.cancelScheduledValues(t);f.gain.setValueAtTime(Math.max(f.gain.value,.0001),t);f.gain.setTargetAtTime(v*.25,t+.05,.04);f.gain.setTargetAtTime(v,t+1.3,.25)}catch(e){}}
 
 envPick();envApply();sceneInit();sceneMode();cfgChip();sndIc();
+if($('bLang')){$('bLang').textContent=LANG==='en'?'🇨🇿 Čeština':'🇬🇧 English';$('bLang').onclick=()=>{sfx('click');setLang(LANG==='en'?'cs':'en')}}
+try{renderUpd()}catch(e){}
 {const n=+new URLSearchParams(location.search).get('test');if(n>0)setTimeout(()=>runSelfTest(Math.min(n,2000)),300)}
 if(!/[?&]nosplash/.test(location.search))splashShow();
 </script>
