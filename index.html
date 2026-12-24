@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Střelené kachny v0.19.0</title>
-<meta name="version" content="0.19.0">
+<title>Střelené kachny v0.19.1</title>
+<meta name="version" content="0.19.1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -555,7 +555,7 @@ body.ks-game #kscene{filter:saturate(.75) brightness(.97)}
 @keyframes ksXh{0%,55%{transform:translate(320px,600px);opacity:0}62%{opacity:.9}75%{transform:translate(170px,640px);opacity:.9}82%{transform:translate(185px,630px) scale(.85);opacity:.9}90%,100%{transform:translate(185px,630px);opacity:0}}
 .ks-reed{animation:ksReed 5s ease-in-out infinite alternate;transform-origin:200px 800px}
 @keyframes ksReed{to{transform:skewX(-2deg)}}
-/* prostředí: denní doba, počasí, paralaxa (v0.19.0) */
+/* prostředí: denní doba, počasí, paralaxa (v0.19.1) */
 .lay-far,.lay-mid,.lay-near{transition:transform .35s ease-out}
 .lay-far{transform:translate(calc(var(--px,0)*4px),calc(var(--py,0)*3px))}
 .lay-mid{transform:translate(calc(var(--px,0)*10px),calc(var(--py,0)*5px))}
@@ -806,12 +806,27 @@ html.noanim .col.fog .card::after{animation:none}
 .splash{position:absolute;left:0;right:0;bottom:0;top:auto;height:auto;aspect-ratio:3/4;pointer-events:none;z-index:4}
 .splash svg{width:100%;height:100%;display:block;overflow:visible}
 .splash .drop,.splash .ring{transform-box:fill-box;transform-origin:center}
+
+/* v0.19.1: komiksové přepínače a rozbalovací nabídky */
+.sw2{width:50px;height:28px;flex:0 0 auto}
+.sw2 span{background:#fffbea;border:2.5px solid #111;border-radius:16px;box-shadow:2px 2px 0 #111}
+.sw2 span::before{left:2px;top:2px;width:18px;height:18px;border:2.5px solid #111;background:#cbd5e1;box-shadow:none;transition:transform .18s,background .18s}
+.sw2 input:checked+span{background:#ffe14d}
+.sw2 input:checked+span::before{transform:translateX(22px);background:#fff}
+.sw2 input:focus-visible+span{outline:3px solid #ff3d7f;outline-offset:2px}
+#sndov select,#cfgov select{appearance:none;-webkit-appearance:none;font:17px Bangers,Impact,sans-serif;letter-spacing:.5px;color:#111;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center/12px 8px;border:2.5px solid #111;border-radius:9px;box-shadow:2px 2px 0 #111;padding:3px 28px 3px 10px;max-width:58%;cursor:pointer}
+.sp-row,#sndov .sp-row{grid-template-columns:54px 1fr 92px 42px}
+.sp-row input[type=range]{-webkit-appearance:none;appearance:none;height:12px;background:#fffbea;border:2.2px solid #111;border-radius:8px;box-shadow:1.5px 1.5px 0 #111;cursor:pointer}
+.sp-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#ffe14d;border:2.5px solid #111;box-shadow:1.5px 1.5px 0 #111}
+.sp-row input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#ffe14d;border:2.5px solid #111}
+.sp-row input[type=range]::-moz-range-progress{background:#ffe14d;height:8px;border-radius:6px}
+#sndov select:focus-visible,#cfgov select:focus-visible{outline:3px solid #ff3d7f;outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="wrap">
  <header>
-  <h1 class="gtitle">Střelené kachny<span class="ver">v0.19.0</span></h1>
+  <h1 class="gtitle">Střelené kachny<span class="ver">v0.19.1</span></h1>
   <div style="display:flex;gap:6px">
    <div class="sndwrap"><button class="btn sm" id="bSound" title="Nastavení (podrž = ztlumit zvuk)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7" fill="#cbd5e1"/><path d="M12 1.8v3.4M12 18.8v3.4M1.8 12h3.4M18.8 12h3.4M4.8 4.8l2.4 2.4M16.8 16.8l2.4 2.4M4.8 19.2l2.4-2.4M16.8 7.2l2.4-2.4" stroke-width="3"/><circle cx="12" cy="12" r="2.8" fill="#fff"/></svg></button></div>
    <button class="btn sm" id="bFull" title="Celá obrazovka"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg></button>
@@ -836,7 +851,7 @@ html.noanim .col.fog .card::after{animation:none}
 
 <div class="overlay menu" id="start">
  <div class="mwrap">
-  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.19.0</span></div></div>
+  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.19.1</span></div></div>
   <div id="updWrap"></div>
   <div id="contWrap"></div>
   <button class="btn big ok" id="bStart">🦆 Nová hra – do rybníka!</button>
@@ -850,7 +865,7 @@ html.noanim .col.fog .card::after{animation:none}
    <button class="mtile" id="bOrient" type="button"></button>
    <button class="mtile dk" id="bQuit" type="button"><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5h11V21" fill="#b45309"/><path d="M2.5 21h19"/><circle cx="13" cy="12.5" r="1.1" fill="#facc15"/><path d="M16 7l4-1v14l-4 1" fill="#78350f"/></svg></span><span class="tl">Konec</span></button>
   </div>
-  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.19.0 · novinky</button> · <button class="vbtn" id="bLang" type="button">🇬🇧 English</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
+  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.19.1 · novinky</button> · <button class="vbtn" id="bLang" type="button">🇬🇧 English</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
  </div>
 </div>
 
@@ -889,7 +904,7 @@ html.noanim .col.fog .card::after{animation:none}
 <div class="overlay hide" id="updov">
  <div class="panel" style="text-align:center">
   <h2>⬇️ Aktualizace</h2>
-  <p>Nainstalovaná verze: <b id="updCur">0.19.0</b></p>
+  <p>Nainstalovaná verze: <b id="updCur">0.19.1</b></p>
   <label class="tog" style="margin:8px 0"><input type="checkbox" id="cUpd"> Kontrolovat nové verze</label>
   <p id="updMsg" style="min-height:22px;font-weight:600"></p>
   <h3 class="histh">📜 Historie verzí</h3>
@@ -924,7 +939,7 @@ html.noanim .col.fog .card::after{animation:none}
   <div class="cardlist" id="cardlist"></div>
   <h3>Konec hry</h3>
   <p>Hra končí, jakmile zbudou kachny jen jedinému hráči – ten vítězí.</p>
-  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Počty karet odpovídají originální hře. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.19.0</p>
+  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Počty karet odpovídají originální hře. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.19.1</p>
   <div class="rfoot" id="rFoot"><button class="btn" id="rPrev">◀ Zpět</button><div class="dots" id="rDots"></div><button class="btn pri" id="rNext">Dál ▶</button></div>
   <div class="actions center"><button class="btn pri" id="bCloseRules">Zavřít</button></div>
  </div>
@@ -950,7 +965,7 @@ html.noanim .col.fog .card::after{animation:none}
 </div>
 
 <script>
-/* ---------- jazyk / language (v0.19.0) ---------- */
+/* ---------- jazyk / language (v0.19.1) ---------- */
 const LANG=(()=>{try{const v=localStorage.getItem('kachnyLang');if(v==='cs'||v==='en')return v}catch(e){}const n=(navigator.language||'cs').toLowerCase();return n.startsWith('cs')||n.startsWith('sk')?'cs':'en'})();
 const tr=(c,e)=>LANG==='en'?e:c;
 const HTML_EN={"Střelené kachny": "Duck Shoot", "⬅ čelo řady (kachny plují doleva)": "⬅ front of the line (ducks swim left)", "📜 Záznam hry": "📜 Game log", "Zavřít": "Close", "STŘELENÉ": "DUCK", "KACHNY": "SHOOT", "KARETNÍ HRA ·": "CARD GAME ·", "🦆 Nová hra – do rybníka!": "🦆 New game – to the pond!", "Výuka": "Tutorial", "Úspěchy": "Achievements", "Pravidla": "Rules", "Nastavení": "Settings", "Na celou": "Full", "Konec": "Quit", "· rozehraná hra se uloží tlačítkem 🏠 i automaticky.": "· a game in progress is saved with 🏠 and automatically.", "🦆 Nastavení hry": "🦆 Game settings", "Tvoje jméno": "Your name", "Soupeři": "Opponents", "Barva tvých kachen": "Your duck colour", "Obtížnost": "Difficulty", "Rychlost soupeřů": "Opponent speed", "Rozšíření": "Expansions", "Tví soupeři": "Your opponents", "Hotovo": "Done", "⚙️ Nastavení": "⚙️ Settings", "Zvuk": "Sound", "Grafika": "Graphics", "Hra": "Game", "O hře": "About", "⬇️ Aktualizace": "⬇️ Updates", "Nainstalovaná verze:": "Installed version:", "Kontrolovat nové verze": "Check for new versions", "📜 Historie verzí": "📜 Version history", "🔄 Zkontrolovat teď": "🔄 Check now", "Bez tvého potvrzení se hra nikdy sama nezmění. Nová verze se nainstaluje jen tlačítkem „Aktualizovat“.": "The game never changes without your confirmation. A new version is installed only with the “Update” button.", "KONEC HRY": "GAME OVER", "Rozehraná hra je uložená. Teď můžeš okno nebo kartu zavřít.": "The game in progress is saved. You can close the window or tab now.", "↩ Zpět do menu": "↩ Back to menu", "Každý hráč má kachny jedné barvy (5 kusů na rybníce). Všechny kachny se zamíchají s 5 kartami vody do balíčku. Pod oblohou leží řada 6 karet – kachny plují zprava doleva, levé pole je čelo řady. Nad poli se pokládají zaměřovače – zaměřují": "Every player has ducks of one colour (5 on the pond). All ducks are shuffled with 5 water cards into a deck. Under the sky lies a line of 6 cards – ducks swim from right to left, the leftmost field is the front of the line. Aimers are placed above the fields – they aim at a", "pole": "field", ", ne konkrétní kachnu.": ", not at a particular duck.", "Tah": "Turn", "Zahraj právě jednu akční kartu – i když ti nepomůže nebo dokonce uškodí.": "Play exactly one action card – even if it doesn’t help you or even hurts you.", "Proveď její efekt.": "Carry out its effect.", "Doplň si ruku na 3 karty.": "Draw back up to 3 cards.", "Kartu smíš odhodit (a líznout si náhradní) jen tehdy, když žádnou kartu z ruky nelze smysluplně zahrát.": "You may discard a card (and draw a new one) only when no card in your hand can be played sensibly.", "Když je kachna zastřelena, karty za ní se posunou o pole dopředu a poslední pole se doplní z balíčku. Hráč bez kachen nemůže vyhrát, ale hraje dál a může střílet. Kachny odplavené Kachním pochodem se vracejí do balíčku – nejsou mrtvé.": "When a duck is shot, the cards behind it move one field forward and the last field is filled from the deck. A player without ducks can’t win but keeps playing and may shoot. Ducks that swim away with Duck March go back into the deck – they are not dead.", "Akční karty": "Action cards", "Konec hry": "End of the game", "Hra končí, jakmile zbudou kachny jen jedinému hráči – ten vítězí.": "The game ends as soon as only one player has ducks left – that player wins.", "◀ Zpět": "◀ Back", "Dál ▶": "Next ▶", "🏅 Úspěchy": "🏅 Achievements", "🗑 Vynulovat": "🗑 Reset", "Hrát znovu": "Play again", "Nastavení (podrž = ztlumit zvuk)": "Settings (hold = mute)", "Celá obrazovka": "Full screen", "Záznam hry": "Game log", "Domů – uloží hru": "Home – saves the game", "Ty": "You", "Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Počty karet odpovídají originální hře. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.": "Based on the Albi rules (by Keith Meyers) and the description on Zatrolené hry. The card counts follow the original game. Simplification: a Fire! hit on a Duck Escape destroys the cover and the duck survives."};
@@ -961,7 +976,7 @@ function langHTML(){document.documentElement.lang=LANG;if(LANG!=='en')return;doc
 function setLang(l){try{localStorage.setItem('kachnyLang',l)}catch(e){}location.reload()}
 langHTML();
 
-const VERSION='0.19.0';
+const VERSION='0.19.1';
 const COLS=[{h:'#facc15',n:tr('Žlutá','Yellow')},{h:'#3b82f6',n:tr('Modrá','Blue')},{h:'#22c55e',n:tr('Zelená','Green')},{h:'#ec4899',n:tr('Růžová','Pink')},{h:'#f97316',n:tr('Oranžová','Orange')},{h:'#a855f7',n:tr('Fialová','Purple')}];
 const BOTS=['Franta','Lojza','Božka','Venca','Jarmila'];
 const CARDS={
@@ -1299,7 +1314,7 @@ function todOk(k){const t=ENV.tod;if(k==='birds')return t==='day'||Math.random()
 function ambLoop(k,fn,min,max){const id=setTimeout(()=>{AMB.timers=AMB.timers.filter(x=>x!==id);if(!AMB.nodes)return;
  if(chOn(k)&&todOk(k))try{fn()}catch(e){}ambLoop(k,fn,min,max)},rr(min,max));AMB.timers.push(id)}
 function panTo(c,x,k){if(!c.createStereoPanner)return BUS[k];const p=c.createStereoPanner();p.pan.value=x;p.connect(BUS[k]);return p}
-function ambDuck(){ // v0.19.0: občas kvákne kachna přímo na rybníce (otevře zobák)
+function ambDuck(){ // v0.19.1: občas kvákne kachna přímo na rybníce (otevře zobák)
  if(S&&!S.over&&Math.random()<.55){const ix=pondDucks();if(ix.length){duckSay(ix[Math.random()*ix.length|0],Math.random()<.25?tr('KVÁK KVÁK!','QUACK QUACK!'):tr('KVÁK!','QUACK!'),'ducks');return}}
  const c=AC,d=panTo(c,rr(-.8,.8),'ducks'),n=Math.random()<.4?rr(2,4)|0:1,pitch=rr(.8,1.2),vol=rr(.12,.25);
  for(let i=0;i<n;i++)quackAt(i*rr(.32,.45),pitch*rr(.95,1.05),vol,d)}
@@ -1352,7 +1367,7 @@ const NGRP=[[tr('🌊 Voda','🌊 Water'),['water','splash','bathe']],[tr('🐾 
 const PRE={ticho:[tr('🔇 Ticho','🔇 Silence'),()=>{SET.master.on=false}],hra:[tr('🎮 Jen hra','🎮 Game only'),()=>{SET.master.on=true;SET.sfx.on=true;SET.music.on=false;SET.amb.on=false}],
  relax:['🌲 Relax',()=>{SET.master.on=true;SET.sfx.on=true;SET.music.on=true;SET.music.v=30;SET.amb.on=true;SET.amb.v=85}],
  def:[tr('↺ Výchozí','↺ Default'),()=>CH.forEach(c=>SET[c.k]={on:true,v:c.v})]};
-const SHORT={master:tr('Celkově','Overall'),sfx:tr('Herní zvuky','Game sounds'),amb:tr('Příroda','Nature'),water:tr('Vlnky','Ripples'),bathe:tr('Cákání','Splashing')};
+const SHORT={master:tr('Celkově','Overall'),sfx:tr('Herní zvuky','Game sounds'),amb:tr('Příroda','Nature'),water:tr('Vlnky','Ripples'),bathe:tr('Cákání','Bathing')};
 function spRow(c,sub){return `<div class="sp-row ${sub?'sub':''}" data-k="${c.k}">
   <label class="sw2"><input type="checkbox" data-t="${c.k}" ${SET[c.k].on?'checked':''}><span></span></label>
   <span class="sp-n">${sub?'':c.ic+' '}${SHORT[c.k]||c.n}</span>
@@ -2250,6 +2265,7 @@ function reliefCheck(){if(!S)return;const now=new Set();S.row.forEach((s,i)=>{if
 
 /* ===================== historie verzí ===================== */
 const CHANGELOG=[
+ ['0.19.1',[tr('Přepínače, posuvníky a rozbalovací nabídky v nastavení mají komiksový vzhled – žlutá = zapnuto','Switches, sliders and drop-down menus in the settings have a comic look – yellow = on')]],
  ['0.19.0',[tr('🌐 Angličtina: celou hru jde přepnout do angličtiny (Duck Shoot) – v Nastavení → Hra nebo tlačítkem 🇬🇧 English dole v menu','🌐 English: the whole game can be switched to English (Duck Shoot) – in Settings → Game or with the 🇬🇧 English button at the bottom of the menu'),tr('Jazyk se při prvním spuštění vybere podle telefonu','The language is chosen from the phone settings on first start'),tr('Přeložené je všechno: menu, nastavení, karty, pravidla, výuka, hlášky soupeřů, záznam hry, odznaky i historie verzí','Everything is translated: menu, settings, cards, rules, tutorial, opponent lines, game log, badges and the version history'),tr('V pravidlech oprava: počty karet odpovídají originální hře','Rules fix: the card counts follow the original game')]],
  ['0.18.0',[tr('Denní doba: den, soumrak a noc – podle hodin v telefonu nebo ručně v Nastavení → Grafika','Time of day: day, dusk and night – by the phone clock or set by hand in Settings → Graphics'),tr('V noci svítí měsíc, hvězdy a světlušky a létá netopýr; přes den vážka','At night the moon, stars and fireflies shine and a bat flies by; during the day a dragonfly'),tr('Počasí na pozadí: déšť s kroužky na vodě, vítr ohýbá rákos a nese listí, mlha nad hladinou – náhodně každou hru nebo podle volby','Background weather: rain with rings on the water, wind bending the reeds and carrying leaves, fog over the pond – random every game or chosen'),tr('Paralaxa: stromy, rákos a obloha se posouvají při naklonění telefonu','Parallax: trees, reeds and sky shift when you tilt the phone'),tr('Zvuky podle doby: přes den ptáci, v noci cvrčci; k dešti šumění a kapky, k větru poryvy','Sounds by time of day: birds during the day, crickets at night; rain hiss and drops, gusts of wind')]],
  ['0.17.1',[tr('Oprava: kachny u jmen hráčů už nejsou „utopené“ – vidět je celá kachna i s doplňkem','Fix: the ducks next to player names are no longer “drowned” – the whole duck with its accessory is visible')]],
