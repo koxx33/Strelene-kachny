@@ -1,9 +1,9 @@
 {
- "version": "0.19.4",
+ "version": "0.19.5",
  "notes": [
-  "Oprava: po spuštění na tabletu zůstával nahoře černý proužek – hra teď hned vyplní celou obrazovku i kolem kamery"
+  "Oprava: v nainstalované aplikaci se po prvním klepnutí schová horní i dolní lišta systému – na tabletu hned celá obrazovka"
  ],
  "notes_en": [
-  "Fix: a black strip stayed at the top after starting on a tablet – the game now fills the whole screen right away, also around the camera"
+  "Fix: in the installed app the first tap hides the top and bottom system bars – full screen right away on tablets"
  ]
 }
