@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Střelené kachny v0.19.2</title>
-<meta name="version" content="0.19.2">
+<title>Střelené kachny v0.19.3</title>
+<meta name="version" content="0.19.3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -533,11 +533,11 @@ html.pondanim .col:nth-child(2n) .card svg.scene .pcl{animation-delay:-5s}
 .sp-row2{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13.5px;font-weight:600}
 
 /* ===== úvod, menu, živý rybník ===== */
-#kscene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict;isolation:isolate;transform:translateZ(0)}
+#kscene{position:absolute;left:0;top:0;width:100%;height:100vh;height:100dvh;z-index:0;pointer-events:none;overflow:hidden}
 #kscene svg{position:absolute;inset:0;width:100%;height:100%}
 body{background:#5ab8f5!important}
 body>.wrap{position:relative;z-index:1}
-#kscene::after{content:'';position:absolute;inset:0;background:rgba(236,238,232,.2);opacity:0;transition:opacity .8s}body.ks-game #kscene::after{opacity:1}
+body.ks-game .ks-dim{fill:#eceee8;opacity:.22}
 .overlay.menu{background:transparent!important}
 .ks-rays{transform-origin:330px 120px;animation:ksSpin 50s linear infinite}
 @keyframes ksSpin{to{transform:rotate(360deg)}}
@@ -555,8 +555,8 @@ body>.wrap{position:relative;z-index:1}
 @keyframes ksXh{0%,55%{transform:translate(320px,600px);opacity:0}62%{opacity:.9}75%{transform:translate(170px,640px);opacity:.9}82%{transform:translate(185px,630px) scale(.85);opacity:.9}90%,100%{transform:translate(185px,630px);opacity:0}}
 .ks-reed{animation:ksReed 5s ease-in-out infinite alternate;transform-origin:200px 800px}
 @keyframes ksReed{to{transform:skewX(-2deg)}}
-/* prostředí: denní doba, počasí, paralaxa (v0.19.2) */
-.lay-far,.lay-mid,.lay-near{will-change:transform}
+/* prostředí: denní doba, počasí, paralaxa (v0.19.3) */
+
 .lay-far{transform:translate(calc(var(--px,0)*4px),calc(var(--py,0)*3px))}
 .lay-mid{transform:translate(calc(var(--px,0)*10px),calc(var(--py,0)*5px))}
 .lay-near{transform:translate(calc(var(--px,0)*24px),calc(var(--py,0)*10px))}
@@ -577,11 +577,11 @@ body>.wrap{position:relative;z-index:1}
 @keyframes ksDf{0%{transform:translate(-40px,560px)}20%{transform:translate(80px,520px)}24%{transform:translate(90px,524px)}45%{transform:translate(220px,600px)}50%{transform:translate(225px,598px)}75%{transform:translate(330px,540px)}100%{transform:translate(460px,580px)}}
 .wx-rain .ks-rip{display:inline}.ks-rip ellipse{transform-box:fill-box;transform-origin:center;animation:ksRip 2.6s ease-out infinite;opacity:0}
 @keyframes ksRip{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.6);opacity:0}}
-#kscene .kwx-rain{position:absolute;inset:-70px -40px 0 -40px;will-change:transform;opacity:0;transition:opacity 1s;background:repeating-linear-gradient(104deg,transparent 0 16px,rgba(230,244,255,.6) 16px 17.5px,transparent 17.5px 34px);background-size:68px 68px;animation:ksRain .42s linear infinite}
-.wx-rain #kscene .kwx-rain{opacity:.75}
+#kscene .kwx-rain{display:none;position:absolute;inset:-70px -40px 0 -40px;opacity:0;transition:opacity 1s;background:repeating-linear-gradient(104deg,transparent 0 16px,rgba(230,244,255,.6) 16px 17.5px,transparent 17.5px 34px);background-size:68px 68px;animation:ksRain .42s linear infinite}
+.wx-rain #kscene .kwx-rain{display:block;opacity:.75}
 @keyframes ksRain{to{transform:translate(-20px,68px)}}
-#kscene .kwx-fog{position:absolute;inset:0;opacity:0;transition:opacity 1.5s}
-.wx-fog #kscene .kwx-fog{opacity:1}
+#kscene .kwx-fog{display:none;position:absolute;inset:0}
+.wx-fog #kscene .kwx-fog{display:block}
 .kwx-fog i{position:absolute;left:-30%;width:160%;height:26%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(240,246,250,.85),rgba(240,246,250,0) 70%);animation:ksFog 18s ease-in-out infinite alternate}
 .kwx-fog i:nth-child(1){top:46%}.kwx-fog i:nth-child(2){top:62%;animation-duration:24s;animation-delay:-8s}.kwx-fog i:nth-child(3){top:78%;animation-duration:21s;animation-delay:-14s}
 @keyframes ksFog{to{transform:translateX(16%)}}
@@ -589,7 +589,8 @@ body>.wrap{position:relative;z-index:1}
 @keyframes ksReedW{from{transform:skewX(-1deg)}to{transform:skewX(-7deg)}}
 .wx-wind .ks-leaves .lf{display:inline;animation:ksLeaf 6.6s linear infinite}
 @keyframes ksLeaf{0%{transform:translate(-30px,var(--ly)) rotate(0)}50%{transform:translate(200px,calc(var(--ly) + 40px)) rotate(400deg)}100%{transform:translate(460px,calc(var(--ly) - 10px)) rotate(820deg)}}
-html.noanim #kscene *{animation-play-state:paused!important}
+#kscene *{animation:none!important;transition:none!important}
+.ks-rain,.ks-fogb{display:none}.wx-rain .ks-rain,.wx-fog .ks-fogb{display:inline}
 @media (prefers-reduced-motion:reduce){#kscene *{animation:none!important}}
 /* splash */
 body.ksplashing .overlay.menu{opacity:0}
@@ -807,7 +808,7 @@ html.noanim .col.fog .card::after{animation:none}
 .splash svg{width:100%;height:100%;display:block;overflow:visible}
 .splash .drop,.splash .ring{transform-box:fill-box;transform-origin:center}
 
-/* v0.19.2: komiksové přepínače a rozbalovací nabídky */
+/* v0.19.3: komiksové přepínače a rozbalovací nabídky */
 .sw2{width:50px;height:28px;flex:0 0 auto}
 .sw2 span{background:#fffbea;border:2.5px solid #111;border-radius:16px;box-shadow:2px 2px 0 #111}
 .sw2 span::before{left:2px;top:2px;width:18px;height:18px;border:2.5px solid #111;background:#cbd5e1;box-shadow:none;transition:transform .18s,background .18s}
@@ -826,7 +827,7 @@ html.noanim .col.fog .card::after{animation:none}
 <body>
 <div class="wrap">
  <header>
-  <h1 class="gtitle">Střelené kachny<span class="ver">v0.19.2</span></h1>
+  <h1 class="gtitle">Střelené kachny<span class="ver">v0.19.3</span></h1>
   <div style="display:flex;gap:6px">
    <div class="sndwrap"><button class="btn sm" id="bSound" title="Nastavení (podrž = ztlumit zvuk)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7" fill="#cbd5e1"/><path d="M12 1.8v3.4M12 18.8v3.4M1.8 12h3.4M18.8 12h3.4M4.8 4.8l2.4 2.4M16.8 16.8l2.4 2.4M4.8 19.2l2.4-2.4M16.8 7.2l2.4-2.4" stroke-width="3"/><circle cx="12" cy="12" r="2.8" fill="#fff"/></svg></button></div>
    <button class="btn sm" id="bFull" title="Celá obrazovka"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg></button>
@@ -851,7 +852,7 @@ html.noanim .col.fog .card::after{animation:none}
 
 <div class="overlay menu" id="start">
  <div class="mwrap">
-  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.19.2</span></div></div>
+  <div class="hero"><span id="heroDuck"></span><h1 class="htitle">STŘELENÉ<br>KACHNY</h1><div class="hsub">KARETNÍ HRA · <span>v0.19.3</span></div></div>
   <div id="updWrap"></div>
   <div id="contWrap"></div>
   <button class="btn big ok" id="bStart">🦆 Nová hra – do rybníka!</button>
@@ -865,7 +866,7 @@ html.noanim .col.fog .card::after{animation:none}
    <button class="mtile" id="bOrient" type="button"></button>
    <button class="mtile dk" id="bQuit" type="button"><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5h11V21" fill="#b45309"/><path d="M2.5 21h19"/><circle cx="13" cy="12.5" r="1.1" fill="#facc15"/><path d="M16 7l4-1v14l-4 1" fill="#78350f"/></svg></span><span class="tl">Konec</span></button>
   </div>
-  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.19.2 · novinky</button> · <button class="vbtn" id="bLang" type="button">🇬🇧 English</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
+  <p class="foot"><button class="vbtn" id="bUpd" type="button">⬇️ Verze 0.19.3 · novinky</button> · <button class="vbtn" id="bLang" type="button">🇬🇧 English</button> · rozehraná hra se uloží tlačítkem 🏠 i automaticky.</p>
  </div>
 </div>
 
@@ -904,7 +905,7 @@ html.noanim .col.fog .card::after{animation:none}
 <div class="overlay hide" id="updov">
  <div class="panel" style="text-align:center">
   <h2>⬇️ Aktualizace</h2>
-  <p>Nainstalovaná verze: <b id="updCur">0.19.2</b></p>
+  <p>Nainstalovaná verze: <b id="updCur">0.19.3</b></p>
   <label class="tog" style="margin:8px 0"><input type="checkbox" id="cUpd"> Kontrolovat nové verze</label>
   <p id="updMsg" style="min-height:22px;font-weight:600"></p>
   <h3 class="histh">📜 Historie verzí</h3>
@@ -939,7 +940,7 @@ html.noanim .col.fog .card::after{animation:none}
   <div class="cardlist" id="cardlist"></div>
   <h3>Konec hry</h3>
   <p>Hra končí, jakmile zbudou kachny jen jedinému hráči – ten vítězí.</p>
-  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Počty karet odpovídají originální hře. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.19.2</p>
+  <p style="color:#64748b;font-size:12.5px">Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Počty karet odpovídají originální hře. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.<br>Verze hry: 0.19.3</p>
   <div class="rfoot" id="rFoot"><button class="btn" id="rPrev">◀ Zpět</button><div class="dots" id="rDots"></div><button class="btn pri" id="rNext">Dál ▶</button></div>
   <div class="actions center"><button class="btn pri" id="bCloseRules">Zavřít</button></div>
  </div>
@@ -965,7 +966,7 @@ html.noanim .col.fog .card::after{animation:none}
 </div>
 
 <script>
-/* ---------- jazyk / language (v0.19.2) ---------- */
+/* ---------- jazyk / language (v0.19.3) ---------- */
 const LANG=(()=>{try{const v=localStorage.getItem('kachnyLang');if(v==='cs'||v==='en')return v}catch(e){}const n=(navigator.language||'cs').toLowerCase();return n.startsWith('cs')||n.startsWith('sk')?'cs':'en'})();
 const tr=(c,e)=>LANG==='en'?e:c;
 const HTML_EN={"Střelené kachny": "Duck Shoot", "⬅ čelo řady (kachny plují doleva)": "⬅ front of the line (ducks swim left)", "📜 Záznam hry": "📜 Game log", "Zavřít": "Close", "STŘELENÉ": "DUCK", "KACHNY": "SHOOT", "KARETNÍ HRA ·": "CARD GAME ·", "🦆 Nová hra – do rybníka!": "🦆 New game – to the pond!", "Výuka": "Tutorial", "Úspěchy": "Achievements", "Pravidla": "Rules", "Nastavení": "Settings", "Na celou": "Full", "Konec": "Quit", "· rozehraná hra se uloží tlačítkem 🏠 i automaticky.": "· a game in progress is saved with 🏠 and automatically.", "🦆 Nastavení hry": "🦆 Game settings", "Tvoje jméno": "Your name", "Soupeři": "Opponents", "Barva tvých kachen": "Your duck colour", "Obtížnost": "Difficulty", "Rychlost soupeřů": "Opponent speed", "Rozšíření": "Expansions", "Tví soupeři": "Your opponents", "Hotovo": "Done", "⚙️ Nastavení": "⚙️ Settings", "Zvuk": "Sound", "Grafika": "Graphics", "Hra": "Game", "O hře": "About", "⬇️ Aktualizace": "⬇️ Updates", "Nainstalovaná verze:": "Installed version:", "Kontrolovat nové verze": "Check for new versions", "📜 Historie verzí": "📜 Version history", "🔄 Zkontrolovat teď": "🔄 Check now", "Bez tvého potvrzení se hra nikdy sama nezmění. Nová verze se nainstaluje jen tlačítkem „Aktualizovat“.": "The game never changes without your confirmation. A new version is installed only with the “Update” button.", "KONEC HRY": "GAME OVER", "Rozehraná hra je uložená. Teď můžeš okno nebo kartu zavřít.": "The game in progress is saved. You can close the window or tab now.", "↩ Zpět do menu": "↩ Back to menu", "Každý hráč má kachny jedné barvy (5 kusů na rybníce). Všechny kachny se zamíchají s 5 kartami vody do balíčku. Pod oblohou leží řada 6 karet – kachny plují zprava doleva, levé pole je čelo řady. Nad poli se pokládají zaměřovače – zaměřují": "Every player has ducks of one colour (5 on the pond). All ducks are shuffled with 5 water cards into a deck. Under the sky lies a line of 6 cards – ducks swim from right to left, the leftmost field is the front of the line. Aimers are placed above the fields – they aim at a", "pole": "field", ", ne konkrétní kachnu.": ", not at a particular duck.", "Tah": "Turn", "Zahraj právě jednu akční kartu – i když ti nepomůže nebo dokonce uškodí.": "Play exactly one action card – even if it doesn’t help you or even hurts you.", "Proveď její efekt.": "Carry out its effect.", "Doplň si ruku na 3 karty.": "Draw back up to 3 cards.", "Kartu smíš odhodit (a líznout si náhradní) jen tehdy, když žádnou kartu z ruky nelze smysluplně zahrát.": "You may discard a card (and draw a new one) only when no card in your hand can be played sensibly.", "Když je kachna zastřelena, karty za ní se posunou o pole dopředu a poslední pole se doplní z balíčku. Hráč bez kachen nemůže vyhrát, ale hraje dál a může střílet. Kachny odplavené Kachním pochodem se vracejí do balíčku – nejsou mrtvé.": "When a duck is shot, the cards behind it move one field forward and the last field is filled from the deck. A player without ducks can’t win but keeps playing and may shoot. Ducks that swim away with Duck March go back into the deck – they are not dead.", "Akční karty": "Action cards", "Konec hry": "End of the game", "Hra končí, jakmile zbudou kachny jen jedinému hráči – ten vítězí.": "The game ends as soon as only one player has ducks left – that player wins.", "◀ Zpět": "◀ Back", "Dál ▶": "Next ▶", "🏅 Úspěchy": "🏅 Achievements", "🗑 Vynulovat": "🗑 Reset", "Hrát znovu": "Play again", "Nastavení (podrž = ztlumit zvuk)": "Settings (hold = mute)", "Celá obrazovka": "Full screen", "Záznam hry": "Game log", "Domů – uloží hru": "Home – saves the game", "Ty": "You", "Podle pravidel Albi (autor Keith Meyers) a popisu na Zatrolených hrách. Počty karet odpovídají originální hře. Zjednodušení: zásah karty Vystřelit do Kachního úniku zničí úkryt, kachna přežije.": "Based on the Albi rules (by Keith Meyers) and the description on Zatrolené hry. The card counts follow the original game. Simplification: a Fire! hit on a Duck Escape destroys the cover and the duck survives."};
@@ -976,7 +977,7 @@ function langHTML(){document.documentElement.lang=LANG;if(LANG!=='en')return;doc
 function setLang(l){try{localStorage.setItem('kachnyLang',l)}catch(e){}location.reload()}
 langHTML();
 
-const VERSION='0.19.2';
+const VERSION='0.19.3';
 const COLS=[{h:'#facc15',n:tr('Žlutá','Yellow')},{h:'#3b82f6',n:tr('Modrá','Blue')},{h:'#22c55e',n:tr('Zelená','Green')},{h:'#ec4899',n:tr('Růžová','Pink')},{h:'#f97316',n:tr('Oranžová','Orange')},{h:'#a855f7',n:tr('Fialová','Purple')}];
 const BOTS=['Franta','Lojza','Božka','Venca','Jarmila'];
 const CARDS={
@@ -1314,7 +1315,7 @@ function todOk(k){const t=ENV.tod;if(k==='birds')return t==='day'||Math.random()
 function ambLoop(k,fn,min,max){const id=setTimeout(()=>{AMB.timers=AMB.timers.filter(x=>x!==id);if(!AMB.nodes)return;
  if(chOn(k)&&todOk(k))try{fn()}catch(e){}ambLoop(k,fn,min,max)},rr(min,max));AMB.timers.push(id)}
 function panTo(c,x,k){if(!c.createStereoPanner)return BUS[k];const p=c.createStereoPanner();p.pan.value=x;p.connect(BUS[k]);return p}
-function ambDuck(){ // v0.19.2: občas kvákne kachna přímo na rybníce (otevře zobák)
+function ambDuck(){ // v0.19.3: občas kvákne kachna přímo na rybníce (otevře zobák)
  if(S&&!S.over&&Math.random()<.55){const ix=pondDucks();if(ix.length){duckSay(ix[Math.random()*ix.length|0],Math.random()<.25?tr('KVÁK KVÁK!','QUACK QUACK!'):tr('KVÁK!','QUACK!'),'ducks');return}}
  const c=AC,d=panTo(c,rr(-.8,.8),'ducks'),n=Math.random()<.4?rr(2,4)|0:1,pitch=rr(.8,1.2),vol=rr(.12,.25);
  for(let i=0;i<n;i++)quackAt(i*rr(.32,.45),pitch*rr(.95,1.05),vol,d)}
@@ -2166,7 +2167,9 @@ $('bSndClose').onclick=sndBack;$('sndHost').addEventListener('click',e=>{if(e.ta
 function pondScene(wide){const dk=(c,x,y,sc,cls,dl)=>`<g class="pd ${cls}" style="animation-delay:${dl}s"><g transform="translate(${x},${y}) scale(${sc})"><g class="pdb">${duckGC(c)}</g></g></g>`;
  const defs=`<defs><linearGradient id="kSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ab8f5"/><stop offset=".5" stop-color="#bfe6ff"/><stop offset=".62" stop-color="#e9f7ff"/></linearGradient>
 <linearGradient id="kWat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb3c9"/><stop offset="1" stop-color="#1f6f8b"/></linearGradient>
-<pattern id="kDot" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#000" opacity=".12"/></pattern></defs>`;
+<pattern id="kDot" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#000" opacity=".12"/></pattern>
+<pattern id="kRain" width="34" height="68" patternUnits="userSpaceOnUse"><path d="M30 -2 L13 70" stroke="#e6f4ff" stroke-opacity=".7" stroke-width="1.6"/></pattern>
+<radialGradient id="kFog"><stop offset="0" stop-color="#f0f6fa" stop-opacity=".85"/><stop offset=".7" stop-color="#f0f6fa" stop-opacity="0"/></radialGradient></defs>`;
  const inner=`<g class="lay-far"><g class="ks-sun"><g class="ks-rays" fill="#fff6b0" opacity=".55">${Array.from({length:12},(_,i)=>`<path d="M330 120 L${330+190*Math.cos(i*Math.PI/6-.12)} ${120+190*Math.sin(i*Math.PI/6-.12)} L${330+190*Math.cos(i*Math.PI/6+.12)} ${120+190*Math.sin(i*Math.PI/6+.12)}Z"/>`).join('')}</g>
 <circle cx="330" cy="120" r="46" fill="#ffd93b" stroke="#111" stroke-width="4"/></g>
 <g class="ks-cl c1">${cloudP(40,170,1)}</g><g class="ks-cl c2">${cloudP(220,250,.75)}</g><g class="ks-cl c3">${cloudP(-60,330,.6)}</g>
@@ -2185,12 +2188,45 @@ ${dk('#facc15',0,520,.9,'p1',0)}${dk('#3b82f6',0,600,1.1,'p2',-9)}${dk('#ec4899'
 <g class="lay-near"><g fill="#3f8f3a" stroke="#111" stroke-width="3" class="ks-reed">${[8,26,44,350,368,386].map((x,i)=>`<path d="M${x} 800 q${i%2?6:-6}-90 ${i%2?-4:4}-${150+i%3*30} q6 70 6 ${150+i%3*30}z"/><rect x="${x-3+(i%2?-4:4)}" y="${800-150-i%3*30-2}" width="9" height="34" rx="4" fill="#7a4a22"/>`).join('')}</g></g>
 `;
  const W=wide?800:400;return `<svg viewBox="${wide?'0 250 800 560':'0 0 400 800'}" preserveAspectRatio="${wide?'xMidYMid':'xMidYMax'} slice" xmlns="http://www.w3.org/2000/svg">${defs}<rect width="${W}" height="800" fill="url(#kSky)"/>${inner}${wide?`<g transform="translate(400,0)">${inner.replace('class="ks-sun"','class="ks-sun" style="display:none"')}</g>`:''}<rect width="${W}" height="800" fill="url(#kDot)"/>
-<rect class="ks-gray" width="${W}" height="800"/><rect class="ks-tint" width="${W}" height="800"/>
+<g class="ks-fogb">${[[430,18,0],[540,24,-8],[660,21,-14]].map(([y,d,dl])=>`<ellipse class="fb" data-d="${d}" data-dl="${dl}" cx="${W/2}" cy="${y}" rx="${W*.8}" ry="95" fill="url(#kFog)"/>`).join('')}</g>
+<rect class="ks-rain" width="${W}" height="800" fill="url(#kRain)" opacity=".8"/>
+<rect class="ks-gray" width="${W}" height="800"/><rect class="ks-dim" width="${W}" height="800" fill="none"/><rect class="ks-tint" width="${W}" height="800"/>
 <g class="ks-night"><g class="lay-far">${Array.from({length:wide?70:42},(_,i)=>`<circle class="st" cx="${(i*97+31)%W}" cy="${(wide?260:20)+((i*61)%(wide?220:400))}" r="${1.2+(i%3)*.7}" style="animation-delay:${(i*.29)%3}s"/>`).join('')}
 <g transform="translate(${wide?640:300},${wide?330:110})"><circle r="34" fill="#fef9c3" stroke="#111" stroke-width="4"/><circle cx="-10" cy="-6" r="7" fill="#fde68a"/><circle cx="9" cy="10" r="5" fill="#fde68a"/><circle cx="12" cy="-12" r="3.5" fill="#fde68a"/></g></g>
 <g class="ks-ff">${Array.from({length:wide?24:16},(_,i)=>`<circle cx="${(i*53+15)%W}" cy="${460+((i*47)%320)}" r="3.2" style="animation-delay:${(i*.41)%3.2}s;--fx:${(i%2?1:-1)*(10+i%4*6)}px"/>`).join('')}</g></g></svg>`;}
 function cloudP(x,y,s){return `<path transform="translate(${x},${y}) scale(${s})" d="M0 40 q0-22 24-22 q8-22 34-18 q20-16 42 4 q26-4 28 22 q20 2 18 14z" fill="#fff" stroke="#111" stroke-width="3.5"/>`}
-function sceneInit(){if(document.getElementById('kscene'))return;const d=document.createElement('div');d.id='kscene';const mq=matchMedia('(orientation:landscape)');const put=()=>{d.innerHTML=pondScene(mq.matches)+'<div class="kwx-rain"></div><div class="kwx-fog"><i></i><i></i><i></i></div>'};put();try{mq.addEventListener('change',put)}catch(e){mq.addListener&&mq.addListener(put)}document.body.insertBefore(d,document.body.firstChild)}
+/* animace pozadí přes atributy SVG – nevytvářejí vrstvy grafiky (na tabletech se jinak nedokreslovala okna) */
+const SCN=[];const fr=x=>x-Math.floor(x);const osc=(t,p)=>.5-.5*Math.cos(2*Math.PI*t/p);
+function kf(F,p){let i=1;while(i<F.length-1&&F[i][0]<p)i++;const [p0,a]=F[i-1],[p1,b]=F[i];const f=p1>p0?Math.min(1,Math.max(0,(p-p0)/(p1-p0))):0;const o={};for(const k in a)o[k]=a[k]+(b[k]-a[k])*f;return o}
+const BIRD=[[0,{x:-40,y:260}],[.5,{x:200,y:210}],[1,{x:440,y:280}]];
+const DFLY=[[0,{x:-40,y:560}],[.2,{x:80,y:520}],[.24,{x:90,y:524}],[.45,{x:220,y:600}],[.5,{x:225,y:598}],[.75,{x:330,y:540}],[1,{x:460,y:580}]];
+const XH=[[0,{x:320,y:600,s:1,o:0}],[.55,{x:320,y:600,s:1,o:0}],[.62,{x:267.5,y:614,s:1,o:.9}],[.75,{x:170,y:640,s:1,o:.9}],[.82,{x:185,y:630,s:.85,o:.9}],[.9,{x:185,y:630,s:1,o:0}],[1,{x:185,y:630,s:1,o:0}]];
+const LEAF=[[0,{x:-30,y:0,r:0}],[.5,{x:200,y:40,r:400}],[1,{x:460,y:-10,r:820}]];
+function scnBind(){SCN.length=0;const k=$('kscene');if(!k)return;const q=s=>[...k.querySelectorAll(s)],B=document.body.classList,dl=e=>parseFloat((e.getAttribute('style')||'').match(/animation-delay:\s*(-?[\d.]+)s/)?.[1]||0);
+ const add=(sel,vis,fn)=>q(sel).forEach((e,i)=>{e.style.animation='none';SCN.push({e,vis,fn,i,d:dl(e)})});
+ add('.ks-rays',()=>!B.contains('tod-night'),(o,t)=>o.e.setAttribute('transform',`rotate(${(t*7.2)%360} 330 120)`));
+ add('.ks-cl',null,(o,t)=>{const c=o.e.classList,du=c.contains('c2')?110:c.contains('c3')?95:80,d=c.contains('c2')?-50:c.contains('c3')?-20:0;o.e.setAttribute('transform',`translate(${(-200+660*fr((t-d)/du)).toFixed(1)},0)`)});
+ add('.ks-bird',()=>!B.contains('tod-night'),(o,t)=>{const p=kf(BIRD,fr(t/26));o.e.setAttribute('transform',`translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`)});
+ add('.ks-bat',()=>B.contains('tod-night'),(o,t)=>{const p=kf(BIRD,fr(t/19));o.e.setAttribute('transform',`translate(${p.x.toFixed(1)},${(p.y+Math.sin(t*6)*4).toFixed(1)})`)});
+ add('.ks-wave',null,(o,t)=>o.e.setAttribute('transform',`translate(${(18*osc(t,8)).toFixed(1)},0)`));
+ add('.pd',null,(o,t)=>{const c=o.e.classList,du=c.contains('p2')?42:c.contains('p3')?38:c.contains('p4')?46:34;o.e.setAttribute('transform',`translate(${(440-560*fr((t-o.d)/du)).toFixed(1)},0)`)});
+ add('.pdb',null,(o,t)=>{const f=osc(t+o.i*.37,1.8);o.e.setAttribute('transform',`translate(0 ${(-1.6*f).toFixed(2)}) rotate(${(-2*f).toFixed(2)} 34 56)`)});
+ add('.ks-xh',()=>!B.contains('tod-night'),(o,t)=>{const p=kf(XH,fr(t/14));o.e.setAttribute('transform',`translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) scale(${p.s.toFixed(3)})`);o.e.setAttribute('opacity',p.o.toFixed(2))});
+ add('.ks-reed',null,(o,t)=>{const a=B.contains('wx-wind')?-1-6*osc(t,2.6):-2*osc(t,10);o.e.setAttribute('transform',`translate(200 800) skewX(${a.toFixed(2)}) translate(-200 -800)`)});
+ add('.ks-night .st',()=>B.contains('tod-night'),(o,t)=>o.e.setAttribute('opacity',(1-.75*osc(t-o.d,3)).toFixed(2)));
+ add('.ks-ff circle',()=>!B.contains('tod-day'),(o,t)=>{const fx=parseFloat((o.e.getAttribute('style')||'').match(/--fx:\s*(-?[\d.]+)/)?.[1]||10);const p=kf([[0,{x:0,y:0,o:0}],[.4,{x:fx*.667,y:-9.3,o:1}],[.6,{x:fx,y:-14,o:.9}],[1,{x:0,y:0,o:0}]],fr((t-o.d)/3.2));o.e.setAttribute('transform',`translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`);o.e.setAttribute('opacity',p.o.toFixed(2))});
+ add('.ks-dfly',()=>B.contains('tod-day'),(o,t)=>{const p=kf(DFLY,fr(t/21));o.e.setAttribute('transform',`translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`)});
+ add('.ks-rip ellipse',()=>B.contains('wx-rain'),(o,t)=>{const p=fr((t-o.d)/2.6),cx=+o.e.getAttribute('cx'),cy=+o.e.getAttribute('cy'),s=.2+1.4*p;o.e.setAttribute('transform',`translate(${cx} ${cy}) scale(${s.toFixed(3)}) translate(${-cx} ${-cy})`);o.e.setAttribute('opacity',(.9*(1-p)).toFixed(2))});
+ add('.ks-leaves .lf',()=>B.contains('wx-wind'),(o,t)=>{const ly=parseFloat((o.e.getAttribute('style')||'').match(/--ly:\s*(-?[\d.]+)/)?.[1]||300);const p=kf(LEAF,fr((t-o.d)/6.6));o.e.setAttribute('transform',`translate(${p.x.toFixed(1)},${(ly+p.y).toFixed(1)}) rotate(${(p.r%360).toFixed(0)} 8 0)`)});
+ add('#kRain',()=>B.contains('wx-rain'),(o,t)=>{const f=fr(t/.42);o.e.setAttribute('patternTransform',`translate(${(-20*f).toFixed(1)},${(68*f).toFixed(1)})`)});
+ add('.ks-fogb .fb',()=>B.contains('wx-fog'),(o,t)=>{const d=+o.e.dataset.d,l=+o.e.dataset.dl,b=+o.e.getAttribute('rx')/1.6;o.e.setAttribute('transform',`translate(${(b*.32*osc(t-l,2*d)).toFixed(1)},0)`)});
+ scnTick(true)}
+let scnLast=0;const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function scnTick(force){const now=performance.now();if(!force&&(now-scnLast<33||document.hidden||!FX.anim||RM.matches||document.documentElement.classList.contains('noanim')))return;scnLast=now;const t=now/1000;
+ for(const o of SCN){if(o.vis&&!o.vis())continue;try{o.fn(o,t)}catch(e){}}}
+(function loop(){scnTick(false);requestAnimationFrame(loop)})();
+addEventListener('scroll',()=>{const k=$('kscene');if(k)k.style.top=(scrollY||0)+'px'},{passive:true});
+function sceneInit(){if(document.getElementById('kscene'))return;const d=document.createElement('div');d.id='kscene';const mq=matchMedia('(orientation:landscape)');const put=()=>{d.innerHTML=pondScene(mq.matches);scnBind()};put();try{mq.addEventListener('change',put)}catch(e){mq.addListener&&mq.addListener(put)}document.body.insertBefore(d,document.body.firstChild)}
 /* ---------- prostředí: denní doba, počasí, paralaxa ---------- */
 function todNow(){if(FX.tod&&FX.tod!=='auto')return FX.tod;const h=new Date().getHours();return h>=7&&h<17?'day':(h>=17&&h<20)||(h>=5&&h<7)?'dusk':'night'}
 function envPick(){const w=FX.bgwx||'random';if(w!=='random'){ENV.wx=w;return}const r=Math.random();ENV.wx=r<.55?'clear':r<.72?'rain':r<.87?'wind':'fog'}
@@ -2268,6 +2304,7 @@ function reliefCheck(){if(!S)return;const now=new Set();S.row.forEach((s,i)=>{if
 
 /* ===================== historie verzí ===================== */
 const CHANGELOG=[
+ ['0.19.3',[tr('Oprava: na tabletu se nedokreslovala okna (nastavení) a pozadí – hra teď šetří paměť grafiky','Fix: windows (settings) and the background were not fully drawn on tablets – the game now saves graphics memory')]],
  ['0.19.2',[tr('Oprava: pozadí na tabletu problikávalo – lehčí vykreslování rybníka, deště, noci a plynulejší paralaxa','Fix: the background flickered on tablets – lighter drawing of the pond, rain and night, smoother parallax')]],
  ['0.19.1',[tr('Přepínače, posuvníky a rozbalovací nabídky v nastavení mají komiksový vzhled – žlutá = zapnuto','Switches, sliders and drop-down menus in the settings have a comic look – yellow = on')]],
  ['0.19.0',[tr('🌐 Angličtina: celou hru jde přepnout do angličtiny (Duck Shoot) – v Nastavení → Hra nebo tlačítkem 🇬🇧 English dole v menu','🌐 English: the whole game can be switched to English (Duck Shoot) – in Settings → Game or with the 🇬🇧 English button at the bottom of the menu'),tr('Jazyk se při prvním spuštění vybere podle telefonu','The language is chosen from the phone settings on first start'),tr('Přeložené je všechno: menu, nastavení, karty, pravidla, výuka, hlášky soupeřů, záznam hry, odznaky i historie verzí','Everything is translated: menu, settings, cards, rules, tutorial, opponent lines, game log, badges and the version history'),tr('V pravidlech oprava: počty karet odpovídají originální hře','Rules fix: the card counts follow the original game')]],

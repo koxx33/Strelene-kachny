@@ -1,9 +1,9 @@
 {
- "version": "0.19.2",
+ "version": "0.19.3",
  "notes": [
-  "Oprava: pozadí na tabletu problikávalo – lehčí vykreslování rybníka, deště, noci a plynulejší paralaxa"
+  "Oprava: na tabletu se nedokreslovala okna (nastavení) a pozadí – hra teď šetří paměť grafiky"
  ],
  "notes_en": [
-  "Fix: the background flickered on tablets – lighter drawing of the pond, rain and night, smoother parallax"
+  "Fix: windows (settings) and the background were not fully drawn on tablets – the game now saves graphics memory"
  ]
 }
