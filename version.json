@@ -1,9 +1,9 @@
 {
- "version": "0.19.1",
+ "version": "0.19.2",
  "notes": [
-  "Přepínače, posuvníky a rozbalovací nabídky v nastavení mají komiksový vzhled – žlutá = zapnuto"
+  "Oprava: pozadí na tabletu problikávalo – lehčí vykreslování rybníka, deště, noci a plynulejší paralaxa"
  ],
  "notes_en": [
-  "Switches, sliders and drop-down menus in the settings have a comic look – yellow = on"
+  "Fix: the background flickered on tablets – lighter drawing of the pond, rain and night, smoother parallax"
  ]
 }
