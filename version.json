@@ -1,9 +1,9 @@
 {
- "version": "0.19.3",
+ "version": "0.19.4",
  "notes": [
-  "Oprava: na tabletu se nedokreslovala okna (nastavení) a pozadí – hra teď šetří paměť grafiky"
+  "Oprava: po spuštění na tabletu zůstával nahoře černý proužek – hra teď hned vyplní celou obrazovku i kolem kamery"
  ],
  "notes_en": [
-  "Fix: windows (settings) and the background were not fully drawn on tablets – the game now saves graphics memory"
+  "Fix: a black strip stayed at the top after starting on a tablet – the game now fills the whole screen right away, also around the camera"
  ]
 }
