@@ -1,9 +1,9 @@
 {
- "version": "0.19.5",
+ "version": "0.19.6",
  "notes": [
-  "Oprava: v nainstalované aplikaci se po prvním klepnutí schová horní i dolní lišta systému – na tabletu hned celá obrazovka"
+  "Oprava: celá obrazovka se zapne už klepnutím na úvodní obrazovku"
  ],
  "notes_en": [
-  "Fix: in the installed app the first tap hides the top and bottom system bars – full screen right away on tablets"
+  "Fix: full screen turns on already with the tap on the intro screen"
  ]
 }
